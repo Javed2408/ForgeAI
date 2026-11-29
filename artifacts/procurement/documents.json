@@ -1,0 +1,85 @@
+[
+  {
+    "name": "inventory_levels.csv",
+    "doc_type": "csv",
+    "summary": "CSV, 18 rows, columns: part_number, vessel, storage_location, on_hand, minimum_stock, reorder_quantity, last_counted",
+    "metadata": {
+      "size_bytes": 1197,
+      "columns": [
+        "part_number",
+        "vessel",
+        "storage_location",
+        "on_hand",
+        "minimum_stock",
+        "reorder_quantity",
+        "last_counted"
+      ],
+      "row_count": 18,
+      "word_count": 435
+    }
+  },
+  {
+    "name": "parts_catalogue.csv",
+    "doc_type": "csv",
+    "summary": "CSV, 18 rows, columns: part_number, description, equipment, maker, specification, unit, unit_price_usd, preferred_supplier_id, lead_time_days, criticality",
+    "metadata": {
+      "size_bytes": 2625,
+      "columns": [
+        "part_number",
+        "description",
+        "equipment",
+        "maker",
+        "specification",
+        "unit",
+        "unit_price_usd",
+        "preferred_supplier_id",
+        "lead_time_days",
+        "criticality"
+      ],
+      "row_count": 18,
+      "word_count": 742
+    }
+  },
+  {
+    "name": "procurement_policy.md",
+    "doc_type": "md",
+    "summary": "MD, 272 words. Sections: Meridian Ship Management - Spares Procurement Policy; 1. Approval limits; 2. Quotations; 3. Approved suppliers; 4. Critical spares; 5. Emergency purchases; 6. Delivery planning; 7. Payment",
+    "metadata": {
+      "size_bytes": 1725,
+      "word_count": 272,
+      "headings": [
+        "Meridian Ship Management - Spares Procurement Policy",
+        "1. Approval limits",
+        "2. Quotations",
+        "3. Approved suppliers",
+        "4. Critical spares",
+        "5. Emergency purchases",
+        "6. Delivery planning",
+        "7. Payment"
+      ]
+    }
+  },
+  {
+    "name": "supplier_directory.pdf",
+    "doc_type": "pdf",
+    "summary": "PDF, 269 words, 2 pages. Sections: MERIDIAN SHIP MANAGEMENT - APPROVED; SUPPLIER DIRECTORY; SUP-01 ORION MARINE ENGINE PARTS; SUP-02 NORDKAPP TURBO AND HYDRAULICS; SUP-03 PACIFIC GENSET SUPPLY; SUP-04 SEPARATOR SERVICES ASIA; SUP-05 HARBOUR PUMP AND SEAL CO.; SUP-06 BALTIC COMPRESSOR PARTS; SUP-07 SAFESEA SYSTEMS; SUP-08 DECKLINE EQUIPMENT; ORDERING NOTES",
+    "metadata": {
+      "size_bytes": 3662,
+      "pages": 2,
+      "word_count": 269,
+      "headings": [
+        "MERIDIAN SHIP MANAGEMENT - APPROVED",
+        "SUPPLIER DIRECTORY",
+        "SUP-01 ORION MARINE ENGINE PARTS",
+        "SUP-02 NORDKAPP TURBO AND HYDRAULICS",
+        "SUP-03 PACIFIC GENSET SUPPLY",
+        "SUP-04 SEPARATOR SERVICES ASIA",
+        "SUP-05 HARBOUR PUMP AND SEAL CO.",
+        "SUP-06 BALTIC COMPRESSOR PARTS",
+        "SUP-07 SAFESEA SYSTEMS",
+        "SUP-08 DECKLINE EQUIPMENT",
+        "ORDERING NOTES"
+      ]
+    }
+  }
+]

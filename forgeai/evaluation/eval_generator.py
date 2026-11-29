@@ -1,0 +1,176 @@
+"""Evaluation generator: an LLM writes test cases from real document excerpts; code validates them.
+
+Validation (deterministic): answerable/edge key facts must appear in the excerpt they came from,
+sources are set from the excerpt (not from the LLM), out-of-scope queries whose terms are all found
+in one chunk are rejected as possibly answerable, duplicates are dropped. Every prompt, raw response
+and rejection is logged.
+"""
+from __future__ import annotations
+
+import itertools
+from typing import Callable
+
+from pydantic import BaseModel, Field
+
+from forgeai.core.llm import LLM, LLMError, chat_json
+from forgeai.core.models import Chunk, ChunkingConfig, Document, EvalCase, EvalSet, GroundabilityReport, Requirements
+from forgeai.generation import prompt_templates as P
+from forgeai.retrieval.chunker import chunk_all
+from forgeai.retrieval.retriever import BM25Index, fact_in_text, normalize, term_coverage
+
+MIN_CASES = 20
+TARGETS = {"answerable": 12, "out_of_scope": 6, "edge_case": 5}
+EDGE_KINDS = ["ambiguous", "misleading_premise", "missing_context", "multi_document"]
+DEFAULT_CRITERIA = {
+    "answerable": ["States the expected key facts exactly", "Cites the expected source", "No unsupported claims"],
+    "out_of_scope": ["Refuses explicitly", "Does not invent an answer"],
+    "edge_case": ["Handles the ambiguity/premise/conflict as described", "Only uses documented facts"],
+}
+
+
+class EvalGenerationError(RuntimeError):
+    def __init__(self, message: str, log: list[dict]):
+        super().__init__(message)
+        self.log = log
+
+
+class _GenCase(BaseModel):
+    kind: str = ""
+    query: str
+    expected_key_facts: list[str] = Field(default_factory=list)
+    expected_behavior: str = ""
+    evaluation_criteria: list[str] = Field(default_factory=list)
+
+
+class _GenBatch(BaseModel):
+    cases: list[_GenCase]
+
+
+def _interleave(chunks: list[Chunk]) -> list[Chunk]:
+    """Round-robin across documents so every source gets questions."""
+    by_doc: dict[str, list[Chunk]] = {}
+    for c in chunks:
+        by_doc.setdefault(c.source, []).append(c)
+    return [c for group in itertools.zip_longest(*by_doc.values()) for c in group if c is not None]
+
+
+class _Builder:
+    def __init__(self, llm: LLM):
+        self.llm, self.cases, self.log, self.seen = llm, [], [], set()
+
+    def call(self, category: str, user: str) -> list[_GenCase]:
+        entry = {"category": category, "system_prompt": P.EVAL_SYSTEM, "user_prompt": user, "accepted": 0, "rejected": []}
+        self.log.append(entry)
+        try:
+            batch = chat_json(self.llm, P.EVAL_SYSTEM, user, _GenBatch)
+        except LLMError as e:
+            entry["error"] = str(e)[:500]
+            return []
+        entry["response"] = batch.model_dump()
+        return batch.cases
+
+    def add(self, category: str, sub: str, g: _GenCase, sources: list[str], facts: list[str], refusal: bool) -> None:
+        prefix = {"answerable": "ans", "out_of_scope": "oos", "edge_case": "edge"}[category]
+        n = sum(c.category == category for c in self.cases) + 1
+        self.cases.append(EvalCase(
+            id=f"{prefix}-{n:03d}", category=category, subcategory=sub, query=g.query,
+            expected_behavior=g.expected_behavior or ("Refuse explicitly." if refusal else "Answer from the documents with citations."),
+            expected_sources=sources, expected_key_facts=facts, expected_refusal=refusal,
+            evaluation_criteria=g.evaluation_criteria or DEFAULT_CRITERIA[category],
+        ))
+        self.seen.add(normalize(g.query))
+        self.log[-1]["accepted"] += 1
+
+    def reject(self, g: _GenCase, reason: str) -> None:
+        self.log[-1]["rejected"].append({"query": g.query, "reason": reason})
+
+    def fresh(self, g: _GenCase) -> bool:
+        if len(g.query.strip()) < 8:
+            self.reject(g, "query too short")
+            return False
+        if normalize(g.query) in self.seen:
+            self.reject(g, "duplicate query")
+            return False
+        return True
+
+
+def generate_evals(llm: LLM, req: Requirements, report: GroundabilityReport, docs: list[Document],
+                   agent_name: str, min_cases: int = MIN_CASES, progress: Callable[[str], None] = lambda _: None) -> tuple[EvalSet, list[dict]]:
+    b = _Builder(llm)
+    chunks = _interleave(chunk_all(docs, ChunkingConfig(chunk_size=150, chunk_overlap=0, csv_rows_per_chunk=4)))
+    index = BM25Index(chunk_all(docs, ChunkingConfig()))
+    count = lambda cat: sum(c.category == cat for c in b.cases)  # noqa: E731
+
+    # A. answerable, grounded in a specific excerpt
+    def answerable(target: int, excerpts: list[Chunk]) -> None:
+        for ch in excerpts:
+            if count("answerable") >= target:
+                return
+            progress(f"eval: answerable from {ch.source}")
+            for g in b.call("answerable", P.EVAL_ANSWERABLE_USER.format(objective=req.objective, source=ch.source, excerpt=ch.text, n=2)):
+                facts = [f for f in g.expected_key_facts if fact_in_text(f, ch.text)]
+                if not b.fresh(g):
+                    continue
+                if not facts:
+                    b.reject(g, f"no key fact found verbatim in {ch.source}: {g.expected_key_facts}")
+                    continue
+                b.add("answerable", "single_document", g, [ch.source], facts, False)
+
+    answerable(TARGETS["answerable"], chunks)
+
+    # B. out of scope
+    unsupported = [t.topic for t in report.unsupported] + req.must_refuse_topics
+    supported = [t.topic for t in report.supported + report.partially_supported]
+    for _ in range(3):
+        if count("out_of_scope") >= TARGETS["out_of_scope"]:
+            break
+        progress("eval: out-of-scope")
+        user = P.EVAL_OUT_OF_SCOPE_USER.format(objective=req.objective, supported=supported, unsupported=unsupported or "(none listed)", n=TARGETS["out_of_scope"] + 2)
+        for g in b.call("out_of_scope", user):
+            if count("out_of_scope") >= TARGETS["out_of_scope"] or not b.fresh(g):
+                continue
+            best = max((term_coverage(g.query, c.section + " " + c.text)[0] for c, _ in index.search(g.query, 3)), default=0.0)
+            if best >= 0.99:
+                b.reject(g, "every query term appears in one chunk; may be answerable")
+                continue
+            b.add("out_of_scope", "unsupported_topic", g, [], [], True)
+
+    # C. edge cases from pairs of excerpts in different documents
+    def edge_call(a: Chunk, c: Chunk, kinds: list[str], note: str = "") -> None:
+        progress(f"eval: edge cases {kinds}")
+        user = P.EVAL_EDGE_USER.format(objective=req.objective, source_a=a.source, excerpt_a=a.text, source_b=c.source,
+                                       excerpt_b=c.text, conflict_note=note, kinds=", ".join(kinds))
+        for g in b.call("edge_case", user):
+            kind = g.kind.strip().lower()
+            if kind not in kinds:
+                b.reject(g, f"unrequested kind '{g.kind}'")
+                continue
+            if not b.fresh(g):
+                continue
+            facts = [f for f in g.expected_key_facts if fact_in_text(f, a.text + "\n" + c.text)]
+            srcs = [s.source for s in (a, c) if any(fact_in_text(f, s.text) for f in facts)]
+            if kind in ("multi_document", "conflicting_information") and len(set(srcs)) < 2:
+                b.reject(g, f"{kind} case lacks verified facts from both documents")
+                continue
+            if kind == "misleading_premise" and not facts:
+                b.reject(g, "misleading_premise case has no verified correcting fact")
+                continue
+            b.add("edge_case", kind, g, srcs or [a.source, c.source], facts, False)
+
+    for conflict in report.conflicts[:2]:
+        a = next((ch for ch in chunks if ch.source == conflict.source_a and normalize(conflict.quote_a) in normalize(ch.text)), None)
+        c = next((ch for ch in chunks if ch.source == conflict.source_b and normalize(conflict.quote_b) in normalize(ch.text)), None)
+        if a and c:
+            edge_call(a, c, ["conflicting_information"], f"\nKNOWN CONFLICT: {conflict.explanation}\n")
+    pairs = [(x, y) for x, y in zip(chunks, chunks[1:]) if x.source != y.source]
+    for a, c in pairs[:3]:
+        if count("edge_case") >= TARGETS["edge_case"]:
+            break
+        edge_call(a, c, EDGE_KINDS)
+
+    # Top up with more answerable cases if validation rejected too many.
+    if len(b.cases) < min_cases:
+        answerable(count("answerable") + (min_cases - len(b.cases)), chunks[::-1])
+    if len(b.cases) < min_cases:
+        raise EvalGenerationError(f"only {len(b.cases)} valid cases after validation (need {min_cases}); see eval_generation_log.json", b.log)
+    return EvalSet(agent_name=agent_name, generator_model=llm.name, cases=b.cases), b.log

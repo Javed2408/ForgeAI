@@ -1,0 +1,216 @@
+# ForgeAI: the agent that builds agents
+
+ForgeAI takes a one-paragraph brief and a folder of documents. It produces a declarative,
+document-grounded agent, the evaluation suite that tests it, scores from an automated judge,
+up to three targeted improvement iterations, and an honest report. Everything runs locally
+through a Python CLI with Ollama.
+
+> **Verification status (read this first).** The container this was built in could not reach
+> Ollama's download or model registry. Model access was requested and declined. So:
+> - **Verified:** 38 unit and integration tests. They cover document loading, retrieval,
+>   groundability, generation, tools, runtime, eval validation, the judge, the optimizer, the
+>   full pipeline and the CLI. They use real documents and a scripted stand-in for the LLM only.
+> - **Not verified:** real model inference. `artifacts/hr_policy` and `artifacts/procurement`
+>   contain only what ran: the document inventory and a report that stops at `llm_preflight`,
+>   says **NOT READY** and gives **no score**. Run the commands below on a machine with Ollama
+>   to produce the full artifacts.
+
+## Architecture
+
+```
+brief + docs ─▶ Intake interviewer ─▶ Requirements ─▶ Groundability guard ─▶ Agent generator
+                (≤5 questions,        document        (evidence per topic,    (deterministic JSON,
+                 skippable)                            conflicts, gaps)        tools, refusal rules)
+                                                                                   │
+report.md ◀─ Critic-optimizer (≤3) ◀─ Automated judge ◀─ Evaluation generator ◀────┘
+             one targeted fix per      deterministic +    LLM-written, code-validated,
+             iteration, revert if      LLM rubric         ≥20 cases
+             no gain
+```
+
+| Module | Responsibility | LLM? |
+|---|---|---|
+| `intake/document_loader.py` | PDF/TXT/MD/CSV → text, headings, columns, row and word counts | no |
+| `intake/interviewer.py` | at most 5 clarifying questions (any can be skipped) → `Requirements` | yes |
+| `grounding/guard.py` | BM25 evidence coverage per topic. LLM review may only **downgrade**; conflicts kept only if both quotes are found verbatim | coverage: no; review: yes |
+| `generation/agent_generator.py` | `AgentDefinition` JSON. Unsupported and must-refuse topics become refusal rules, and the prompt is rendered from them | no (by design) |
+| `tools/` | `csv_lookup`, `calculator` (AST-safe), `weather` (Open-Meteo), `date_time` | no |
+| `evaluation/eval_generator.py` | answerable, out-of-scope and edge cases from real excerpts; facts must be verbatim in the source | yes, validated |
+| `evaluation/judge.py` | deterministic checks + 0–2 LLM rubric, graded twice with blocks swapped | partly |
+| `optimization/optimizer.py` | classify failures, apply one fix, re-run, keep or revert | no |
+| `runtime/agent_runtime.py` | generic runner for **any** agent JSON; registers only its selected tools | yes |
+| `reporting/report_generator.py` | 12-section report and readiness verdict | no |
+| `pipeline.py` | orchestration. Writes every artifact as soon as it exists, and a report even on failure | – |
+
+The LLM provider is any object with `chat(messages, schema) -> str` (`core/llm.py`). `OllamaLLM`
+is the only real provider. It uses Ollama's JSON-schema `format`, temperature 0 and a fixed seed.
+
+## Installation and model setup
+
+```bash
+cd ForgeAI
+pip install -r requirements.txt
+```
+
+```bash
+ollama pull llama3.2:3b
+```
+
+```bash
+cp .env.example .env
+```
+
+```bash
+python -m forgeai check
+```
+
+Set `FORGEAI_MODEL` to any pulled chat model. Setting `FORGEAI_JUDGE_MODEL` to a different model
+reduces self-preference bias. Other settings are in `.env.example`. No API keys are used.
+
+## CLI usage
+
+```bash
+python -m forgeai demo hr_policy
+```
+
+```bash
+python -m forgeai demo procurement
+```
+
+```bash
+python -m forgeai run --agent artifacts/hr_policy/agent.json
+```
+
+```bash
+python -m forgeai run --agent artifacts/procurement/agent.json --query "What is the unit price and lead time of MSP-1004?"
+```
+
+```bash
+python -m pytest
+```
+
+`demo` skips clarifying questions by default (they are recorded as skipped). Add `--interactive`
+to answer them.
+
+### Your own brief and document folder
+
+```bash
+python -m forgeai build --brief "Build an assistant that ..." --docs path/to/folder --out artifacts/my_agent
+```
+
+`--brief` accepts text or a path to a text file. The folder may hold any mix of `.pdf`, `.txt`,
+`.md` and `.csv` files. Unsupported or unreadable files are skipped and listed in the report.
+Questions are asked in the terminal; press Enter to skip any of them, or pass `--non-interactive`.
+Nothing about either demo is hardcoded. Tool selection, chunking, evals and refusal rules all
+come from the brief and the files.
+
+## How the factory works
+
+1. **Intake.** The LLM sees the brief plus a document inventory (names, headings, CSV columns,
+   opening text) and asks at most 5 questions. Requirements are then drafted. `knowledge_sources`
+   is filled from the files, never by the LLM, and unknown tool names are dropped.
+2. **Groundability.** Each requested topic is supported only if one retrieved chunk contains at
+   least 75% of its terms; at 34% it is partial; below that it is unsupported. The LLM review can
+   lower a status and report contradictions. A contradiction is kept only when both quotes are
+   found verbatim. The report lists supported, partial and unsupported topics, conflicts, missing
+   sources and recommended restrictions.
+3. **Agent generation** is deterministic so nothing can soften a restriction:
+   - every unsupported or must-refuse topic becomes a `refusal_rule` and appears in the prompt's
+     RESTRICTED section;
+   - partial topics and conflicts become grounding instructions;
+   - if no topic is supported, the build fails instead of producing a confident empty agent.
+4. **Tool selection.** A tool is attached only if the user's own words (brief and answers) contain
+   its trigger phrases. `csv_lookup` also needs a CSV document. The LLM's suggestions are logged in
+   `tool_selection.json`, but they cannot add a tool on their own. The HR brief gets **no tools**;
+   the procurement brief gets `csv_lookup`, `calculator` and `date_time`. Neither gets weather.
+5. **Retrieval config.** BM25 with 120-word chunks and 30-word overlap. CSVs are chunked one row
+   per chunk so a part or supplier record stays whole, and tabular corpora get top_k 6 instead of 4.
+   With no tools attached, a retrieval gate refuses without calling the LLM when nothing matches.
+
+## How evaluations work
+
+- **Answerable cases:** the LLM is given a specific excerpt; each key fact must appear in that
+  excerpt (numbers exact), and the expected source is set from the excerpt.
+- **Out-of-scope cases:** built from unsupported and must-refuse topics. A case is rejected if all
+  of its terms appear in a single chunk, since it may be answerable.
+- **Edge cases:** ambiguous, misleading premise, missing context, multi-document (facts verified
+  in both documents) and conflicting information (built from verified conflicts).
+- Duplicates are dropped. Fewer than 20 valid cases is a hard error.
+- Every prompt, raw response and rejected candidate is saved in `eval_generation_log.json`.
+
+**Judge.** Six dimensions: groundedness, factual correctness, source usage, refusal, completeness
+and contract compliance.
+- *Deterministic checks:* refusal flag, key-fact recall, cited sources that were actually
+  retrieved, every number in the answer present in the evidence, and contract errors.
+- *LLM rubric:* 0–2 for groundedness, correctness and completeness.
+- *Bias defences:*
+  - Position bias: each answer is graded twice with the evidence and answer blocks swapped; scores
+    are averaged and disagreement is recorded.
+  - Verbosity bias: the rubric says to ignore length, and the LLM's factual score is capped at
+    recall + 0.5.
+  - Self-preference: answers are anonymised, the judge model can be set separately, and refusal
+    cases are judged deterministically.
+- A case passes only if the refusal and contract checks pass, groundedness ≥ 0.5, key-fact recall
+  ≥ 0.5 and overall ≥ 0.7. Citing a source name earns nothing unless that source was retrieved and
+  its facts appear.
+- Failures are classified as `retrieval_miss`, `prompt_defect`, `hallucination` or
+  `wrong_refusal`.
+
+## How optimization works
+
+At most 3 iterations (hard cap). Each iteration takes the most common failure category with an
+untried fix and applies **one** targeted change:
+
+| Failure | Fixes, in order |
+|---|---|
+| retrieval_miss | top_k +2 → smaller chunks with more overlap → disable retrieval gate |
+| hallucination | strict-grounding rule → restate restricted topics |
+| wrong_refusal | lower retrieval gate (if it caused the refusal) → clarify the supported/unsupported boundary |
+| prompt_defect | exact-facts instruction, or a contract reminder if contract errors dominate |
+
+The full suite is then re-run. The change is kept only if the pass rate (then the score) improves;
+otherwise it is reverted and logged as such. Eval queries are never copied into the prompt, which
+would overfit to the test set. The loop stops early when the threshold (default 80%) is met.
+
+## Generated artifacts (`artifacts/<name>/`)
+
+| File | Contents |
+|---|---|
+| `brief.txt`, `documents.json` | input and inventory |
+| `clarifying_questions.json`, `requirements.json` | intake |
+| `groundability_report.json` | evidence, gaps and conflicts |
+| `agent_initial.json`, `agent.json` | first and final (best) definitions |
+| `tool_selection.json` | tool decisions and reasons |
+| `eval_set.json`, `eval_generation_log.json` | test cases, prompts and rejections |
+| `scorecards/*.json`, `final_scorecard.json` | per-case scores and evidence |
+| `optimization_log.json` | per-iteration change log |
+| `report.md` | the 12-section human-readable report |
+
+## Demo data (synthetic, fictional companies)
+
+- **`data/demos/hr_policy`**: leave policy (MD), attendance policy (TXT), benefits guide (PDF) and
+  holiday policy (MD).
+  - Deliberate conflict: sick leave is 12 days in one document and 10 in another.
+  - Deliberate gaps: salary dates, appraisals, stock options, notice period.
+- **`data/demos/procurement`**: parts catalogue (CSV), inventory levels (CSV), supplier directory
+  (PDF) and procurement policy (MD).
+  - Deliberate conflict: 3 quotations are required above USD 10,000 in one document and above
+    USD 5,000 in another.
+  - Deliberate gaps: freight costs, customs duties, warranty terms.
+- `data/demos/make_pdfs.py` regenerates the PDFs (needs `reportlab`).
+
+## Known limitations
+
+- Real model inference was not run in the build environment (see the status box above), so there
+  are no real demo scores yet.
+- Retrieval is lexical (BM25 with plural folding); paraphrases with no shared words can be missed.
+- Groundability coverage is term-based. Generic overlap can mark a topic partial, which is
+  conservative, and only the LLM review refines it.
+- Small local models (3B) may produce invalid JSON more often. `chat_json` retries with the error
+  shown to the model, and a runtime contract failure counts as a failed case, never a pass.
+- The eval set is generated by a local model and is small. Passing it is evidence, not proof of
+  production readiness.
+- Tool selection uses trigger phrases. A brief that needs a tool without saying so will not get it.
+  This is deliberate: under-attaching is safer than over-attaching.
+- On CPU-only machines a full run makes several hundred LLM calls and can take an hour or more.
+  `FORGEAI_JUDGE_SWAP=0` halves the judge calls.

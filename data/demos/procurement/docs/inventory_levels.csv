@@ -1,0 +1,19 @@
+part_number,vessel,storage_location,on_hand,minimum_stock,reorder_quantity,last_counted
+MSP-1001,MV Coral Star,Engine store rack A2,6,4,6,2026-10-15
+MSP-1001,MV Northern Tern,Engine store rack B1,2,4,6,2026-10-20
+MSP-1002,MV Coral Star,Engine store rack A3,3,2,4,2026-10-15
+MSP-1003,MV Coral Star,Heavy spares room,1,1,1,2026-10-15
+MSP-1003,MV Northern Tern,Heavy spares room,0,1,1,2026-10-20
+MSP-1004,MV Northern Tern,Turbocharger spares crate,1,1,1,2026-10-20
+MSP-1005,MV Coral Star,Generator store shelf G1,2,2,2,2026-10-15
+MSP-1006,MV Coral Star,Generator store shelf G2,14,12,24,2026-10-15
+MSP-1006,MV Northern Tern,Generator store shelf G2,5,12,24,2026-10-20
+MSP-1007,MV Northern Tern,Purifier room locker,1,1,1,2026-10-20
+MSP-1008,MV Coral Star,Purifier room locker,2,2,4,2026-10-15
+MSP-1009,MV Coral Star,Pump store P1,1,2,2,2026-10-15
+MSP-1011,MV Northern Tern,Compressor room locker,2,2,2,2026-10-20
+MSP-1015,MV Coral Star,Engine control room cabinet,1,1,1,2026-10-15
+MSP-1016,MV Coral Star,Safety store,8,10,10,2026-10-15
+MSP-1016,MV Northern Tern,Safety store,12,10,10,2026-10-20
+MSP-1017,MV Northern Tern,Deck store,2,2,2,2026-10-20
+MSP-1018,MV Coral Star,Deck store,1,1,1,2026-10-15

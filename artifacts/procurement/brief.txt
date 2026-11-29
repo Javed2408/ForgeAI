@@ -1,0 +1,1 @@
+Build an assistant that helps procurement staff find ship-spares information, supplier details, part specifications and inventory information. It should look up part numbers and stock levels in the catalogue and inventory spreadsheets, calculate order totals and quantities, and estimate delivery dates from supplier lead times, while following the procurement policy.

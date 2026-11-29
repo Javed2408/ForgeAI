@@ -1,0 +1,1 @@
+Build an assistant that answers employee questions about company HR policies, leave, attendance and benefits using the supplied documents. Employees should get short, accurate answers with the policy source named, and the assistant must not guess when a policy does not cover the question.

@@ -1,0 +1,78 @@
+[
+  {
+    "name": "attendance_policy.txt",
+    "doc_type": "txt",
+    "summary": "TXT, 256 words. Sections: BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY; WORKING HOURS; RECORDING ATTENDANCE; LATE ARRIVAL; REMOTE WORK; SICK ABSENCE; WORK ON WEEKLY OFFS AND HOLIDAYS; UNAUTHORISED ABSENCE",
+    "metadata": {
+      "size_bytes": 1573,
+      "word_count": 256,
+      "headings": [
+        "BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY",
+        "WORKING HOURS",
+        "RECORDING ATTENDANCE",
+        "LATE ARRIVAL",
+        "REMOTE WORK",
+        "SICK ABSENCE",
+        "WORK ON WEEKLY OFFS AND HOLIDAYS",
+        "UNAUTHORISED ABSENCE"
+      ]
+    }
+  },
+  {
+    "name": "employee_benefits.pdf",
+    "doc_type": "pdf",
+    "summary": "PDF, 233 words, 1 pages. Sections: BLUEFIN ANALYTICS PVT. LTD. - EMPLOYEE; BENEFITS GUIDE 2026; GROUP MEDICAL INSURANCE; LIFE AND ACCIDENT COVER; RETIREMENT BENEFITS; MEAL AND INTERNET ALLOWANCES; LEARNING ALLOWANCE; WELLNESS",
+    "metadata": {
+      "size_bytes": 3009,
+      "pages": 1,
+      "word_count": 233,
+      "headings": [
+        "BLUEFIN ANALYTICS PVT. LTD. - EMPLOYEE",
+        "BENEFITS GUIDE 2026",
+        "GROUP MEDICAL INSURANCE",
+        "LIFE AND ACCIDENT COVER",
+        "RETIREMENT BENEFITS",
+        "MEAL AND INTERNET ALLOWANCES",
+        "LEARNING ALLOWANCE",
+        "WELLNESS"
+      ]
+    }
+  },
+  {
+    "name": "holiday_policy.md",
+    "doc_type": "md",
+    "summary": "MD, 221 words. Sections: Bluefin Analytics Pvt. Ltd. - Holiday Policy 2026; Entitlement; Fixed holidays 2026; Floating holidays; Holidays on weekends; Working on a holiday",
+    "metadata": {
+      "size_bytes": 1190,
+      "word_count": 221,
+      "headings": [
+        "Bluefin Analytics Pvt. Ltd. - Holiday Policy 2026",
+        "Entitlement",
+        "Fixed holidays 2026",
+        "Floating holidays",
+        "Holidays on weekends",
+        "Working on a holiday"
+      ]
+    }
+  },
+  {
+    "name": "leave_policy.md",
+    "doc_type": "md",
+    "summary": "MD, 377 words. Sections: Bluefin Analytics Pvt. Ltd. - Leave Policy; 1. Leave year; 2. Annual (earned) leave; 3. Casual leave; 4. Sick leave; 5. Maternity and paternity leave; 6. Bereavement leave; 7. Leave without pay; 8. Probation",
+    "metadata": {
+      "size_bytes": 2145,
+      "word_count": 377,
+      "headings": [
+        "Bluefin Analytics Pvt. Ltd. - Leave Policy",
+        "1. Leave year",
+        "2. Annual (earned) leave",
+        "3. Casual leave",
+        "4. Sick leave",
+        "5. Maternity and paternity leave",
+        "6. Bereavement leave",
+        "7. Leave without pay",
+        "8. Probation"
+      ]
+    }
+  }
+]

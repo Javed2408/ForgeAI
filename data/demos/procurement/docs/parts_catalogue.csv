@@ -1,0 +1,19 @@
+part_number,description,equipment,maker,specification,unit,unit_price_usd,preferred_supplier_id,lead_time_days,criticality
+MSP-1001,Fuel injector nozzle,Main engine MAN B&W 6S50MC-C,MAN Energy Solutions,Nozzle 0.75 mm x 9 holes; opening pressure 350 bar,piece,420.00,SUP-01,21,A
+MSP-1002,Cylinder liner O-ring kit,Main engine MAN B&W 6S50MC-C,MAN Energy Solutions,Viton O-rings set of 4; temperature rating 200 C,kit,185.00,SUP-01,14,A
+MSP-1003,Exhaust valve spindle,Main engine MAN B&W 6S50MC-C,MAN Energy Solutions,Nimonic 80A spindle; seat diameter 182 mm,piece,6850.00,SUP-01,45,A
+MSP-1004,Turbocharger cartridge,Turbocharger ABB TPL65,ABB Turbocharging,TPL65-B cartridge assembly; max speed 21600 rpm,piece,38500.00,SUP-02,60,A
+MSP-1005,Piston ring set,Generator engine Yanmar 6EY18,Yanmar,4 rings per set; bore 180 mm; chrome-ceramic coated,set,310.00,SUP-03,18,B
+MSP-1006,Lube oil filter element,Generator engine Yanmar 6EY18,Yanmar,10 micron paper element; flow 120 L/min,piece,46.50,SUP-03,7,C
+MSP-1007,Fuel oil purifier bowl disc set,Separator Alfa Laval S821,Alfa Laval,Stainless steel discs set of 98,set,2240.00,SUP-04,30,B
+MSP-1008,Purifier sealing ring kit,Separator Alfa Laval S821,Alfa Laval,Nitrile seals intermediate service kit,kit,395.00,SUP-04,10,B
+MSP-1009,Centrifugal pump mechanical seal,Sea water pump Shinko GVD200,Shinko Industries,Seal size 45 mm; SiC/carbon faces,piece,780.00,SUP-05,25,A
+MSP-1010,Pump impeller,Sea water pump Shinko GVD200,Shinko Industries,Bronze impeller diameter 260 mm,piece,1950.00,SUP-05,35,B
+MSP-1011,Air compressor valve plate,Main air compressor Sperre HL2/77,Sperre,LP stage valve plate complete,piece,640.00,SUP-06,28,A
+MSP-1012,Compressor overhaul gasket set,Main air compressor Sperre HL2/77,Sperre,Full gasket set for one compressor,set,215.00,SUP-06,14,C
+MSP-1013,Boiler burner nozzle,Auxiliary boiler Aalborg OL,Alfa Laval,Return-flow nozzle 60 degree; 160 kg/h,piece,290.00,SUP-04,21,B
+MSP-1014,Steering gear hydraulic pump,Steering gear Rolls-Royce SR642,Kongsberg Maritime,Axial piston pump 63 cc/rev,piece,12400.00,SUP-02,50,A
+MSP-1015,Oily water separator 15 ppm sensor,OWS Deckma OMD-2008,Deckma Hamburg,15 ppm bilge alarm sensor cell,piece,1680.00,SUP-07,20,A
+MSP-1016,Fire detector optical smoke head,Fire alarm system Consilium,Consilium,Optical smoke detector EN54-7 approved,piece,95.00,SUP-07,10,A
+MSP-1017,Lifeboat release hook spring kit,Lifeboat davit Fassmer,Fassmer,On-load release spring and pin kit,kit,520.00,SUP-08,30,A
+MSP-1018,Mooring winch brake lining,Mooring winch,Pusnes,Asbestos-free brake band lining 1200 mm,set,860.00,SUP-08,40,B
