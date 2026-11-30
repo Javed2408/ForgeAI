@@ -199,7 +199,8 @@ come from the brief and the files.
   are rejected as facts. Questions about the document itself (owner, revision, disclaimer) are
   rejected unless the brief asks for them.
 - **Out-of-scope cases:** built from unsupported and must-refuse topics. A case is rejected if the
-  guard's evidence score for the query is ≥ 0.34, since it may be answerable.
+  guard's evidence score for the query is ≥ 0.34, since it may be answerable. Each retry (up to 5) lists the
+  questions already rejected, because at temperature 0 an unchanged prompt returns the same candidates.
 - **Edge cases:** ambiguous, misleading premise, missing context, multi-document (facts verified
   in both documents) and conflicting information (built from the verified conflict quotes). At most
   2 cases of each kind are accepted.

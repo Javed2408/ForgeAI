@@ -77,6 +77,28 @@ def test_answerable_questions_are_not_accepted_as_out_of_scope(hr_docs):
     assert not any("paid holidays" in q or "working hours" in q for q in oos)
 
 
+def test_out_of_scope_retries_feed_back_rejections(hr_docs):
+    # run 2 (HR): every retry sent the same prompt, so the 3B model (temperature 0) repeated the same
+    # answerable questions three times and only 1 out-of-scope case survived
+    answerable = [{"query": q} for q in ["How many paid sick leaves do I get per year?", "What is the company policy on remote work?",
+                                         "What is the policy on taking leave for bereavement?"]]
+
+    def handler(m):
+        user = m[1]["content"]
+        if "must REFUSE" in user:
+            if "ALREADY REJECTED" not in user:
+                return {"cases": answerable}  # what a deterministic model returns for the bare prompt
+            assert "remote work" in user  # earlier rejections are listed
+            return {"cases": [{"query": f"What is the policy on {t}?"} for t in ["stock option vesting", "bonus payout month", "dress code"]]}
+        return eval_handler(m)
+
+    req = make_requirements(hr_docs, ["sick leave", "annual leave", "remote work"], refuse=["legal advice"])
+    evals, log = generate_evals(ScriptedLLM(handler), req, check(req, hr_docs), hr_docs, "hr")
+    assert sum(c.category == "out_of_scope" for c in evals.cases) >= 3
+    prompts = [e["user_prompt"] for e in log if e["category"] == "out_of_scope"]
+    assert len(prompts) >= 2 and prompts[0] != prompts[1]
+
+
 def test_bare_heading_is_not_a_key_fact(hr_docs):
     # run 1: '[BLUEFIN ... ATTENDANCE AND WORKING HOURS POLICY]' was accepted as an expected fact
     def handler(m):

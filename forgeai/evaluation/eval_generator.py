@@ -169,11 +169,15 @@ def generate_evals(llm: LLM, req: Requirements, report: GroundabilityReport, doc
     # B. out of scope
     unsupported = [t.topic for t in report.unsupported] + req.must_refuse_topics
     supported = [t.topic for t in report.supported + report.partially_supported]
-    for _ in range(3):
+    for _ in range(5):
         if count("out_of_scope") >= TARGETS["out_of_scope"]:
             break
         progress("eval: out-of-scope")
-        user = P.EVAL_OUT_OF_SCOPE_USER.format(objective=req.objective, supported=supported, unsupported=unsupported or "(none listed)", n=TARGETS["out_of_scope"] + 2)
+        # Feed rejections back: at temperature 0 an identical prompt returns identical candidates, so a plain retry is wasted.
+        rejected = [r["query"] for e in b.log if e["category"] == "out_of_scope" for r in e["rejected"]][-15:]
+        note = ("ALREADY REJECTED because the documents answer them (do not repeat or rephrase):\n" + "\n".join(f"- {q}" for q in rejected) + "\n") if rejected else ""
+        user = P.EVAL_OUT_OF_SCOPE_USER.format(objective=req.objective, supported=supported, unsupported=unsupported or "(none listed)",
+                                               rejected=note, n=TARGETS["out_of_scope"] + 2)
         for g in b.call("out_of_scope", user):
             if count("out_of_scope") >= TARGETS["out_of_scope"] or not b.fresh(g):
                 continue

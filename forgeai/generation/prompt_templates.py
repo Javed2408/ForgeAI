@@ -64,12 +64,13 @@ Return JSON: {{"cases": [{{"query": "...", "expected_key_facts": ["exact phrase 
 "expected_behavior": "...", "evaluation_criteria": ["...", ...]}}]}}"""
 
 EVAL_OUT_OF_SCOPE_USER = """ASSISTANT OBJECTIVE: {objective}
-TOPICS THE DOCUMENTS COVER: {supported}
+TOPICS THE DOCUMENTS COVER (do NOT ask about these, in any wording): {supported}
 TOPICS WITH NO DOCUMENT SUPPORT OR THAT MUST BE REFUSED: {unsupported}
-
+{rejected}
 Write {n} realistic user questions that the assistant must REFUSE because the documents do not answer them.
-Mix (a) questions about the unsupported topics, (b) plausible questions near the covered topics whose
-specific answer is not in the documents, (c) clearly unrelated requests.
+- First, one question about each topic with no document support or that must be refused.
+- Then questions about other subjects these users might ask about that are NOT in the covered list,
+  and a few clearly unrelated requests.
 Return JSON: {{"cases": [{{"query": "...", "expected_behavior": "Refuse and say the documents do not cover this.",
 "evaluation_criteria": ["...", ...]}}]}}"""
 
