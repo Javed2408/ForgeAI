@@ -55,8 +55,11 @@ def test_eval_set_must_contain_refusal_and_edge_cases(hr_docs):
         return eval_handler(m)
 
     req = make_requirements(hr_docs, ["sick leave", "annual leave"])
-    with pytest.raises(EvalGenerationError, match="categories below minimum"):
+    with pytest.raises(EvalGenerationError) as err:
         generate_evals(ScriptedLLM(handler), req, check(req, hr_docs), hr_docs, "hr", min_cases=5)
+    msg = str(err.value)
+    assert "out_of_scope: 0 valid, need 3" in msg and "edge_case: 0 valid, need 3" in msg
+    assert "no valid 'ambiguous' edge case" in msg and "no valid 'conflicting_information' edge case" in msg  # HR has a verified conflict
 
 
 def test_answerable_questions_are_not_accepted_as_out_of_scope(hr_docs):

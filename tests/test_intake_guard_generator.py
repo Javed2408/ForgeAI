@@ -50,9 +50,9 @@ def test_guard_detects_supported_and_unsupported(hr_docs):
     req = make_requirements(hr_docs, ["sick leave", "medical insurance", "stock options", "salary payment dates"], refuse=["legal advice"])
     g = check(req, hr_docs)
     assert {t.topic for t in g.supported} == {"sick leave", "medical insurance"}
-    assert {t.topic for t in g.unsupported} == {"stock options"}
-    # term overlap ('salary', 'date of joining') makes this partial, never supported; the LLM review can downgrade it
-    assert [t.topic for t in g.partially_supported] == ["salary payment dates"]
+    # 'salary' and 'date' occur only in unrelated sentences ("deducted from salary", "date of joining"),
+    # so sentence-level evidence finds no support (run 1's chunk-level overlap called this partial)
+    assert {t.topic for t in g.unsupported} == {"stock options", "salary payment dates"}
     assert all(t.evidence for t in g.supported)
     assert any("stock options" in r and r.startswith("Refuse") for r in g.recommended_restrictions)
     assert any("legal advice" in r for r in g.recommended_restrictions)

@@ -6,7 +6,7 @@ up to three targeted improvement iterations, and an honest report. Everything ru
 through a Python CLI with Ollama.
 
 > **Verification status (read this first).**
-> - **Unit/integration tests:** 45 pass. They use real documents and a scripted stand-in for the LLM only.
+> - **Unit/integration tests:** 68 pass. They use real documents and a scripted stand-in for the LLM only.
 > - **Real model run 1** (`llama3.2:3b` on a CPU laptop, commit `b99b05f`): both demos ran end to end
 >   and were reported **NOT READY**. That run exposed factory defects, which are fixed below, so the
 >   committed artifacts are from the pre-fix code until the demos are re-run.
@@ -35,7 +35,25 @@ defects:
 | Answerable questions used as out-of-scope ("maximum paid holidays per year") | rejection only when 99% of query terms matched one chunk | reject at 50% |
 | Headings and the synthetic-data disclaimer accepted as key facts | facts validated against chunk text that included the heading | validate against the chunk body; reject bare headings |
 
-Each fix has a regression test in `tests/test_real_run_regressions.py`. Genuine agent errors in
+### Pre-submission review (after run 1)
+
+| Area | Defect | Fix |
+|---|---|---|
+| Groundability | evidence was any co-occurrence of topic words in a 120-word chunk, all words weighted equally | topics are scored against single sentences (with heading and file name as context), each word weighted by IDF; evidence returned is the matching sentences |
+| Conflicts | "similar words + different numbers" could pair different fields | each number is extracted with its unit; a conflict needs the same subject, a differing value in the same unit, an agreeing anchor when the rules have several quantities, and no "unless/otherwise" exception |
+| Eval generation | metadata questions ("Who owns this document?") counted as answerable; no minimum for ambiguous, multi-document or conflict cases; conflict excerpts could be lost at chunk boundaries | metadata questions rejected unless the brief asks for them; minimums enforced (≥5 answerable, ≥3 out-of-scope, ≥3 edge, one ambiguous, one multi-document, one conflict when a conflict exists, ≤2 per edge kind); conflict cases built from the verified quotes; a shortfall raises an error naming each unmet requirement |
+| Out-of-scope validation | term overlap in one chunk | a query is out of scope only if the guard's own evidence score is below the "partial" bar |
+| Judge | LLM averaging inflated partial matches (half the facts scored 0.75); refusals were not checked for invented numbers; a prose refusal with `refused=false` was scored as an answer; citations were not re-checked against retrieval and were not required for a pass; LLM/deterministic disagreements were not recorded | LLM can only lower factual/completeness scores (`min`); refusals with ungrounded numbers fail as hallucinations; prose refusals are recognised and the flag mismatch recorded; a pass needs a cited source that was actually retrieved; every disagreement is recorded on the case, counted on the scorecard and listed in the report |
+| Runtime | a citation fragment like `"policy"` validated as `leave_policy.md` | a citation must be the file name, its stem, or contain the file name |
+| Portability | agents built on Windows stored `..\..\data\...` paths and could not be loaded on Linux/macOS | definitions are written with `/`; the runtime accepts either |
+
+Re-running only the deterministic stages (no LLM review) on run 1's own requirements gives:
+- HR: `attendance policy` changes from unsupported to supported, and `employee benefits` from partial to supported.
+- Procurement: `Inventory information` changes from unsupported to supported, and six partial topics become supported.
+- Conflicts found: exactly the two planted ones (12 vs 10 sick days; 3 quotations above USD 10,000 vs above USD 5,000).
+- Run 1's false conflict (3-day regularisation vs 60-day comp-off) is no longer reported.
+
+Each fix has a regression test in `tests/test_real_run_regressions.py` or `tests/test_review_regressions.py`. Genuine agent errors in
 run 1 are still failed by the fixed judge: an invented "17 days of paid leave" total, a minimum
 stock of "10" where the catalogue says 1, and generic benefits not in the documents.
 
@@ -226,6 +244,9 @@ would overfit to the test set. The loop stops early when the threshold (default 
 ## Known limitations
 
 - Only one real-model run exists (llama3.2:3b, pre-fix). Scores after the fixes are not known until the demos are re-run.
+- Edge cases without key facts (ambiguous, missing context) are scored by the LLM rubric alone; with no LLM judge they cannot fail on content.
+- The out-of-scope gate is deliberately strict and rejects some genuine gaps whose words occur elsewhere (e.g. "relocation allowance" vs "meal allowance").
+- Conflict detection is numeric: contradictions that use no numbers ("must" vs "may") are found only by the LLM review.
 - On a 3B model, extra prompt instructions made answers worse, so the optimizer's prompt patches may not help small models.
 - Retrieval is lexical (BM25 with plural folding); paraphrases with no shared words can be missed.
 - Groundability coverage is term-based. Generic overlap can mark a topic partial, which is

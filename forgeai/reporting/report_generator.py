@@ -97,8 +97,8 @@ def render(d: dict) -> str:
     out += ["## 6. Initial evaluation score", ""]
     out += [f"Overall {_pct(cards[0].overall_score)}, pass rate {_pct(cards[0].pass_rate)} ({cards[0].passed}/{cards[0].total}). Failures: {cards[0].failure_counts or 'none'}", ""] if cards else ["_Not executed._", ""]
 
-    out += ["## 7. Iteration scorecards", "", "| Scorecard | Overall | Pass rate | Passed | Failures by category |", "|---|---|---|---|---|"]
-    out += [f"| {c.label} | {_pct(c.overall_score)} | {_pct(c.pass_rate)} | {c.passed}/{c.total} | {c.failure_counts or '-'} |" for c in cards]
+    out += ["## 7. Iteration scorecards", "", "| Scorecard | Overall | Pass rate | Passed | Failures by category | Judge disagreements |", "|---|---|---|---|---|---|"]
+    out += [f"| {c.label} | {_pct(c.overall_score)} | {_pct(c.pass_rate)} | {c.passed}/{c.total} | {c.failure_counts or '-'} | {c.judge_disagreements} |" for c in cards]
     out += ["", "## 8. Changes made", ""]
     if logs:
         for l in logs:
@@ -111,6 +111,10 @@ def render(d: dict) -> str:
 
     out += ["## 9. Final evaluation score", ""]
     out += [f"**Overall {_pct(final.overall_score)}, pass rate {_pct(final.pass_rate)} ({final.passed}/{final.total}).** By category: {final.by_category}", ""] if final else ["_No score: evaluation did not run._", ""]
+    if final:
+        dis = [r for r in final.results if r.judge_disagreements]
+        out += [f"Judge disagreements (LLM vs deterministic checks; the stricter value was used): {len(dis)}", ""]
+        out += [f"- {r.case_id}: {'; '.join(r.judge_disagreements)}" for r in dis] + ([""] if dis else [])
     out += ["## 10. Remaining failures", ""]
     if final:
         fails = [r for r in final.results if not r.passed]

@@ -108,7 +108,8 @@ def generate_agent(brief: str, req: Requirements, report: GroundabilityReport, d
         allowed_topics=allowed,
         restricted_topics=[r.topic for r in rules],
         grounding_instructions=grounding,
-        knowledge_base=KnowledgeBase(documents=[os.path.relpath(d.path, out_dir.resolve()) for d in docs]),
+        # forward slashes so an agent built on Windows loads anywhere (Windows accepts '/')
+        knowledge_base=KnowledgeBase(documents=[Path(os.path.relpath(d.path, out_dir.resolve())).as_posix() for d in docs]),
         # Row-level CSV chunks keep each part/supplier record whole; tabular corpora need a wider top_k.
         chunking=ChunkingConfig(chunk_size=120, chunk_overlap=30, csv_rows_per_chunk=1),
         retrieval=RetrievalConfig(top_k=6 if has_csv else 4, min_score=0.5),

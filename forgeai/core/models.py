@@ -244,6 +244,7 @@ class CaseResult(BaseModel):
     refused: bool
     citations: list[str]
     llm_judge: dict | None = None
+    judge_disagreements: list[str] = Field(default_factory=list)  # LLM vs deterministic, recorded not hidden
 
 
 class Scorecard(BaseModel):
@@ -254,6 +255,7 @@ class Scorecard(BaseModel):
     total: int
     by_category: dict[str, dict]
     failure_counts: dict[str, int]
+    judge_disagreements: int = 0
     results: list[CaseResult]
 
 

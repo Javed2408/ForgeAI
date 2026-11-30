@@ -40,7 +40,7 @@ class AgentRuntime:
         self.agent, self.llm = agent, llm
         docs = []
         for rel in agent.knowledge_base.documents:
-            p = (base_dir / rel).resolve()
+            p = (base_dir / rel.replace("\\", "/")).resolve()  # definitions written on Windows use backslashes
             if not p.is_file():
                 raise FileNotFoundError(f"knowledge-base document missing: {p}")
             docs.append(load_document(p))
@@ -96,7 +96,8 @@ class AgentRuntime:
         valid_sources = {r.source for r in retrieved} | {f"tool:{c['tool']}" for c in tool_calls if c["result"].get("ok")}
         citations, invalid = [], []
         for c in step.citations:
-            match = next((s for s in valid_sources if s in c or c in s), None) if c.strip() else None
+            # exact name, or the name inside a longer citation ("leave_policy.md, section 4"); a fragment like "policy" is not a citation
+            match = next((s for s in valid_sources if c.strip() in (s, s.rsplit(".", 1)[0]) or s in c), None)
             (citations if match else invalid).append(match or c)
         citations = list(dict.fromkeys(citations))
         if not step.answer.strip():
