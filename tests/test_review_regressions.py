@@ -221,3 +221,13 @@ def test_scorecard_counts_disagreements_and_report_shows_them(tmp_path):
     md = render({"name": "x", "brief": "b", "stages": [], "threshold": 0.8, "timestamp": "t", "scorecards": [card], "final": card})
     assert "Judge disagreements" in md and "| 1 |" in md
     json.loads(card.model_dump_json())  # serialisable
+
+
+def test_report_describes_current_groundability_method(hr_docs):
+    from forgeai.reporting.report_generator import render
+
+    req = make_requirements(hr_docs, ["sick leave", "stock options"])
+    md = render({"name": "x", "brief": "b", "stages": [], "threshold": 0.8, "timestamp": "t",
+                 "requirements": req, "groundability": check(req, hr_docs)})
+    assert "term-based" not in md and "| Evidence score |" in md
+    assert "single sentences" in md and "IDF-weighted" in md and "heading and file name" in md

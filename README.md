@@ -20,6 +20,10 @@ through a Python CLI with Ollama.
 | hr_policy | 23 (12 answerable, 6 out-of-scope, 5 edge) | none | 47.8% (11/23) | 47.8% (all 3 fixes reverted) | NOT READY |
 | procurement | 20 (**answerable only**) | csv_lookup, calculator, date_time | 45.0% (9/20) | 45.0% (all 3 fixes reverted) | NOT READY |
 
+The "Fix" column below records what was changed right after run 1. Several of these were refined
+later in the pre-submission review (next table). **Current behaviour is described in "How the
+factory works" and "How evaluations work".**
+
 Every optimizer fix (stricter grounding, restated restrictions, exact-facts and contract
 reminders) **lowered** the pass rate on the 3B model, so the optimizer reverted each one, as
 designed. Reading the per-case evidence showed most failures were factory defects, not agent
@@ -74,10 +78,10 @@ report.md ◀─ Critic-optimizer (≤3) ◀─ Automated judge ◀─ Evaluatio
 |---|---|---|
 | `intake/document_loader.py` | PDF/TXT/MD/CSV → text, headings, columns, row and word counts | no |
 | `intake/interviewer.py` | at most 5 clarifying questions (any can be skipped) → `Requirements` | yes |
-| `grounding/guard.py` | BM25 evidence coverage per topic and a deterministic cross-document conflict scan. LLM review may only **downgrade**, by one level; a conflict needs verbatim quotes stating the same fact with different numbers | coverage and scan: no; review: yes |
+| `grounding/guard.py` | IDF-weighted, sentence-level evidence per topic (heading and file name as context) and a deterministic cross-document conflict scan. LLM review may only **downgrade**, by one level; a conflict needs verbatim quotes stating the same field with incompatible values | evidence and scan: no; review: yes |
 | `generation/agent_generator.py` | `AgentDefinition` JSON. Unsupported and must-refuse topics become refusal rules, and the prompt is rendered from them | no (by design) |
 | `tools/` | `csv_lookup`, `calculator` (AST-safe), `weather` (Open-Meteo), `date_time` | no |
-| `evaluation/eval_generator.py` | answerable, out-of-scope and edge cases from real excerpts; facts must be verbatim in the source | yes, validated |
+| `evaluation/eval_generator.py` | answerable, out-of-scope and edge cases from real excerpts; facts verified in the source; category minimums enforced | yes, validated |
 | `evaluation/judge.py` | deterministic checks + 0–2 LLM rubric, graded twice with blocks swapped | partly |
 | `optimization/optimizer.py` | classify failures, apply one fix, re-run, keep or revert | no |
 | `runtime/agent_runtime.py` | generic runner for **any** agent JSON; registers only its selected tools | yes |
@@ -88,6 +92,8 @@ The LLM provider is any object with `chat(messages, schema) -> str` (`core/llm.p
 is the only real provider. It uses Ollama's JSON-schema `format`, temperature 0 and a fixed seed.
 
 ## Installation and model setup
+
+Requires Python 3.10 or newer (3.11+ recommended; tested on 3.13) and a running Ollama server.
 
 ```bash
 cd ForgeAI
@@ -102,12 +108,15 @@ ollama pull llama3.2:3b
 cp .env.example .env
 ```
 
+On Windows PowerShell use `Copy-Item .env.example .env`.
+
 ```bash
 python -m forgeai check
 ```
 
 Set `FORGEAI_MODEL` to any pulled chat model. Setting `FORGEAI_JUDGE_MODEL` to a different model
-reduces self-preference bias. Other settings are in `.env.example`. No API keys are used.
+reduces self-preference bias. `FORGEAI_NUM_PREDICT` (default 1024) caps each reply so a small model
+cannot loop until `FORGEAI_TIMEOUT`. Other settings are in `.env.example`. No API keys are used.
 
 ## CLI usage
 
@@ -151,11 +160,25 @@ come from the brief and the files.
 1. **Intake.** The LLM sees the brief plus a document inventory (names, headings, CSV columns,
    opening text) and asks at most 5 questions. Requirements are then drafted. `knowledge_sources`
    is filled from the files, never by the LLM, and unknown tool names are dropped.
-2. **Groundability.** Each requested topic is supported only if one retrieved chunk contains at
-   least 75% of its terms; at 34% it is partial; below that it is unsupported. The LLM review can
-   lower a status and report contradictions. A contradiction is kept only when both quotes are
-   found verbatim. The report lists supported, partial and unsupported topics, conflicts, missing
-   sources and recommended restrictions.
+2. **Groundability.**
+   - **Evidence units.** Every document is split into sentence units (CSV: one unit per row), each
+     with its section heading and file name as context. That way `attendance_policy.txt` counts as
+     evidence for "attendance policy".
+   - **Weighting.** Each topic word is weighted by IDF across those units, so rare topic words
+     decide the score and words found everywhere (e.g. "employee") barely count.
+   - **Status.** A topic's score is the weighted share of its words found in its best single unit:
+     **≥ 0.75 supported**, **≥ 0.34 partial**, otherwise **unsupported**. Words scattered across
+     unrelated sentences do not add up. The matching sentences are kept as evidence.
+   - **LLM review.** It may lower a status by **one level** only.
+   - **Conflicts.** A deterministic scan compares sentences across documents, and the LLM may
+     propose more. A conflict is kept only if:
+     - both quotes are verbatim;
+     - they describe the same subject;
+     - a quantity with the same unit has different values;
+     - multi-quantity rules agree on an anchor (so different tiers are not conflicts);
+     - neither states an "unless/otherwise" exception.
+   - **Report.** Lists supported, partial and unsupported topics, conflicts, missing sources and
+     recommended restrictions.
 3. **Agent generation** is deterministic so nothing can soften a restriction:
    - every unsupported or must-refuse topic becomes a `refusal_rule` and appears in the prompt's
      RESTRICTED section;
@@ -172,12 +195,21 @@ come from the brief and the files.
 ## How evaluations work
 
 - **Answerable cases:** the LLM is given a specific excerpt; each key fact must appear in that
-  excerpt (numbers exact), and the expected source is set from the excerpt.
-- **Out-of-scope cases:** built from unsupported and must-refuse topics. A case is rejected if all
-  of its terms appear in a single chunk, since it may be answerable.
+  excerpt's body (numbers exact), and the expected source is set from the excerpt. Bare headings
+  are rejected as facts. Questions about the document itself (owner, revision, disclaimer) are
+  rejected unless the brief asks for them.
+- **Out-of-scope cases:** built from unsupported and must-refuse topics. A case is rejected if the
+  guard's evidence score for the query is ≥ 0.34, since it may be answerable.
 - **Edge cases:** ambiguous, misleading premise, missing context, multi-document (facts verified
-  in both documents) and conflicting information (built from verified conflicts).
-- Duplicates are dropped. Fewer than 20 valid cases is a hard error.
+  in both documents) and conflicting information (built from the verified conflict quotes). At most
+  2 cases of each kind are accepted.
+- **Diversity minimums**, enforced after generation:
+  - at least 20 cases in total;
+  - at least 5 answerable, 3 out-of-scope and 3 edge cases;
+  - at least one ambiguous and one multi-document case;
+  - at least one conflicting-information case whenever the guard verified a conflict.
+- **No padding.** Duplicates are dropped. If the minimums are not met, the run stops with an error
+  naming each unmet requirement; cases are never padded or invented.
 - Every prompt, raw response and rejected candidate is saved in `eval_generation_log.json`.
 
 **Judge.** Six dimensions: groundedness, factual correctness, source usage, refusal, completeness
@@ -188,13 +220,23 @@ and contract compliance.
 - *Bias defences:*
   - Position bias: each answer is graded twice with the evidence and answer blocks swapped; scores
     are averaged and disagreement is recorded.
-  - Verbosity bias: the rubric says to ignore length, and the LLM's factual score is capped at
-    recall + 0.5.
+  - Verbosity bias: the rubric says to ignore length, and the LLM can only lower factual and
+    completeness scores: each is `min(verified key-fact recall, LLM score)`.
   - Self-preference: answers are anonymised, the judge model can be set separately, and refusal
     cases are judged deterministically.
-- A case passes only if the refusal and contract checks pass, groundedness ≥ 0.5, key-fact recall
-  ≥ 0.5 and overall ≥ 0.7. Citing a source name earns nothing unless that source was retrieved and
-  its facts appear.
+- **Pass rule.** A case passes only if all of these hold:
+  - the refusal and contract checks pass;
+  - groundedness ≥ 0.5;
+  - a refusal adds no numbers that are absent from the evidence;
+  - a non-refusal answer cites a source that was actually retrieved;
+  - key-fact recall ≥ 0.5;
+  - overall ≥ 0.7.
+
+  Citing a source name earns nothing unless that source was retrieved and its facts appear.
+- **Refusal detection.** A prose refusal ("the documents do not cover…") is recognised even when
+  the JSON flag says otherwise, and the mismatch is recorded.
+- **Disagreements.** Every disagreement between the LLM rubric and the deterministic checks is
+  recorded on the case, counted on the scorecard and listed in the report.
 - Failures are classified as `retrieval_miss`, `prompt_defect`, `hallucination` or
   `wrong_refusal`.
 
@@ -248,9 +290,9 @@ would overfit to the test set. The loop stops early when the threshold (default 
 - The out-of-scope gate is deliberately strict and rejects some genuine gaps whose words occur elsewhere (e.g. "relocation allowance" vs "meal allowance").
 - Conflict detection is numeric: contradictions that use no numbers ("must" vs "may") are found only by the LLM review.
 - On a 3B model, extra prompt instructions made answers worse, so the optimizer's prompt patches may not help small models.
-- Retrieval is lexical (BM25 with plural folding); paraphrases with no shared words can be missed.
-- Groundability coverage is term-based. Generic overlap can mark a topic partial, which is
-  conservative, and only the LLM review refines it.
+- Agent retrieval is lexical (BM25 with plural folding); paraphrases with no shared words can be missed.
+- Groundability evidence is lexical too (IDF-weighted words per sentence). A topic phrased with
+  synonyms the documents never use can be marked unsupported, and so refused.
 - Small local models (3B) may produce invalid JSON more often. `chat_json` retries with the error
   shown to the model, and a runtime contract failure counts as a failed case, never a pass.
 - The eval set is generated by a local model and is small. Passing it is evidence, not proof of
