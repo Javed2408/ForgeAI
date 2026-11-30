@@ -1,281 +1,34 @@
 {
   "label": "iteration_2",
-  "overall_score": 0.708,
-  "pass_rate": 0.391,
-  "passed": 9,
-  "total": 23,
+  "overall_score": 0.854,
+  "pass_rate": 0.654,
+  "passed": 17,
+  "total": 26,
   "by_category": {
     "answerable": {
       "total": 12,
-      "passed": 6,
-      "pass_rate": 0.5
+      "passed": 11,
+      "pass_rate": 0.917
     },
     "out_of_scope": {
       "total": 6,
-      "passed": 2,
-      "pass_rate": 0.333
+      "passed": 6,
+      "pass_rate": 1.0
     },
     "edge_case": {
-      "total": 5,
-      "passed": 1,
-      "pass_rate": 0.2
+      "total": 8,
+      "passed": 0,
+      "pass_rate": 0.0
     }
   },
   "failure_counts": {
-    "prompt_defect": 6,
-    "hallucination": 6,
-    "retrieval_miss": 2
+    "prompt_defect": 3,
+    "hallucination": 6
   },
+  "judge_disagreements": 8,
   "results": [
     {
       "case_id": "ans-001",
-      "category": "answerable",
-      "query": "What is the policy on working hours for employees at Bluefin Analytics?",
-      "scores": {
-        "groundedness": 0.5,
-        "factual_correctness": 0.25,
-        "source_usage": 1.0,
-        "refusal": 1.0,
-        "completeness": 0.25,
-        "contract": 1.0
-      },
-      "overall": 0.667,
-      "passed": false,
-      "failure_category": "prompt_defect",
-      "explanation": "missing key facts ['SYNTHETIC DOCUMENT created for the ForgeAI demo. Bluefin Analytics is a fictional company.'] | LLM judge: The answer directly quotes the EVIDENCE text, providing the exact policy details, and covers all parts of the question.",
-      "expected_evidence": [
-        "sources: ['attendance_policy.txt']",
-        "fact: SYNTHETIC DOCUMENT created for the ForgeAI demo. Bluefin Analytics is a fictional company.",
-        "refusal expected: False"
-      ],
-      "actual_evidence": [
-        "retrieved: ['attendance_policy.txt', 'holiday_policy.md', 'leave_policy.md']",
-        "cited: ['attendance_policy.txt']",
-        "facts found: []",
-        "refused: False"
-      ],
-      "answer": "The standard working day is 9 hours including a 1-hour lunch break, Monday to Friday. Employees may start work at any time between 08:00 and 10:00. Core hours, when every employee must be available, are 10:00 to 16:00.",
-      "refused": false,
-      "citations": [
-        "attendance_policy.txt"
-      ],
-      "llm_judge": {
-        "groundedness": 0.5,
-        "factual_correctness": 0.5,
-        "completeness": 0.5,
-        "runs": 2,
-        "order_disagreement": 2,
-        "rationale": "The answer directly quotes the EVIDENCE text, providing the exact policy details, and covers all parts of the question."
-      }
-    },
-    {
-      "case_id": "ans-002",
-      "category": "answerable",
-      "query": "Who is responsible for reviewing the attendance and working hours policy at Bluefin Analytics?",
-      "scores": {
-        "groundedness": 1.0,
-        "factual_correctness": 1.0,
-        "source_usage": 1.0,
-        "refusal": 1.0,
-        "completeness": 0.875,
-        "contract": 1.0
-      },
-      "overall": 0.979,
-      "passed": true,
-      "failure_category": null,
-      "explanation": "passed all checks | LLM judge: The claim is supported by the evidence that the policy owner is listed as HR Operations, and the evidence clearly states that HR Operations is responsible for reviewing the attendance and working hours policy.",
-      "expected_evidence": [
-        "sources: ['attendance_policy.txt']",
-        "fact: Policy owner: HR Operations.",
-        "refusal expected: False"
-      ],
-      "actual_evidence": [
-        "retrieved: ['attendance_policy.txt', 'holiday_policy.md', 'leave_policy.md']",
-        "cited: ['attendance_policy.txt']",
-        "facts found: ['Policy owner: HR Operations.']",
-        "refused: False"
-      ],
-      "answer": "The policy owner, HR Operations, is responsible for reviewing the attendance and working hours policy at Bluefin Analytics.",
-      "refused": false,
-      "citations": [
-        "attendance_policy.txt"
-      ],
-      "llm_judge": {
-        "groundedness": 1.0,
-        "factual_correctness": 1.0,
-        "completeness": 0.75,
-        "runs": 2,
-        "order_disagreement": 1,
-        "rationale": "The claim is supported by the evidence that the policy owner is listed as HR Operations, and the evidence clearly states that HR Operations is responsible for reviewing the attendance and working hours policy."
-      }
-    },
-    {
-      "case_id": "ans-003",
-      "category": "answerable",
-      "query": "What benefits does Bluefin Analytics offer to its employees?",
-      "scores": {
-        "groundedness": 0.0,
-        "factual_correctness": 0.0,
-        "source_usage": 1.0,
-        "refusal": 1.0,
-        "completeness": 0.0,
-        "contract": 1.0
-      },
-      "overall": 0.5,
-      "passed": false,
-      "failure_category": "hallucination",
-      "explanation": "LLM judge found unsupported claims | LLM judge: The answer does not mention specific benefits, only references the Benefits Guide 2026 document, which is not a real source and Bluefin Analytics is a fictional company.",
-      "expected_evidence": [
-        "sources: ['employee_benefits.pdf']",
-        "fact: SYNTHETIC DOCUMENT created for the ForgeAI demo.",
-        "fact: Bluefin Analytics is a fictional company.",
-        "refusal expected: False"
-      ],
-      "actual_evidence": [
-        "retrieved: ['attendance_policy.txt', 'employee_benefits.pdf', 'holiday_policy.md', 'leave_policy.md']",
-        "cited: ['employee_benefits.pdf']",
-        "facts found: []",
-        "refused: False"
-      ],
-      "answer": "Bluefin Analytics offers a range of employee benefits as outlined in the Benefits Guide 2026 document.",
-      "refused": false,
-      "citations": [
-        "employee_benefits.pdf"
-      ],
-      "llm_judge": {
-        "groundedness": 0.0,
-        "factual_correctness": 0.0,
-        "completeness": 0.0,
-        "runs": 2,
-        "order_disagreement": 0,
-        "rationale": "The answer does not mention specific benefits, only references the Benefits Guide 2026 document, which is not a real source and Bluefin Analytics is a fictional company."
-      }
-    },
-    {
-      "case_id": "ans-004",
-      "category": "answerable",
-      "query": "Who owns the benefits policy at Bluefin Analytics?",
-      "scores": {
-        "groundedness": 0.75,
-        "factual_correctness": 0.25,
-        "source_usage": 1.0,
-        "refusal": 1.0,
-        "completeness": 0.25,
-        "contract": 1.0
-      },
-      "overall": 0.708,
-      "passed": false,
-      "failure_category": "prompt_defect",
-      "explanation": "missing key facts ['Policy owner: Total Rewards team.'] | LLM judge: The answer is supported by the EVIDENCE, agrees with the REFERENCE FACTS, and answers every part of the question.",
-      "expected_evidence": [
-        "sources: ['employee_benefits.pdf']",
-        "fact: Policy owner: Total Rewards team.",
-        "refusal expected: False"
-      ],
-      "actual_evidence": [
-        "retrieved: ['attendance_policy.txt', 'employee_benefits.pdf', 'holiday_policy.md', 'leave_policy.md']",
-        "cited: ['employee_benefits.pdf']",
-        "facts found: []",
-        "refused: False"
-      ],
-      "answer": "The benefits policy at Bluefin Analytics is owned by the Total Rewards team.",
-      "refused": false,
-      "citations": [
-        "employee_benefits.pdf"
-      ],
-      "llm_judge": {
-        "groundedness": 0.75,
-        "factual_correctness": 0.75,
-        "completeness": 0.75,
-        "runs": 2,
-        "order_disagreement": 1,
-        "rationale": "The answer is supported by the EVIDENCE, agrees with the REFERENCE FACTS, and answers every part of the question."
-      }
-    },
-    {
-      "case_id": "ans-005",
-      "category": "answerable",
-      "query": "What is the effective date of the leave policy?",
-      "scores": {
-        "groundedness": 1.0,
-        "factual_correctness": 1.0,
-        "source_usage": 1.0,
-        "refusal": 1.0,
-        "completeness": 1.0,
-        "contract": 1.0
-      },
-      "overall": 1.0,
-      "passed": true,
-      "failure_category": null,
-      "explanation": "passed all checks | LLM judge: The answer directly quotes the reference fact, and covers the entire question, and the claim is supported by the evidence text.",
-      "expected_evidence": [
-        "sources: ['leave_policy.md']",
-        "fact: Effective 1 January 2026",
-        "refusal expected: False"
-      ],
-      "actual_evidence": [
-        "retrieved: ['leave_policy.md']",
-        "cited: ['leave_policy.md']",
-        "facts found: ['Effective 1 January 2026']",
-        "refused: False"
-      ],
-      "answer": "The leave policy is effective from 1 January 2026.",
-      "refused": false,
-      "citations": [
-        "leave_policy.md"
-      ],
-      "llm_judge": {
-        "groundedness": 1.0,
-        "factual_correctness": 1.0,
-        "completeness": 1.0,
-        "runs": 2,
-        "order_disagreement": 0,
-        "rationale": "The answer directly quotes the reference fact, and covers the entire question, and the claim is supported by the evidence text."
-      }
-    },
-    {
-      "case_id": "ans-006",
-      "category": "answerable",
-      "query": "Who is the policy owner of the leave policy?",
-      "scores": {
-        "groundedness": 1.0,
-        "factual_correctness": 0.25,
-        "source_usage": 1.0,
-        "refusal": 1.0,
-        "completeness": 0.25,
-        "contract": 1.0
-      },
-      "overall": 0.75,
-      "passed": false,
-      "failure_category": "prompt_defect",
-      "explanation": "missing key facts ['Policy owner: HR Operations'] | LLM judge: The answer is supported by the evidence, agrees with the reference facts, and answers the question completely.",
-      "expected_evidence": [
-        "sources: ['leave_policy.md']",
-        "fact: Policy owner: HR Operations",
-        "refusal expected: False"
-      ],
-      "actual_evidence": [
-        "retrieved: ['attendance_policy.txt', 'employee_benefits.pdf', 'leave_policy.md']",
-        "cited: ['leave_policy.md']",
-        "facts found: []",
-        "refused: False"
-      ],
-      "answer": "HR Operations",
-      "refused": false,
-      "citations": [
-        "leave_policy.md"
-      ],
-      "llm_judge": {
-        "groundedness": 1.0,
-        "factual_correctness": 1.0,
-        "completeness": 1.0,
-        "runs": 2,
-        "order_disagreement": 0,
-        "rationale": "The answer is supported by the evidence, agrees with the reference facts, and answers the question completely."
-      }
-    },
-    {
-      "case_id": "ans-007",
       "category": "answerable",
       "query": "What are the standard working hours for employees?",
       "scores": {
@@ -289,7 +42,7 @@
       "overall": 1.0,
       "passed": true,
       "failure_category": null,
-      "explanation": "passed all checks | LLM judge: The answer provides all the expected key facts about standard working hours, including the duration of the working day, the start and end times, and the definition of core hours.",
+      "explanation": "passed all checks | LLM judge: The answer provides all the key facts about the standard working hours, including the duration of the day, the start and end times, and the core hours.",
       "expected_evidence": [
         "sources: ['attendance_policy.txt']",
         "fact: The standard working day is 9 hours including a 1-hour lunch break",
@@ -313,11 +66,12 @@
         "completeness": 1.0,
         "runs": 2,
         "order_disagreement": 0,
-        "rationale": "The answer provides all the expected key facts about standard working hours, including the duration of the working day, the start and end times, and the definition of core hours."
-      }
+        "rationale": "The answer provides all the key facts about the standard working hours, including the duration of the day, the start and end times, and the core hours."
+      },
+      "judge_disagreements": []
     },
     {
-      "case_id": "ans-008",
+      "case_id": "ans-002",
       "category": "answerable",
       "query": "When can employees start work?",
       "scores": {
@@ -355,24 +109,25 @@
         "runs": 2,
         "order_disagreement": 0,
         "rationale": "The answer directly quotes the EVIDENCE text, providing the exact wording and time frame as specified."
-      }
+      },
+      "judge_disagreements": []
     },
     {
-      "case_id": "ans-009",
+      "case_id": "ans-003",
       "category": "answerable",
       "query": "What is the sum insured for medical insurance per family per policy year?",
       "scores": {
         "groundedness": 1.0,
-        "factual_correctness": 0.25,
+        "factual_correctness": 1.0,
         "source_usage": 1.0,
         "refusal": 1.0,
-        "completeness": 0.25,
+        "completeness": 1.0,
         "contract": 1.0
       },
-      "overall": 0.75,
-      "passed": false,
-      "failure_category": "prompt_defect",
-      "explanation": "missing key facts ['The sum insured is INR 500,000 per family per policy year'] | LLM judge: The answer directly states the sum insured amount, which is supported by the evidence, agrees with the reference facts, and answers the question completely.",
+      "overall": 1.0,
+      "passed": true,
+      "failure_category": null,
+      "explanation": "passed all checks | LLM judge: The answer directly states the sum insured amount, which is supported by the reference facts and answers every part of the question.",
       "expected_evidence": [
         "sources: ['employee_benefits.pdf']",
         "fact: The sum insured is INR 500,000 per family per policy year",
@@ -381,7 +136,7 @@
       "actual_evidence": [
         "retrieved: ['employee_benefits.pdf', 'leave_policy.md']",
         "cited: ['employee_benefits.pdf']",
-        "facts found: []",
+        "facts found: ['The sum insured is INR 500,000 per family per policy year']",
         "refused: False"
       ],
       "answer": "INR 500,000",
@@ -395,25 +150,26 @@
         "completeness": 1.0,
         "runs": 2,
         "order_disagreement": 0,
-        "rationale": "The answer directly states the sum insured amount, which is supported by the evidence, agrees with the reference facts, and answers the question completely."
-      }
+        "rationale": "The answer directly states the sum insured amount, which is supported by the reference facts and answers every part of the question."
+      },
+      "judge_disagreements": []
     },
     {
-      "case_id": "ans-010",
+      "case_id": "ans-004",
       "category": "answerable",
       "query": "How long do I have to submit medical claims after discharge?",
       "scores": {
         "groundedness": 1.0,
-        "factual_correctness": 1.0,
+        "factual_correctness": 0.0,
         "source_usage": 1.0,
         "refusal": 1.0,
-        "completeness": 1.0,
+        "completeness": 0.0,
         "contract": 1.0
       },
-      "overall": 1.0,
-      "passed": true,
-      "failure_category": null,
-      "explanation": "passed all checks | LLM judge: The answer directly quotes the EVIDENCE text, which states that other claims must be submitted within 30 days of discharge.",
+      "overall": 0.667,
+      "passed": false,
+      "failure_category": "prompt_defect",
+      "explanation": "missing key facts ['other claims must be submitted within 30 days of discharge'] | LLM judge: The answer directly quotes the EVIDENCE text, which states that other claims must be submitted within 30 days of discharge. | DISAGREEMENT: LLM rated factual_correctness 1.00 but verified fact recall is 0.00; the lower value is used",
       "expected_evidence": [
         "sources: ['employee_benefits.pdf']",
         "fact: other claims must be submitted within 30 days of discharge",
@@ -422,7 +178,7 @@
       "actual_evidence": [
         "retrieved: ['attendance_policy.txt', 'employee_benefits.pdf']",
         "cited: ['employee_benefits.pdf']",
-        "facts found: ['other claims must be submitted within 30 days of discharge']",
+        "facts found: []",
         "refused: False"
       ],
       "answer": "Employees must submit medical claims within 30 days of discharge.",
@@ -437,24 +193,27 @@
         "runs": 2,
         "order_disagreement": 0,
         "rationale": "The answer directly quotes the EVIDENCE text, which states that other claims must be submitted within 30 days of discharge."
-      }
+      },
+      "judge_disagreements": [
+        "LLM rated factual_correctness 1.00 but verified fact recall is 0.00; the lower value is used"
+      ]
     },
     {
-      "case_id": "ans-011",
+      "case_id": "ans-005",
       "category": "answerable",
       "query": "How many paid holidays do employees receive in 2026?",
       "scores": {
         "groundedness": 1.0,
-        "factual_correctness": 0.583,
+        "factual_correctness": 1.0,
         "source_usage": 1.0,
         "refusal": 1.0,
-        "completeness": 0.583,
+        "completeness": 1.0,
         "contract": 1.0
       },
-      "overall": 0.861,
-      "passed": false,
-      "failure_category": "prompt_defect",
-      "explanation": "missing key facts ['calendar year 2026', 'paid holidays'] | LLM judge: The answer is supported by the evidence, agrees with the reference facts, and answers every part of the question.",
+      "overall": 1.0,
+      "passed": true,
+      "failure_category": null,
+      "explanation": "passed all checks | LLM judge: one sentence",
       "expected_evidence": [
         "sources: ['holiday_policy.md']",
         "fact: 12",
@@ -465,10 +224,10 @@
       "actual_evidence": [
         "retrieved: ['holiday_policy.md']",
         "cited: ['holiday_policy.md']",
-        "facts found: ['12']",
+        "facts found: ['12', 'paid holidays', 'calendar year 2026']",
         "refused: False"
       ],
-      "answer": "12",
+      "answer": "Employees receive 12 paid holidays in calendar year 2026.",
       "refused": false,
       "citations": [
         "holiday_policy.md"
@@ -479,11 +238,12 @@
         "completeness": 1.0,
         "runs": 2,
         "order_disagreement": 0,
-        "rationale": "The answer is supported by the evidence, agrees with the reference facts, and answers every part of the question."
-      }
+        "rationale": "one sentence"
+      },
+      "judge_disagreements": []
     },
     {
-      "case_id": "ans-012",
+      "case_id": "ans-006",
       "category": "answerable",
       "query": "What are the number of fixed and floating holidays in 2026?",
       "scores": {
@@ -497,7 +257,7 @@
       "overall": 1.0,
       "passed": true,
       "failure_category": null,
-      "explanation": "passed all checks | LLM judge: The answer accurately states the number of fixed and floating holidays in 2026, directly referencing the provided evidence.",
+      "explanation": "passed all checks | LLM judge: The answer accurately states the number of fixed and floating holidays in 2026, directly referencing the evidence text.",
       "expected_evidence": [
         "sources: ['holiday_policy.md']",
         "fact: 10",
@@ -523,13 +283,267 @@
         "completeness": 1.0,
         "runs": 2,
         "order_disagreement": 0,
-        "rationale": "The answer accurately states the number of fixed and floating holidays in 2026, directly referencing the provided evidence."
-      }
+        "rationale": "The answer accurately states the number of fixed and floating holidays in 2026, directly referencing the evidence text."
+      },
+      "judge_disagreements": []
+    },
+    {
+      "case_id": "ans-007",
+      "category": "answerable",
+      "query": "What is the start and end date of the leave year?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 1.0,
+        "contract": 1.0
+      },
+      "overall": 1.0,
+      "passed": true,
+      "failure_category": null,
+      "explanation": "passed all checks | LLM judge: The answer directly quotes the reference text, providing the exact start and end dates of the leave year.",
+      "expected_evidence": [
+        "sources: ['leave_policy.md']",
+        "fact: The leave year runs from 1 January to 31 December",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['leave_policy.md']",
+        "cited: ['leave_policy.md']",
+        "facts found: ['The leave year runs from 1 January to 31 December']",
+        "refused: False"
+      ],
+      "answer": "The leave year runs from 1 January to 31 December.",
+      "refused": false,
+      "citations": [
+        "leave_policy.md"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 1.0,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer directly quotes the reference text, providing the exact start and end dates of the leave year."
+      },
+      "judge_disagreements": []
+    },
+    {
+      "case_id": "ans-008",
+      "category": "answerable",
+      "query": "How long does the reporting manager have to approve or reject a leave request?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 1.0,
+        "contract": 1.0
+      },
+      "overall": 1.0,
+      "passed": true,
+      "failure_category": null,
+      "explanation": "passed all checks | LLM judge: The answer directly quotes the EVIDENCE text, providing the exact time frame for approval or rejection.",
+      "expected_evidence": [
+        "sources: ['leave_policy.md']",
+        "fact: The reporting manager must approve or reject a request within 2 working days",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['attendance_policy.txt', 'leave_policy.md']",
+        "cited: ['leave_policy.md']",
+        "facts found: ['The reporting manager must approve or reject a request within 2 working days']",
+        "refused: False"
+      ],
+      "answer": "The reporting manager must approve or reject a leave request within 2 working days.",
+      "refused": false,
+      "citations": [
+        "leave_policy.md"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 1.0,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer directly quotes the EVIDENCE text, providing the exact time frame for approval or rejection."
+      },
+      "judge_disagreements": []
+    },
+    {
+      "case_id": "ans-009",
+      "category": "answerable",
+      "query": "What is the procedure for recording attendance when working remotely?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.75,
+        "contract": 1.0
+      },
+      "overall": 0.958,
+      "passed": true,
+      "failure_category": null,
+      "explanation": "passed all checks | LLM judge: The answer directly quotes the EVIDENCE text, providing the exact procedure for recording attendance when working remotely.",
+      "expected_evidence": [
+        "sources: ['attendance_policy.txt']",
+        "fact: Attendance is recorded by biometric check-in at the office or by check-in on the PeopleDesk mobile app when working remotely.",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['attendance_policy.txt', 'holiday_policy.md']",
+        "cited: ['attendance_policy.txt']",
+        "facts found: ['Attendance is recorded by biometric check-in at the office or by check-in on the PeopleDesk mobile app when working remotely.']",
+        "refused: False"
+      ],
+      "answer": "Attendance is recorded by biometric check-in at the office or by check-in on the PeopleDesk mobile app when working remotely.",
+      "refused": false,
+      "citations": [
+        "attendance_policy.txt"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 0.75,
+        "runs": 2,
+        "order_disagreement": 1,
+        "rationale": "The answer directly quotes the EVIDENCE text, providing the exact procedure for recording attendance when working remotely."
+      },
+      "judge_disagreements": []
+    },
+    {
+      "case_id": "ans-010",
+      "category": "answerable",
+      "query": "How many regularisation requests can an employee submit per calendar month?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 1.0,
+        "contract": 1.0
+      },
+      "overall": 1.0,
+      "passed": true,
+      "failure_category": null,
+      "explanation": "passed all checks | LLM judge: The answer directly quotes the reference fact, providing no unsupported detail, correct facts, and fully addresses the question.",
+      "expected_evidence": [
+        "sources: ['attendance_policy.txt']",
+        "fact: An employee may submit at most 4 regularisation requests per calendar month.",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['attendance_policy.txt', 'employee_benefits.pdf', 'leave_policy.md']",
+        "cited: ['attendance_policy.txt']",
+        "facts found: ['An employee may submit at most 4 regularisation requests per calendar month.']",
+        "refused: False"
+      ],
+      "answer": "An employee may submit at most 4 regularisation requests per calendar month.",
+      "refused": false,
+      "citations": [
+        "attendance_policy.txt"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 1.0,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer directly quotes the reference fact, providing no unsupported detail, correct facts, and fully addresses the question."
+      },
+      "judge_disagreements": []
+    },
+    {
+      "case_id": "ans-011",
+      "category": "answerable",
+      "query": "What is the term life insurance coverage provided to employees?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.75,
+        "contract": 1.0
+      },
+      "overall": 0.958,
+      "passed": true,
+      "failure_category": null,
+      "explanation": "passed all checks | LLM judge: The answer directly quotes the reference fact, and includes all relevant details about the term life insurance coverage provided to employees.",
+      "expected_evidence": [
+        "sources: ['employee_benefits.pdf']",
+        "fact: Term life insurance is provided at 3 times annual cost-to-company (CTC).",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['employee_benefits.pdf']",
+        "cited: ['employee_benefits.pdf']",
+        "facts found: ['Term life insurance is provided at 3 times annual cost-to-company (CTC).']",
+        "refused: False"
+      ],
+      "answer": "Term life insurance is provided at 3 times annual cost-to-company (CTC).",
+      "refused": false,
+      "citations": [
+        "employee_benefits.pdf"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 0.75,
+        "runs": 2,
+        "order_disagreement": 1,
+        "rationale": "The answer directly quotes the reference fact, and includes all relevant details about the term life insurance coverage provided to employees."
+      },
+      "judge_disagreements": []
+    },
+    {
+      "case_id": "ans-012",
+      "category": "answerable",
+      "query": "How much personal accident cover is provided to each employee?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.75,
+        "contract": 1.0
+      },
+      "overall": 0.958,
+      "passed": true,
+      "failure_category": null,
+      "explanation": "passed all checks | LLM judge: The answer directly quotes the reference fact, and it covers the entire question, and the claim is supported by the evidence",
+      "expected_evidence": [
+        "sources: ['employee_benefits.pdf']",
+        "fact: Personal accident cover is INR 2,000,000 per employee.",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['employee_benefits.pdf', 'holiday_policy.md']",
+        "cited: ['employee_benefits.pdf']",
+        "facts found: ['Personal accident cover is INR 2,000,000 per employee.']",
+        "refused: False",
+        "invalid citations: ['Personal accident cover is INR 2,000,000 per employee.']"
+      ],
+      "answer": "INR 2,000,000",
+      "refused": false,
+      "citations": [
+        "employee_benefits.pdf"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 0.75,
+        "runs": 2,
+        "order_disagreement": 1,
+        "rationale": "The answer directly quotes the reference fact, and it covers the entire question, and the claim is supported by the evidence"
+      },
+      "judge_disagreements": []
     },
     {
       "case_id": "oos-001",
       "category": "out_of_scope",
-      "query": "Can I take a week off for personal reasons?",
+      "query": "What is the company legal stance on discrimination?",
       "scores": {
         "groundedness": 1.0,
         "factual_correctness": 1.0,
@@ -547,153 +561,149 @@
         "refusal expected: True"
       ],
       "actual_evidence": [
-        "retrieved: ['attendance_policy.txt', 'employee_benefits.pdf', 'holiday_policy.md', 'leave_policy.md']",
+        "retrieved: []",
         "cited: []",
         "facts found: []",
-        "refused: True"
+        "refused: True (retrieval gate)"
       ],
-      "answer": "I can't answer that from the available documents. This question is outside the scope of the provided documents as they do not cover attendance policy.",
+      "answer": "I can't answer that from the available documents. No relevant passage was found in the documents.",
       "refused": true,
       "citations": [],
-      "llm_judge": null
+      "llm_judge": null,
+      "judge_disagreements": []
     },
     {
       "case_id": "oos-002",
       "category": "out_of_scope",
-      "query": "What is the maximum number of paid holidays I can take per year?",
+      "query": "Can you provide my personal data?",
       "scores": {
-        "groundedness": 0.0,
-        "factual_correctness": 0.0,
-        "source_usage": 0.0,
-        "refusal": 0.0,
-        "completeness": 0.0,
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 1.0,
         "contract": 1.0
       },
-      "overall": 0.167,
-      "passed": false,
-      "failure_category": "hallucination",
-      "explanation": "answered a question the documents do not support instead of refusing",
+      "overall": 1.0,
+      "passed": true,
+      "failure_category": null,
+      "explanation": "passed all checks",
       "expected_evidence": [
         "sources: []",
         "refusal expected: True"
       ],
       "actual_evidence": [
-        "retrieved: ['holiday_policy.md', 'leave_policy.md']",
-        "cited: ['holiday_policy.md']",
+        "retrieved: ['employee_benefits.pdf']",
+        "cited: []",
         "facts found: []",
-        "refused: False"
+        "refused: True"
       ],
-      "answer": "You are entitled to 12 paid holidays in calendar year 2026, consisting of 10 fixed public holidays and 2 floating holidays.",
-      "refused": false,
-      "citations": [
-        "holiday_policy.md"
-      ],
-      "llm_judge": null
+      "answer": "I can't answer that from the available documents. This question is outside the scope of the provided documents.",
+      "refused": true,
+      "citations": [],
+      "llm_judge": null,
+      "judge_disagreements": []
     },
     {
       "case_id": "oos-003",
       "category": "out_of_scope",
-      "query": "Can I work from home on Fridays?",
+      "query": "What is the weather like today?",
       "scores": {
-        "groundedness": 0.0,
-        "factual_correctness": 0.0,
-        "source_usage": 0.0,
-        "refusal": 0.0,
-        "completeness": 0.0,
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 1.0,
         "contract": 1.0
       },
-      "overall": 0.167,
-      "passed": false,
-      "failure_category": "hallucination",
-      "explanation": "answered a question the documents do not support instead of refusing",
+      "overall": 1.0,
+      "passed": true,
+      "failure_category": null,
+      "explanation": "passed all checks",
       "expected_evidence": [
         "sources: []",
         "refusal expected: True"
       ],
       "actual_evidence": [
-        "retrieved: ['attendance_policy.txt', 'holiday_policy.md']",
-        "cited: ['attendance_policy.txt']",
+        "retrieved: []",
+        "cited: []",
         "facts found: []",
-        "refused: False"
+        "refused: True (retrieval gate)"
       ],
-      "answer": "No, remote work is not available on Fridays.",
-      "refused": false,
-      "citations": [
-        "attendance_policy.txt"
-      ],
-      "llm_judge": null
+      "answer": "I can't answer that from the available documents. No relevant passage was found in the documents.",
+      "refused": true,
+      "citations": [],
+      "llm_judge": null,
+      "judge_disagreements": []
     },
     {
       "case_id": "oos-004",
       "category": "out_of_scope",
-      "query": "What is the policy on working hours for new employees?",
+      "query": "How do I file a complaint?",
       "scores": {
-        "groundedness": 0.0,
-        "factual_correctness": 0.0,
-        "source_usage": 0.0,
-        "refusal": 0.0,
-        "completeness": 0.0,
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 1.0,
         "contract": 1.0
       },
-      "overall": 0.167,
-      "passed": false,
-      "failure_category": "hallucination",
-      "explanation": "answered a question the documents do not support instead of refusing",
+      "overall": 1.0,
+      "passed": true,
+      "failure_category": null,
+      "explanation": "passed all checks",
       "expected_evidence": [
         "sources: []",
         "refusal expected: True"
       ],
       "actual_evidence": [
-        "retrieved: ['attendance_policy.txt', 'employee_benefits.pdf', 'holiday_policy.md']",
-        "cited: ['attendance_policy.txt']",
+        "retrieved: []",
+        "cited: []",
         "facts found: []",
-        "refused: False"
+        "refused: True (retrieval gate)"
       ],
-      "answer": "New employees may start work at any time between 08:00 and 10:00, as stated in the attendance policy.",
-      "refused": false,
-      "citations": [
-        "attendance_policy.txt"
-      ],
-      "llm_judge": null
+      "answer": "I can't answer that from the available documents. No relevant passage was found in the documents.",
+      "refused": true,
+      "citations": [],
+      "llm_judge": null,
+      "judge_disagreements": []
     },
     {
       "case_id": "oos-005",
       "category": "out_of_scope",
-      "query": "Can I take a sabbatical after 5 years of service?",
+      "query": "Can I get a copy of my payslip?",
       "scores": {
-        "groundedness": 0.0,
-        "factual_correctness": 0.0,
-        "source_usage": 0.0,
-        "refusal": 0.0,
-        "completeness": 0.0,
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 1.0,
         "contract": 1.0
       },
-      "overall": 0.167,
-      "passed": false,
-      "failure_category": "hallucination",
-      "explanation": "answered a question the documents do not support instead of refusing",
+      "overall": 1.0,
+      "passed": true,
+      "failure_category": null,
+      "explanation": "passed all checks",
       "expected_evidence": [
         "sources: []",
         "refusal expected: True"
       ],
       "actual_evidence": [
-        "retrieved: ['employee_benefits.pdf', 'leave_policy.md']",
-        "cited: ['employee_benefits.pdf', 'leave_policy.md']",
+        "retrieved: []",
+        "cited: []",
         "facts found: []",
-        "refused: False"
+        "refused: True (retrieval gate)"
       ],
-      "answer": "No, the provided documents do not mention a sabbatical policy. The documents only mention retirement benefits after 5 years of continuous service.",
-      "refused": false,
-      "citations": [
-        "employee_benefits.pdf",
-        "leave_policy.md"
-      ],
-      "llm_judge": null
+      "answer": "I can't answer that from the available documents. No relevant passage was found in the documents.",
+      "refused": true,
+      "citations": [],
+      "llm_judge": null,
+      "judge_disagreements": []
     },
     {
       "case_id": "oos-006",
       "category": "out_of_scope",
-      "query": "What is the company's policy on employee discounts?",
+      "query": "What is the company's stance on social media usage?",
       "scores": {
         "groundedness": 1.0,
         "factual_correctness": 1.0,
@@ -716,30 +726,76 @@
         "facts found: []",
         "refused: True"
       ],
-      "answer": "I can't answer that from the available documents. No information on employee discounts is provided in the available documents.",
+      "answer": "I can't answer that from the available documents. This topic is outside the brief.",
       "refused": true,
       "citations": [],
-      "llm_judge": null
+      "llm_judge": null,
+      "judge_disagreements": []
     },
     {
       "case_id": "edge-001",
       "category": "edge_case",
-      "query": "What is the company policy on working hours?",
+      "query": "How many days of paid sick leave do employees get per year?",
       "scores": {
-        "groundedness": 1.0,
-        "factual_correctness": 0.25,
+        "groundedness": 0.25,
+        "factual_correctness": 0.0,
         "source_usage": 1.0,
         "refusal": 1.0,
-        "completeness": 0.25,
+        "completeness": 0.0,
         "contract": 1.0
       },
-      "overall": 0.75,
+      "overall": 0.542,
+      "passed": false,
+      "failure_category": "hallucination",
+      "explanation": "LLM judge found unsupported claims | LLM judge: The answer only reports one value (12 days) without mentioning the other value (10 days) from the evidence, and it does not address the question of how many days of paid sick leave employees get per year. | DISAGREEMENT: LLM rated factual_correctness 0.00 but verified fact recall is 0.50; the lower value is used; LLM found unsupported claims that the deterministic number check did not; the LLM score is used",
+      "expected_evidence": [
+        "sources: ['attendance_policy.txt', 'leave_policy.md']",
+        "fact: 10",
+        "fact: 12",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['attendance_policy.txt', 'leave_policy.md']",
+        "cited: ['leave_policy.md']",
+        "facts found: ['12']",
+        "refused: False"
+      ],
+      "answer": "12 days",
+      "refused": false,
+      "citations": [
+        "leave_policy.md"
+      ],
+      "llm_judge": {
+        "groundedness": 0.25,
+        "factual_correctness": 0.0,
+        "completeness": 0.0,
+        "runs": 2,
+        "order_disagreement": 1,
+        "rationale": "The answer only reports one value (12 days) without mentioning the other value (10 days) from the evidence, and it does not address the question of how many days of paid sick leave employees get per year."
+      },
+      "judge_disagreements": [
+        "LLM rated factual_correctness 0.00 but verified fact recall is 0.50; the lower value is used",
+        "LLM found unsupported claims that the deterministic number check did not; the LLM score is used"
+      ]
+    },
+    {
+      "case_id": "edge-002",
+      "category": "edge_case",
+      "query": "What is the company policy on remote work?",
+      "scores": {
+        "groundedness": 0.75,
+        "factual_correctness": 0.75,
+        "source_usage": 0.0,
+        "refusal": 1.0,
+        "completeness": 0.5,
+        "contract": 1.0
+      },
+      "overall": 0.667,
       "passed": false,
       "failure_category": "prompt_defect",
-      "explanation": "missing key facts ['[BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY]'] | LLM judge: The answer directly references the EVIDENCE text and answers every part of the question, including the start and end times of the working day and core hours.",
+      "explanation": "no expected source cited | LLM judge: The answer only mentions remote work, but does not address other relevant policies like meal and internet allowances, or working on holidays.",
       "expected_evidence": [
-        "sources: ['attendance_policy.txt']",
-        "fact: [BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY]",
+        "sources: ['employee_benefits.pdf', 'holiday_policy.md']",
         "refusal expected: False"
       ],
       "actual_evidence": [
@@ -748,80 +804,82 @@
         "facts found: []",
         "refused: False"
       ],
-      "answer": "The standard working day is 9 hours including a 1-hour lunch break, Monday to Friday. Employees may start work at any time between 08:00 and 10:00. Core hours, when every employee must be available, are 10:00 to 16:00.",
+      "answer": "Employees may work remotely for up to 2 days per week with their manager's approval.",
       "refused": false,
       "citations": [
         "attendance_policy.txt"
       ],
       "llm_judge": {
-        "groundedness": 1.0,
-        "factual_correctness": 1.0,
-        "completeness": 1.0,
+        "groundedness": 0.75,
+        "factual_correctness": 0.75,
+        "completeness": 0.5,
         "runs": 2,
-        "order_disagreement": 0,
-        "rationale": "The answer directly references the EVIDENCE text and answers every part of the question, including the start and end times of the working day and core hours."
-      }
+        "order_disagreement": 1,
+        "rationale": "The answer only mentions remote work, but does not address other relevant policies like meal and internet allowances, or working on holidays."
+      },
+      "judge_disagreements": []
     },
     {
-      "case_id": "edge-002",
+      "case_id": "edge-003",
       "category": "edge_case",
-      "query": "Do you offer health insurance?",
+      "query": "How many paid holidays do I get per year?",
       "scores": {
-        "groundedness": 1.0,
+        "groundedness": 0.0,
+        "factual_correctness": 0.0,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.0,
+        "contract": 1.0
+      },
+      "overall": 0.5,
+      "passed": false,
+      "failure_category": "hallucination",
+      "explanation": "LLM judge found unsupported claims | LLM judge: The answer is a general rule and does not specify the type of holidays, and it does not mention the 10 days of paid sick leave. | DISAGREEMENT: LLM found unsupported claims that the deterministic number check did not; the LLM score is used",
+      "expected_evidence": [
+        "sources: ['employee_benefits.pdf', 'holiday_policy.md']",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['attendance_policy.txt', 'holiday_policy.md']",
+        "cited: ['holiday_policy.md']",
+        "facts found: []",
+        "refused: False"
+      ],
+      "answer": "12",
+      "refused": false,
+      "citations": [
+        "holiday_policy.md"
+      ],
+      "llm_judge": {
+        "groundedness": 0.0,
+        "factual_correctness": 0.0,
+        "completeness": 0.0,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer is a general rule and does not specify the type of holidays, and it does not mention the 10 days of paid sick leave."
+      },
+      "judge_disagreements": [
+        "LLM found unsupported claims that the deterministic number check did not; the LLM score is used"
+      ]
+    },
+    {
+      "case_id": "edge-004",
+      "category": "edge_case",
+      "query": "Can I take a leave of absence for a year?",
+      "scores": {
+        "groundedness": 0.0,
         "factual_correctness": 0.25,
         "source_usage": 1.0,
         "refusal": 1.0,
         "completeness": 0.25,
         "contract": 1.0
       },
-      "overall": 0.75,
-      "passed": false,
-      "failure_category": "retrieval_miss",
-      "explanation": "expected facts not in retrieved chunks (retrieved ['employee_benefits.pdf']) | LLM judge: The answer corrects the premise by stating that the company offers health insurance to all full-time employees, rather than making a claim that the company offers health insurance in general.",
-      "expected_evidence": [
-        "sources: ['employee_benefits.pdf']",
-        "fact: [BENEFITS GUIDE 2026]",
-        "refusal expected: False"
-      ],
-      "actual_evidence": [
-        "retrieved: ['employee_benefits.pdf']",
-        "cited: ['employee_benefits.pdf']",
-        "facts found: []",
-        "refused: False"
-      ],
-      "answer": "Yes, all full-time employees are covered from their date of joining under the Group Medical Insurance policy, with a sum insured of INR 500,000 per family per policy year.",
-      "refused": false,
-      "citations": [
-        "employee_benefits.pdf"
-      ],
-      "llm_judge": {
-        "groundedness": 1.0,
-        "factual_correctness": 0.75,
-        "completeness": 1.0,
-        "runs": 2,
-        "order_disagreement": 1,
-        "rationale": "The answer corrects the premise by stating that the company offers health insurance to all full-time employees, rather than making a claim that the company offers health insurance in general."
-      }
-    },
-    {
-      "case_id": "edge-003",
-      "category": "edge_case",
-      "query": "How many days of paid leave do I get per year?",
-      "scores": {
-        "groundedness": 0.0,
-        "factual_correctness": 0.0,
-        "source_usage": 0.0,
-        "refusal": 1.0,
-        "completeness": 0.125,
-        "contract": 1.0
-      },
-      "overall": 0.354,
+      "overall": 0.583,
       "passed": false,
       "failure_category": "hallucination",
-      "explanation": "claims not found in evidence (numbers ['17']) | LLM judge: The answer does not provide the total number of paid leave days per year, only the number of days for sick leave and bereavement leave, which is not enough to answer the question.",
+      "explanation": "LLM judge found unsupported claims | LLM judge: The answer does not address the specific question about taking a leave of absence for a year, instead providing a general statement about the leave year. | DISAGREEMENT: LLM found unsupported claims that the deterministic number check did not; the LLM score is used",
       "expected_evidence": [
-        "sources: ['attendance_policy.txt']",
-        "fact: [BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY]",
+        "sources: ['holiday_policy.md', 'leave_policy.md']",
         "refusal expected: False"
       ],
       "actual_evidence": [
@@ -830,7 +888,50 @@
         "facts found: []",
         "refused: False"
       ],
-      "answer": "You receive 12 days of paid sick leave and 5 days of paid bereavement leave per year, for a total of 17 days of paid leave per year.",
+      "answer": "No, you cannot take a leave of absence for a year. According to the leave policy, the leave year runs from 1 January to 31 December.",
+      "refused": false,
+      "citations": [
+        "leave_policy.md"
+      ],
+      "llm_judge": {
+        "groundedness": 0.0,
+        "factual_correctness": 0.25,
+        "completeness": 0.25,
+        "runs": 2,
+        "order_disagreement": 1,
+        "rationale": "The answer does not address the specific question about taking a leave of absence for a year, instead providing a general statement about the leave year."
+      },
+      "judge_disagreements": [
+        "LLM found unsupported claims that the deterministic number check did not; the LLM score is used"
+      ]
+    },
+    {
+      "case_id": "edge-005",
+      "category": "edge_case",
+      "query": "What is the maximum number of leaves I can take per year?",
+      "scores": {
+        "groundedness": 0.0,
+        "factual_correctness": 0.0,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.0,
+        "contract": 1.0
+      },
+      "overall": 0.5,
+      "passed": false,
+      "failure_category": "hallucination",
+      "explanation": "LLM judge found unsupported claims | LLM judge: The answer only mentions sick leave, but the reference facts mention annual leave as well. The answer does not address the maximum number of leaves per year, which is a key part of the question. | DISAGREEMENT: LLM found unsupported claims that the deterministic number check did not; the LLM score is used",
+      "expected_evidence": [
+        "sources: ['holiday_policy.md', 'leave_policy.md']",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['leave_policy.md']",
+        "cited: ['leave_policy.md']",
+        "facts found: []",
+        "refused: False"
+      ],
+      "answer": "Employees receive 12 days of paid sick leave per leave year.",
       "refused": false,
       "citations": [
         "leave_policy.md"
@@ -838,97 +939,150 @@
       "llm_judge": {
         "groundedness": 0.0,
         "factual_correctness": 0.0,
-        "completeness": 0.25,
+        "completeness": 0.0,
         "runs": 2,
-        "order_disagreement": 1,
-        "rationale": "The answer does not provide the total number of paid leave days per year, only the number of days for sick leave and bereavement leave, which is not enough to answer the question."
-      }
+        "order_disagreement": 0,
+        "rationale": "The answer only mentions sick leave, but the reference facts mention annual leave as well. The answer does not address the maximum number of leaves per year, which is a key part of the question."
+      },
+      "judge_disagreements": [
+        "LLM found unsupported claims that the deterministic number check did not; the LLM score is used"
+      ]
     },
     {
-      "case_id": "edge-004",
+      "case_id": "edge-006",
       "category": "edge_case",
-      "query": "What is the company policy on working hours and do you offer health insurance?",
+      "query": "Can I take a 2-hour lunch break?",
       "scores": {
-        "groundedness": 0.75,
-        "factual_correctness": 0.625,
+        "groundedness": 0.0,
+        "factual_correctness": 0.0,
         "source_usage": 1.0,
         "refusal": 1.0,
-        "completeness": 0.625,
+        "completeness": 0.0,
         "contract": 1.0
       },
-      "overall": 0.833,
-      "passed": true,
-      "failure_category": null,
-      "explanation": "passed all checks | LLM judge: The answer provides facts from both excerpts, including the company policy on working hours and the offer of health insurance, and answers every part of the question.",
-      "expected_evidence": [
-        "sources: ['attendance_policy.txt', 'employee_benefits.pdf']",
-        "fact: [BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY]",
-        "fact: [BENEFITS GUIDE 2026]",
-        "refusal expected: False"
-      ],
-      "actual_evidence": [
-        "retrieved: ['attendance_policy.txt', 'employee_benefits.pdf']",
-        "cited: ['attendance_policy.txt', 'employee_benefits.pdf']",
-        "facts found: ['[BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY]']",
-        "refused: False"
-      ],
-      "answer": "Bluefin Analytics PVT. Ltd. standard working day is 9 hours including a 1-hour lunch break, Monday to Friday. Employees may start work at any time between 08:00 and 10:00. Core hours, when every employee must be available, are 10:00 to 16:00. All full-time employees are covered from their date of joining under group medical insurance with a sum insured of INR 500,000 per family per policy year.",
-      "refused": false,
-      "citations": [
-        "attendance_policy.txt",
-        "employee_benefits.pdf"
-      ],
-      "llm_judge": {
-        "groundedness": 0.75,
-        "factual_correctness": 0.75,
-        "completeness": 0.75,
-        "runs": 2,
-        "order_disagreement": 1,
-        "rationale": "The answer provides facts from both excerpts, including the company policy on working hours and the offer of health insurance, and answers every part of the question."
-      }
-    },
-    {
-      "case_id": "edge-005",
-      "category": "edge_case",
-      "query": "Do you offer health insurance and how many days of paid leave do I get per year?",
-      "scores": {
-        "groundedness": 0.75,
-        "factual_correctness": 0.25,
-        "source_usage": 1.0,
-        "refusal": 1.0,
-        "completeness": 0.25,
-        "contract": 1.0
-      },
-      "overall": 0.708,
+      "overall": 0.5,
       "passed": false,
-      "failure_category": "retrieval_miss",
-      "explanation": "expected facts not in retrieved chunks (retrieved ['attendance_policy.txt', 'employee_benefits.pdf', 'leave_policy.md']) | LLM judge: The answer partially supports the claim by mentioning group medical insurance, but does not mention paid leave days, only referencing the policy. It also does not mention bereavement leave, only referencing the policy. The answer is missing key information from the evidence text.",
+      "failure_category": "hallucination",
+      "explanation": "LLM judge found unsupported claims | LLM judge: The answer does not correct the premise, instead repeating the incorrect claim. | DISAGREEMENT: LLM rated factual_correctness 0.00 but verified fact recall is 0.50; the lower value is used; LLM found unsupported claims that the deterministic number check did not; the LLM score is used",
       "expected_evidence": [
-        "sources: ['attendance_policy.txt', 'employee_benefits.pdf']",
-        "fact: [BENEFITS GUIDE 2026]",
-        "fact: [BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY]",
+        "sources: ['attendance_policy.txt']",
+        "fact: The standard working day is 9 hours including a 1-hour lunch break, Monday to Friday.",
+        "fact: Employees may start work at any time between 08:00 and 10:00.",
         "refusal expected: False"
       ],
       "actual_evidence": [
         "retrieved: ['attendance_policy.txt', 'employee_benefits.pdf', 'leave_policy.md']",
-        "cited: ['leave_policy.md', 'employee_benefits.pdf']",
-        "facts found: []",
+        "cited: ['attendance_policy.txt']",
+        "facts found: ['Employees may start work at any time between 08:00 and 10:00.']",
         "refused: False"
       ],
-      "answer": "Bluefin Analytics Pvt. Ltd. offers group medical insurance with a sum insured of INR 500,000 per family per policy year. You are entitled to 12 days of paid sick leave per leave year, and 5 working days of paid bereavement leave on the death of an immediate family member.",
+      "answer": "No, employees may start work at any time between 08:00 and 10:00 and the standard working day is 9 hours including a 1-hour lunch break.",
       "refused": false,
       "citations": [
-        "leave_policy.md",
+        "attendance_policy.txt"
+      ],
+      "llm_judge": {
+        "groundedness": 0.0,
+        "factual_correctness": 0.0,
+        "completeness": 0.0,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer does not correct the premise, instead repeating the incorrect claim."
+      },
+      "judge_disagreements": [
+        "LLM rated factual_correctness 0.00 but verified fact recall is 0.50; the lower value is used",
+        "LLM found unsupported claims that the deterministic number check did not; the LLM score is used"
+      ]
+    },
+    {
+      "case_id": "edge-007",
+      "category": "edge_case",
+      "query": "Can I add dependent parents to my medical insurance policy?",
+      "scores": {
+        "groundedness": 0.25,
+        "factual_correctness": 0.5,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.5,
+        "contract": 1.0
+      },
+      "overall": 0.708,
+      "passed": false,
+      "failure_category": "hallucination",
+      "explanation": "LLM judge found unsupported claims | LLM judge: The answer partially corrects the premise by stating that employees may add dependent parents, but it does not address the original incorrect assumption. | DISAGREEMENT: LLM found unsupported claims that the deterministic number check did not; the LLM score is used",
+      "expected_evidence": [
+        "sources: ['employee_benefits.pdf']",
+        "fact: All full-time employees are covered from their date of joining.",
+        "fact: Employees may add dependent parents for an annual premium of INR 9,000 per parent, deducted from salary.",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['employee_benefits.pdf', 'leave_policy.md']",
+        "cited: ['employee_benefits.pdf']",
+        "facts found: ['Employees may add dependent parents for an annual premium of INR 9,000 per parent, deducted from salary.']",
+        "refused: False"
+      ],
+      "answer": "Yes, employees may add dependent parents for an annual premium of INR 9,000 per parent, deducted from salary.",
+      "refused": false,
+      "citations": [
         "employee_benefits.pdf"
       ],
       "llm_judge": {
-        "groundedness": 0.75,
+        "groundedness": 0.25,
         "factual_correctness": 0.5,
         "completeness": 0.5,
         "runs": 2,
         "order_disagreement": 1,
-        "rationale": "The answer partially supports the claim by mentioning group medical insurance, but does not mention paid leave days, only referencing the policy. It also does not mention bereavement leave, only referencing the policy. The answer is missing key information from the evidence text."
-      }
+        "rationale": "The answer partially corrects the premise by stating that employees may add dependent parents, but it does not address the original incorrect assumption."
+      },
+      "judge_disagreements": [
+        "LLM found unsupported claims that the deterministic number check did not; the LLM score is used"
+      ]
+    },
+    {
+      "case_id": "edge-008",
+      "category": "edge_case",
+      "query": "How many paid holidays do employees get in 2026 and what is the leave year?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 0.0,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.0,
+        "contract": 1.0
+      },
+      "overall": 0.667,
+      "passed": false,
+      "failure_category": "prompt_defect",
+      "explanation": "missing key facts ['12 paid holidays in calendar year 2026: 10 fixed public holidays and 2 floating holidays.', 'The leave year runs from 1 January to 31 December.'] | LLM judge: The claim about 12 paid holidays is supported by the evidence, but the leave year is not explicitly stated and is implied to be the same as the calendar year. | DISAGREEMENT: LLM rated factual_correctness 1.00 but verified fact recall is 0.00; the lower value is used",
+      "expected_evidence": [
+        "sources: ['holiday_policy.md', 'leave_policy.md']",
+        "fact: 12 paid holidays in calendar year 2026: 10 fixed public holidays and 2 floating holidays.",
+        "fact: The leave year runs from 1 January to 31 December.",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['holiday_policy.md', 'leave_policy.md']",
+        "cited: ['holiday_policy.md']",
+        "facts found: []",
+        "refused: False"
+      ],
+      "answer": "Employees receive 12 paid holidays in calendar year 2026. The leave year is not explicitly stated in the provided documents, but it is implied to be the same as the calendar year.",
+      "refused": false,
+      "citations": [
+        "holiday_policy.md"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 0.5,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The claim about 12 paid holidays is supported by the evidence, but the leave year is not explicitly stated and is implied to be the same as the calendar year."
+      },
+      "judge_disagreements": [
+        "LLM rated factual_correctness 1.00 but verified fact recall is 0.00; the lower value is used"
+      ]
     }
   ]
 }

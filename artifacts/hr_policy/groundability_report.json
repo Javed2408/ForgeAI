@@ -7,57 +7,36 @@
       "evidence": [
         {
           "source": "leave_policy.md",
-          "text": "[3. Casual leave] Employees receive 8 days of casual leave per leave year. Casual leave cannot be taken for more than 3 consecutive days and cannot be carried forward."
+          "text": "[1. Leave year] The leave year runs from 1 January to 31 December."
         },
         {
           "source": "leave_policy.md",
-          "text": "[4. Sick leave] Employees receive 12 days of paid sick leave per leave year. A medical certificate is required for sick leave of more than 2 consecutive days. Unused sick leave carries forward up to a maximum balance of 36 days."
+          "text": "[1. Leave year] All leave is applied for and approved in the PeopleDesk HR portal."
         },
         {
           "source": "leave_policy.md",
-          "text": "[7. Leave without pay] Leave without pay of up to 30 days may be granted once annual and casual leave are exhausted, with the approval of the Head of HR."
+          "text": "[2. Annual (earned) leave] Full-time employees receive 18 working days of annual leave per leave year, accrued at 1.5 days per completed month of service."
         }
       ],
       "missing_terms": [],
       "note": ""
     },
     {
-      "topic": "holiday policy",
+      "topic": "employee benefits",
       "status": "supported",
       "coverage": 1.0,
       "evidence": [
         {
-          "source": "holiday_policy.md",
-          "text": "[Holidays on weekends] A fixed holiday that falls on a Saturday or Sunday is not replaced by another day off."
-        },
-        {
-          "source": "holiday_policy.md",
-          "text": "[Entitlement] Employees receive 12 paid holidays in calendar year 2026: 10 fixed public holidays and 2 floating holidays."
-        },
-        {
-          "source": "holiday_policy.md",
-          "text": "[Floating holidays] Each employee may choose 2 floating holidays from the published optional list (Pongal, Eid al-Fitr, Raksha Bandhan, Onam, Guru Nanak Jayanti). A floating holiday must be applied for in PeopleDesk at least 7 days in advance. Unused floating holidays do not carry forward to the next year."
-        }
-      ],
-      "missing_terms": [],
-      "note": ""
-    },
-    {
-      "topic": "working hours",
-      "status": "supported",
-      "coverage": 1.0,
-      "evidence": [
-        {
-          "source": "attendance_policy.txt",
-          "text": "[WORKING HOURS] The standard working day is 9 hours including a 1-hour lunch break, Monday to Friday. Employees may start work at any time between 08:00 and 10:00. Core hours, when every employee must be available, are 10:00 to 16:00."
-        },
-        {
-          "source": "attendance_policy.txt",
-          "text": "[BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY] SYNTHETIC DOCUMENT created for the ForgeAI demo. Bluefin Analytics is a fictional company. Policy owner: HR Operations. Version 3.2, last reviewed March 2024."
+          "source": "employee_benefits.pdf",
+          "text": "[GROUP MEDICAL INSURANCE] All full-time employees are covered from their date of joining."
         },
         {
           "source": "employee_benefits.pdf",
-          "text": "[WELLNESS] Employees aged 30 and above receive a free annual health check-up. The Employee Assistance Programme provides free, confidential counselling 24 hours a day, 7 days a week."
+          "text": "[GROUP MEDICAL INSURANCE] The sum insured is INR 500,000 per family per policy year, covering the employee, spouse and up to 2 children."
+        },
+        {
+          "source": "employee_benefits.pdf",
+          "text": "[GROUP MEDICAL INSURANCE] Employees may add dependent parents for an annual premium of INR 9,000 per parent, deducted from salary."
         }
       ],
       "missing_terms": [],
@@ -66,69 +45,86 @@
   ],
   "partially_supported": [
     {
-      "topic": "employee benefits",
-      "status": "partial",
-      "coverage": 0.5,
-      "evidence": [
-        {
-          "source": "employee_benefits.pdf",
-          "text": "[BENEFITS GUIDE 2026] SYNTHETIC DOCUMENT created for the ForgeAI demo. Bluefin Analytics is a fictional company. Policy owner: Total Rewards team."
-        },
-        {
-          "source": "employee_benefits.pdf",
-          "text": "[RETIREMENT BENEFITS] The company contributes 12% of basic salary to the Provident Fund. Gratuity is payable after 5 years of continuous service."
-        },
-        {
-          "source": "attendance_policy.txt",
-          "text": "[SICK ABSENCE] Employees are entitled to 10 days of paid sick leave per calendar year. Employees must inform their manager before 10:00 on the first day of sick absence."
-        }
-      ],
-      "missing_terms": [
-        "employee"
-      ],
-      "note": ""
-    }
-  ],
-  "unsupported": [
-    {
       "topic": "attendance policy",
-      "status": "unsupported",
+      "status": "partial",
       "coverage": 1.0,
       "evidence": [
         {
           "source": "attendance_policy.txt",
-          "text": "[RECORDING ATTENDANCE] Attendance is recorded by biometric check-in at the office or by check-in on the PeopleDesk mobile app when working remotely. A missed check-in must be regularised in PeopleDesk within 3 working days. An employee may submit at most 4 regularisation requests per calendar month."
+          "text": "[RECORDING ATTENDANCE] Attendance is recorded by biometric check-in at the office or by check-in on the PeopleDesk mobile app when working remotely."
         },
         {
           "source": "attendance_policy.txt",
-          "text": "[BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY] SYNTHETIC DOCUMENT created for the ForgeAI demo. Bluefin Analytics is a fictional company. Policy owner: HR Operations. Version 3.2, last reviewed March 2024."
+          "text": "[BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY] SYNTHETIC DOCUMENT created for the ForgeAI demo."
         },
         {
-          "source": "holiday_policy.md",
-          "text": "[Working on a holiday] Employees asked to work on a public holiday receive one compensatory off day, to be used within 60 days, as set out in the attendance policy."
+          "source": "attendance_policy.txt",
+          "text": "[BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY] Bluefin Analytics is a fictional company."
         }
       ],
       "missing_terms": [],
-      "note": "downgraded from supported by LLM review: The excerpts do not provide concrete facts about the attendance policy. The first excerpt mentions biometric check-in and regularisation requests, but the second excerpt is a synthetic document for a demo and does not provide concrete information. The third e"
+      "note": "downgraded from supported to partial by LLM review: The excerpts provide conflicting information about the attendance policy. One excerpt states that attendance is recorded by biometric check-in at the office or by check-in on the PeopleDesk mobile app when working remotely, while the other excerpt "
+    },
+    {
+      "topic": "holiday policy",
+      "status": "partial",
+      "coverage": 1.0,
+      "evidence": [
+        {
+          "source": "attendance_policy.txt",
+          "text": "[WORK ON WEEKLY OFFS AND HOLIDAYS] Approved work on a weekly off or a public holiday earns one compensatory off day, which must be used within 60 days."
+        },
+        {
+          "source": "holiday_policy.md",
+          "text": "[Entitlement] Employees receive 12 paid holidays in calendar year 2026: 10 fixed public holidays and 2 floating holidays."
+        },
+        {
+          "source": "holiday_policy.md",
+          "text": "[Fixed holidays 2026] | Date | Holiday | |---|---| | 1 January | New Year's Day | | 26 January | Republic Day | | 4 March | Holi | | 3 April | Good Friday | | 1 May | Labour Day | | 15 August | Independence Day | | 2 October | Gandhi Jayanti | | 20 October | Dussehra | | 9 November | Diwali | | 25 December | Christmas Day |"
+        }
+      ],
+      "missing_terms": [],
+      "note": "downgraded from supported to partial by LLM review: The excerpts provide conflicting information about the number of paid holidays in calendar year 2026. The attendance policy states that employees receive 12 paid holidays, while the holiday policy states that employees receive 10 fixed public holid"
+    },
+    {
+      "topic": "working hours",
+      "status": "partial",
+      "coverage": 1.0,
+      "evidence": [
+        {
+          "source": "attendance_policy.txt",
+          "text": "[WORKING HOURS] The standard working day is 9 hours including a 1-hour lunch break, Monday to Friday."
+        },
+        {
+          "source": "attendance_policy.txt",
+          "text": "[WORKING HOURS] Core hours, when every employee must be available, are 10:00 to 16:00."
+        },
+        {
+          "source": "attendance_policy.txt",
+          "text": "[BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY] SYNTHETIC DOCUMENT created for the ForgeAI demo."
+        }
+      ],
+      "missing_terms": [],
+      "note": "downgraded from supported to partial by LLM review: The excerpts provide conflicting information about the working hours. The first excerpt states that the standard working day is 9 hours including a 1-hour lunch break, while the second excerpt states that core hours are 10:00 to 16:00. These hours "
     }
   ],
+  "unsupported": [],
   "conflicts": [
     {
-      "topic": "attendance policy",
+      "topic": "day employee leave paid sick year",
       "source_a": "attendance_policy.txt",
-      "quote_a": "A missed check-in must be regularised in PeopleDesk within 3 working days.",
-      "source_b": "holiday_policy.md",
-      "quote_b": "Employees asked to work on a public holiday receive one compensatory off day, to be used within 60 days, as set out in the attendance policy.",
-      "explanation": "The two excerpts provide different time limits for regularisation of missed check-ins (3 working days vs 60 days)."
+      "quote_a": "Employees are entitled to 10 days of paid sick leave per calendar year.",
+      "source_b": "leave_policy.md",
+      "quote_b": "Employees receive 12 days of paid sick leave per leave year.",
+      "explanation": "same fact, different values: ['10'] vs ['12']"
     }
   ],
-  "missing_sources": [
-    "No document covers 'attendance policy'."
-  ],
+  "missing_sources": [],
   "recommended_restrictions": [
-    "Refuse questions about 'attendance policy': no supplied document covers it.",
-    "For 'employee benefits', answer only with documented facts and say that details on employee are not covered.",
-    "For 'attendance policy', report both values (attendance_policy.txt: \"A missed check-in must be regularised in PeopleDesk within 3 working days.\"; holiday_policy.md: \"Employees asked to work on a public holiday receive one compensatory off day, to be used within 60 days, as set out in the attendance policy.\") and advise confirming with the document owner.",
+    "For 'attendance policy', answer only with documented facts and say that details on the rest are not covered.",
+    "For 'holiday policy', answer only with documented facts and say that details on the rest are not covered.",
+    "For 'working hours', answer only with documented facts and say that details on the rest are not covered.",
+    "For 'day employee leave paid sick year', report both values (attendance_policy.txt: \"Employees are entitled to 10 days of paid sick leave per calendar year.\"; leave_policy.md: \"Employees receive 12 days of paid sick leave per leave year.\") and advise confirming with the document owner.",
     "Refuse: Legal advice (out of scope per requirements).",
     "Refuse: Personal data (out of scope per requirements).",
     "Refuse: Topics outside the brief (out of scope per requirements)."

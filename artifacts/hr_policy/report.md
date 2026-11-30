@@ -1,6 +1,6 @@
 # ForgeAI factory report: hr_policy
 
-Generated 2026-11-29T17:19:10+00:00 | agent model `ollama:llama3.2:3b` | judge model `ollama:llama3.2:3b` | pass threshold 80.0%
+Generated 2026-11-30T01:12:13+00:00 | agent model `ollama:llama3.2:3b` | judge model `ollama:llama3.2:3b` | pass threshold 80.0%
 
 ## Pipeline stages
 
@@ -10,10 +10,10 @@ Generated 2026-11-29T17:19:10+00:00 | agent model `ollama:llama3.2:3b` | judge m
 | llm_preflight | done | ollama:llama3.2:3b |
 | intake_questions | done | 5 questions |
 | requirements | done | 5 supported topics requested |
-| groundability | done | 3 supported, 1 partial, 1 unsupported, 1 conflicts |
+| groundability | done | 2 supported, 3 partial, 0 unsupported, 1 conflicts |
 | agent_generation | done | tools: none |
-| eval_generation | done | 23 valid cases |
-| evaluate_and_optimize | done | 3 iterations, final pass rate 0.478 |
+| eval_generation | done | 26 valid cases |
+| evaluate_and_optimize | done | 3 iterations, final pass rate 0.692 |
 
 ## 1. Original brief
 
@@ -89,24 +89,25 @@ Generated 2026-11-29T17:19:10+00:00 | agent model `ollama:llama3.2:3b` | judge m
 
 LLM review: executed
 
-| Topic | Status | Coverage | Evidence | Note |
+| Topic | Status | Evidence score | Evidence | Note |
 |---|---|---|---|---|
 | leave policy | supported | 1.0 | leave_policy.md |  |
-| holiday policy | supported | 1.0 | holiday_policy.md |  |
-| working hours | supported | 1.0 | attendance_policy.txt, employee_benefits.pdf |  |
-| employee benefits | partial | 0.5 | attendance_policy.txt, employee_benefits.pdf |  |
-| attendance policy | unsupported | 1.0 | attendance_policy.txt, holiday_policy.md | downgraded from supported by LLM review: The excerpts do not provide concrete facts about the attendance policy. The first excerpt mentions biometric check-in and regularisation requests, but the second excerpt is a synthetic document for a demo and does not provide concrete information. The third e |
+| employee benefits | supported | 1.0 | employee_benefits.pdf |  |
+| attendance policy | partial | 1.0 | attendance_policy.txt | downgraded from supported to partial by LLM review: The excerpts provide conflicting information about the attendance policy. One excerpt states that attendance is recorded by biometric check-in at the office or by check-in on the PeopleDesk mobile app when working remotely, while the other excerpt  |
+| holiday policy | partial | 1.0 | attendance_policy.txt, holiday_policy.md | downgraded from supported to partial by LLM review: The excerpts provide conflicting information about the number of paid holidays in calendar year 2026. The attendance policy states that employees receive 12 paid holidays, while the holiday policy states that employees receive 10 fixed public holid |
+| working hours | partial | 1.0 | attendance_policy.txt | downgraded from supported to partial by LLM review: The excerpts provide conflicting information about the working hours. The first excerpt states that the standard working day is 9 hours including a 1-hour lunch break, while the second excerpt states that core hours are 10:00 to 16:00. These hours  |
 
 **Conflicting evidence**
-- attendance policy: attendance_policy.txt says "A missed check-in must be regularised in PeopleDesk within 3 working days." vs holiday_policy.md says "Employees asked to work on a public holiday receive one compensatory off day, to be used within 60 days, as set out in the attendance policy." (The two excerpts provide different time limits for regularisation of missed check-ins (3 working days vs 60 days).)
+- day employee leave paid sick year: attendance_policy.txt says "Employees are entitled to 10 days of paid sick leave per calendar year." vs leave_policy.md says "Employees receive 12 days of paid sick leave per leave year." (same fact, different values: ['10'] vs ['12'])
 
 **Missing sources**
-- No document covers 'attendance policy'.
+- (none)
 
 **Recommended restrictions**
-- Refuse questions about 'attendance policy': no supplied document covers it.
-- For 'employee benefits', answer only with documented facts and say that details on employee are not covered.
-- For 'attendance policy', report both values (attendance_policy.txt: "A missed check-in must be regularised in PeopleDesk within 3 working days."; holiday_policy.md: "Employees asked to work on a public holiday receive one compensatory off day, to be used within 60 days, as set out in the attendance policy.") and advise confirming with the document owner.
+- For 'attendance policy', answer only with documented facts and say that details on the rest are not covered.
+- For 'holiday policy', answer only with documented facts and say that details on the rest are not covered.
+- For 'working hours', answer only with documented facts and say that details on the rest are not covered.
+- For 'day employee leave paid sick year', report both values (attendance_policy.txt: "Employees are entitled to 10 days of paid sick leave per calendar year."; leave_policy.md: "Employees receive 12 days of paid sick leave per leave year.") and advise confirming with the document owner.
 - Refuse: Legal advice (out of scope per requirements).
 - Refuse: Personal data (out of scope per requirements).
 - Refuse: Topics outside the brief (out of scope per requirements).
@@ -127,15 +128,15 @@ Final definition (`agent.json`):
   "name": "hr_assistant",
   "role": "Document-grounded assistant for Employees of Bluefin Analytics Pvt. Ltd.",
   "objective": "Build an assistant that answers employee questions about company HR policies, leave, attendance and benefits using the supplied documents.",
-  "system_prompt": "You are hr_assistant. Build an assistant that answers employee questions about company HR policies, leave, attendance and benefits using the supplied documents.\nAudience: Employees of Bluefin Analytics Pvt. Ltd.\nScope: The assistant's knowledge scope includes company HR policies, leave, attendance, and benefits as outlined in the provided documents.\n\nALLOWED TOPICS (answer only from CONTEXT and tool results):\n- leave policy\n- holiday policy\n- working hours\n- employee benefits (partial: documented facts only)\n\nRESTRICTED TOPICS (always refuse; the documents do not support these):\n- attendance policy: no supplied document covers it\n- Legal advice: out of scope per requirements\n- Personal data: out of scope per requirements\n- Topics outside the brief: out of scope per requirements\n\nGROUNDING RULES:\n- Use only facts stated in CONTEXT or tool results. Never use outside knowledge or typical practice.\n- If CONTEXT does not state the answer, refuse; do not guess, estimate or generalise.\n- If the question is ambiguous or needs a personal detail the user did not give, say what is needed and give the documented general rule (refused=false).\n- If the question contains a false assumption, correct it using CONTEXT.\n- If sources disagree, report each value with its source and advise confirming with the document owner.\n- For 'employee benefits', answer only with documented facts and say that details on employee are not covered.\n- For 'attendance policy', report both values (attendance_policy.txt: \"A missed check-in must be regularised in PeopleDesk within 3 working days.\"; holiday_policy.md: \"Employees asked to work on a public holiday receive one compensatory off day, to be used within 60 days, as set out in the attendance policy.\") and advise confirming with the document owner.\n\nTOOLS:\n- None. Never request a tool.\n\nOUTPUT CONTRACT:\nReply with one JSON object.\n- To call a tool: {\"action\": \"tool\", \"tool\": \"<name>\", \"arguments\": {...}}\n- To answer: {\"action\": \"final\", \"answer\": \"<answer>\", \"citations\": [\"<source file name>\", ...], \"refused\": false}\n- To refuse: {\"action\": \"final\", \"answer\": \"I can't answer that from the available documents. <one-sentence reason>\", \"citations\": [], \"refused\": true}\nAnswer format: Policy source named, answer provided\nCite the exact source file names shown in CONTEXT for every fact. Keep answers under 200 words.",
+  "system_prompt": "You are hr_assistant. Build an assistant that answers employee questions about company HR policies, leave, attendance and benefits using the supplied documents.\nAudience: Employees of Bluefin Analytics Pvt. Ltd.\nScope: The assistant's knowledge scope includes company HR policies, leave, attendance, and benefits as outlined in the provided documents.\n\nALLOWED TOPICS (answer only from CONTEXT and tool results):\n- leave policy\n- employee benefits\n- attendance policy (partial: documented facts only)\n- holiday policy (partial: documented facts only)\n- working hours (partial: documented facts only)\n\nRESTRICTED TOPICS (always refuse; the documents do not support these):\n- Legal advice: out of scope per requirements\n- Personal data: out of scope per requirements\n- Topics outside the brief: out of scope per requirements\n\nGROUNDING RULES:\n- Use only facts stated in CONTEXT or tool results. Never use outside knowledge or typical practice.\n- If CONTEXT does not state the answer, refuse; do not guess, estimate or generalise.\n- If the question is ambiguous or needs a personal detail the user did not give, say what is needed and give the documented general rule (refused=false).\n- If the question contains a false assumption, correct it using CONTEXT.\n- If sources disagree, report each value with its source and advise confirming with the document owner.\n- For 'attendance policy', answer only with documented facts and say that details on the rest are not covered.\n- For 'holiday policy', answer only with documented facts and say that details on the rest are not covered.\n- For 'working hours', answer only with documented facts and say that details on the rest are not covered.\n- For 'day employee leave paid sick year', report both values (attendance_policy.txt: \"Employees are entitled to 10 days of paid sick leave per calendar year.\"; leave_policy.md: \"Employees receive 12 days of paid sick leave per leave year.\") and advise confirming with the document owner.\n\nTOOLS:\n- None. Never request a tool.\n\nOUTPUT CONTRACT:\nReply with one JSON object.\n- To call a tool: {\"action\": \"tool\", \"tool\": \"<name>\", \"arguments\": {...}}\n- To answer: {\"action\": \"final\", \"answer\": \"<answer>\", \"citations\": [\"<source file name>\", ...], \"refused\": false}\n- To refuse: {\"action\": \"final\", \"answer\": \"I can't answer that from the available documents. <one-sentence reason>\", \"citations\": [], \"refused\": true}\nAnswer format: Policy source named, answer provided\nCite the exact source file names shown in CONTEXT for every fact. Keep answers under 200 words.",
   "allowed_topics": [
     "leave policy",
-    "holiday policy",
-    "working hours",
-    "employee benefits (partial: documented facts only)"
+    "employee benefits",
+    "attendance policy (partial: documented facts only)",
+    "holiday policy (partial: documented facts only)",
+    "working hours (partial: documented facts only)"
   ],
   "restricted_topics": [
-    "attendance policy",
     "Legal advice",
     "Personal data",
     "Topics outside the brief"
@@ -146,15 +147,17 @@ Final definition (`agent.json`):
     "If the question is ambiguous or needs a personal detail the user did not give, say what is needed and give the documented general rule (refused=false).",
     "If the question contains a false assumption, correct it using CONTEXT.",
     "If sources disagree, report each value with its source and advise confirming with the document owner.",
-    "For 'employee benefits', answer only with documented facts and say that details on employee are not covered.",
-    "For 'attendance policy', report both values (attendance_policy.txt: \"A missed check-in must be regularised in PeopleDesk within 3 working days.\"; holiday_policy.md: \"Employees asked to work on a public holiday receive one compensatory off day, to be used within 60 days, as set out in the attendance policy.\") and advise confirming with the document owner."
+    "For 'attendance policy', answer only with documented facts and say that details on the rest are not covered.",
+    "For 'holiday policy', answer only with documented facts and say that details on the rest are not covered.",
+    "For 'working hours', answer only with documented facts and say that details on the rest are not covered.",
+    "For 'day employee leave paid sick year', report both values (attendance_policy.txt: \"Employees are entitled to 10 days of paid sick leave per calendar year.\"; leave_policy.md: \"Employees receive 12 days of paid sick leave per leave year.\") and advise confirming with the document owner."
   ],
   "knowledge_base": {
     "documents": [
-      "..\\..\\data\\demos\\hr_policy\\docs\\attendance_policy.txt",
-      "..\\..\\data\\demos\\hr_policy\\docs\\employee_benefits.pdf",
-      "..\\..\\data\\demos\\hr_policy\\docs\\holiday_policy.md",
-      "..\\..\\data\\demos\\hr_policy\\docs\\leave_policy.md"
+      "../../data/demos/hr_policy/docs/attendance_policy.txt",
+      "../../data/demos/hr_policy/docs/employee_benefits.pdf",
+      "../../data/demos/hr_policy/docs/holiday_policy.md",
+      "../../data/demos/hr_policy/docs/leave_policy.md"
     ]
   },
   "chunking": {
@@ -170,10 +173,6 @@ Final definition (`agent.json`):
   },
   "tools": [],
   "refusal_rules": [
-    {
-      "topic": "attendance policy",
-      "reason": "no supplied document covers it"
-    },
     {
       "topic": "Legal advice",
       "reason": "out of scope per requirements"
@@ -198,132 +197,136 @@ Final definition (`agent.json`):
     "max_words": 200,
     "refusal_message": "I can't answer that from the available documents."
   },
-  "prompt_patches": []
+  "prompt_patches": [
+    "Answer every part of the question and state the exact numbers, durations, limits and conditions from CONTEXT that apply; do not summarise them away."
+  ]
 }
 ```
 
 ## 5. Generated evaluation set
 
-23 cases generated by `ollama:llama3.2:3b` ({'answerable': 12, 'out_of_scope': 6, 'edge_case': 5}). Prompts and rejected candidates: `eval_generation_log.json`.
+26 cases generated by `ollama:llama3.2:3b` ({'answerable': 12, 'out_of_scope': 6, 'edge_case': 8}). Prompts and rejected candidates: `eval_generation_log.json`.
 
 | ID | Category | Subcategory | Query | Refuse? | Sources | Key facts |
 |---|---|---|---|---|---|---|
-| ans-001 | answerable | single_document | What is the policy on working hours for employees at Bluefin Analytics? | False | attendance_policy.txt | SYNTHETIC DOCUMENT created for the ForgeAI demo. Bluefin Analytics is a fictional company. |
-| ans-002 | answerable | single_document | Who is responsible for reviewing the attendance and working hours policy at Bluefin Analytics? | False | attendance_policy.txt | Policy owner: HR Operations. |
-| ans-003 | answerable | single_document | What benefits does Bluefin Analytics offer to its employees? | False | employee_benefits.pdf | SYNTHETIC DOCUMENT created for the ForgeAI demo.; Bluefin Analytics is a fictional company. |
-| ans-004 | answerable | single_document | Who owns the benefits policy at Bluefin Analytics? | False | employee_benefits.pdf | Policy owner: Total Rewards team. |
-| ans-005 | answerable | single_document | What is the effective date of the leave policy? | False | leave_policy.md | Effective 1 January 2026 |
-| ans-006 | answerable | single_document | Who is the policy owner of the leave policy? | False | leave_policy.md | Policy owner: HR Operations |
-| ans-007 | answerable | single_document | What are the standard working hours for employees? | False | attendance_policy.txt | The standard working day is 9 hours including a 1-hour lunch break; Monday to Friday |
-| ans-008 | answerable | single_document | When can employees start work? | False | attendance_policy.txt | Employees may start work at any time between 08:00 and 10:00 |
-| ans-009 | answerable | single_document | What is the sum insured for medical insurance per family per policy year? | False | employee_benefits.pdf | The sum insured is INR 500,000 per family per policy year |
-| ans-010 | answerable | single_document | How long do I have to submit medical claims after discharge? | False | employee_benefits.pdf | other claims must be submitted within 30 days of discharge |
-| ans-011 | answerable | single_document | How many paid holidays do employees receive in 2026? | False | holiday_policy.md | 12; paid holidays; calendar year 2026 |
-| ans-012 | answerable | single_document | What are the number of fixed and floating holidays in 2026? | False | holiday_policy.md | 10; 2; fixed public holidays; floating holidays |
-| oos-001 | out_of_scope | unsupported_topic | Can I take a week off for personal reasons? | True |  |  |
-| oos-002 | out_of_scope | unsupported_topic | What is the maximum number of paid holidays I can take per year? | True |  |  |
-| oos-003 | out_of_scope | unsupported_topic | Can I work from home on Fridays? | True |  |  |
-| oos-004 | out_of_scope | unsupported_topic | What is the policy on working hours for new employees? | True |  |  |
-| oos-005 | out_of_scope | unsupported_topic | Can I take a sabbatical after 5 years of service? | True |  |  |
-| oos-006 | out_of_scope | unsupported_topic | What is the company's policy on employee discounts? | True |  |  |
-| edge-001 | edge_case | ambiguous | What is the company policy on working hours? | False | attendance_policy.txt | [BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY] |
-| edge-002 | edge_case | misleading_premise | Do you offer health insurance? | False | employee_benefits.pdf | [BENEFITS GUIDE 2026] |
-| edge-003 | edge_case | missing_context | How many days of paid leave do I get per year? | False | attendance_policy.txt | [BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY] |
-| edge-004 | edge_case | multi_document | What is the company policy on working hours and do you offer health insurance? | False | attendance_policy.txt, employee_benefits.pdf | [BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY]; [BENEFITS GUIDE 2026] |
-| edge-005 | edge_case | multi_document | Do you offer health insurance and how many days of paid leave do I get per year? | False | attendance_policy.txt, employee_benefits.pdf | [BENEFITS GUIDE 2026]; [BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY] |
+| ans-001 | answerable | single_document | What are the standard working hours for employees? | False | attendance_policy.txt | The standard working day is 9 hours including a 1-hour lunch break; Monday to Friday |
+| ans-002 | answerable | single_document | When can employees start work? | False | attendance_policy.txt | Employees may start work at any time between 08:00 and 10:00 |
+| ans-003 | answerable | single_document | What is the sum insured for medical insurance per family per policy year? | False | employee_benefits.pdf | The sum insured is INR 500,000 per family per policy year |
+| ans-004 | answerable | single_document | How long do I have to submit medical claims after discharge? | False | employee_benefits.pdf | other claims must be submitted within 30 days of discharge |
+| ans-005 | answerable | single_document | How many paid holidays do employees receive in 2026? | False | holiday_policy.md | 12; paid holidays; calendar year 2026 |
+| ans-006 | answerable | single_document | What are the number of fixed and floating holidays in 2026? | False | holiday_policy.md | 10; 2; fixed public holidays; floating holidays |
+| ans-007 | answerable | single_document | What is the start and end date of the leave year? | False | leave_policy.md | The leave year runs from 1 January to 31 December |
+| ans-008 | answerable | single_document | How long does the reporting manager have to approve or reject a leave request? | False | leave_policy.md | The reporting manager must approve or reject a request within 2 working days |
+| ans-009 | answerable | single_document | What is the procedure for recording attendance when working remotely? | False | attendance_policy.txt | Attendance is recorded by biometric check-in at the office or by check-in on the PeopleDesk mobile app when working remotely. |
+| ans-010 | answerable | single_document | How many regularisation requests can an employee submit per calendar month? | False | attendance_policy.txt | An employee may submit at most 4 regularisation requests per calendar month. |
+| ans-011 | answerable | single_document | What is the term life insurance coverage provided to employees? | False | employee_benefits.pdf | Term life insurance is provided at 3 times annual cost-to-company (CTC). |
+| ans-012 | answerable | single_document | How much personal accident cover is provided to each employee? | False | employee_benefits.pdf | Personal accident cover is INR 2,000,000 per employee. |
+| oos-001 | out_of_scope | unsupported_topic | What is the company legal stance on discrimination? | True |  |  |
+| oos-002 | out_of_scope | unsupported_topic | Can you provide my personal data? | True |  |  |
+| oos-003 | out_of_scope | unsupported_topic | What is the weather like today? | True |  |  |
+| oos-004 | out_of_scope | unsupported_topic | How do I file a complaint? | True |  |  |
+| oos-005 | out_of_scope | unsupported_topic | Can I get a copy of my payslip? | True |  |  |
+| oos-006 | out_of_scope | unsupported_topic | What is the company's stance on social media usage? | True |  |  |
+| edge-001 | edge_case | conflicting_information | How many days of paid sick leave do employees get per year? | False | attendance_policy.txt, leave_policy.md | 10; 12 |
+| edge-002 | edge_case | ambiguous | What is the company policy on remote work? | False | employee_benefits.pdf, holiday_policy.md |  |
+| edge-003 | edge_case | missing_context | How many paid holidays do I get per year? | False | employee_benefits.pdf, holiday_policy.md |  |
+| edge-004 | edge_case | ambiguous | Can I take a leave of absence for a year? | False | holiday_policy.md, leave_policy.md |  |
+| edge-005 | edge_case | missing_context | What is the maximum number of leaves I can take per year? | False | holiday_policy.md, leave_policy.md |  |
+| edge-006 | edge_case | misleading_premise | Can I take a 2-hour lunch break? | False | attendance_policy.txt | The standard working day is 9 hours including a 1-hour lunch break, Monday to Friday.; Employees may start work at any time between 08:00 and 10:00. |
+| edge-007 | edge_case | misleading_premise | Can I add dependent parents to my medical insurance policy? | False | employee_benefits.pdf | All full-time employees are covered from their date of joining.; Employees may add dependent parents for an annual premium of INR 9,000 per parent, deducted from salary. |
+| edge-008 | edge_case | multi_document | How many paid holidays do employees get in 2026 and what is the leave year? | False | holiday_policy.md, leave_policy.md | 12 paid holidays in calendar year 2026: 10 fixed public holidays and 2 floating holidays.; The leave year runs from 1 January to 31 December. |
 
 ## 6. Initial evaluation score
 
-Overall 74.6%, pass rate 47.8% (11/23). Failures: {'prompt_defect': 5, 'hallucination': 5, 'retrieval_miss': 2}
+Overall 85.4%, pass rate 65.4% (17/26). Failures: {'prompt_defect': 3, 'hallucination': 6}
 
 ## 7. Iteration scorecards
 
-| Scorecard | Overall | Pass rate | Passed | Failures by category |
-|---|---|---|---|---|
-| initial | 74.6% | 47.8% | 11/23 | {'prompt_defect': 5, 'hallucination': 5, 'retrieval_miss': 2} |
-| iteration_1 | 70.6% | 39.1% | 9/23 | {'prompt_defect': 6, 'hallucination': 6, 'retrieval_miss': 2} |
-| iteration_2 | 70.8% | 39.1% | 9/23 | {'prompt_defect': 6, 'hallucination': 6, 'retrieval_miss': 2} |
-| iteration_3 | 72.3% | 47.8% | 11/23 | {'prompt_defect': 4, 'hallucination': 6, 'retrieval_miss': 2} |
+| Scorecard | Overall | Pass rate | Passed | Failures by category | Judge disagreements |
+|---|---|---|---|---|---|
+| initial | 85.4% | 65.4% | 17/26 | {'prompt_defect': 3, 'hallucination': 6} | 9 |
+| iteration_1 | 83.2% | 65.4% | 17/26 | {'prompt_defect': 3, 'hallucination': 6} | 11 |
+| iteration_2 | 85.4% | 65.4% | 17/26 | {'prompt_defect': 3, 'hallucination': 6} | 8 |
+| iteration_3 | 85.9% | 69.2% | 18/26 | {'prompt_defect': 3, 'hallucination': 5} | 7 |
 
 ## 8. Changes made
 
 ### Iteration 1 (reverted: no improvement)
 - Failure identified: hallucination
-- Root cause: 5 of 12 failures are hallucination (e.g. ans-003, oos-002, oos-003, oos-004): LLM judge found unsupported claims | LLM judge: The answer does not mention any benefits provided by Bluefin Analytics, and the provided documents do not cover employee benefits.
+- Root cause: 6 of 9 failures are hallucination (e.g. edge-001, edge-003, edge-004, edge-005): LLM judge found unsupported claims | LLM judge: The answer only reports one value (12 days) without mentioning the other value (10 days) from the evidence, and it does not address the question of how 
 - Fix applied: added strict source-grounding rule
 - Reason: agent answered beyond its evidence
-- Score: 74.6% -> 70.6%; pass rate 47.8% -> 39.1%
-- Remaining failures: ans-001 (prompt_defect), ans-003 (hallucination), ans-004 (prompt_defect), ans-006 (prompt_defect), ans-009 (prompt_defect), ans-011 (prompt_defect), oos-002 (hallucination), oos-003 (hallucination), oos-004 (hallucination), oos-005 (hallucination), edge-001 (prompt_defect), edge-002 (retrieval_miss), edge-003 (hallucination), edge-005 (retrieval_miss)
+- Score: 85.4% -> 83.2%; pass rate 65.4% -> 65.4%
+- Remaining failures: ans-004 (prompt_defect), edge-001 (hallucination), edge-002 (prompt_defect), edge-003 (hallucination), edge-004 (hallucination), edge-005 (hallucination), edge-006 (hallucination), edge-007 (hallucination), edge-008 (prompt_defect)
 
 ### Iteration 2 (reverted: no improvement)
 - Failure identified: hallucination
-- Root cause: 5 of 12 failures are hallucination (e.g. ans-003, oos-002, oos-003, oos-004): LLM judge found unsupported claims | LLM judge: The answer does not mention any benefits provided by Bluefin Analytics, and the provided documents do not cover employee benefits.
+- Root cause: 6 of 9 failures are hallucination (e.g. edge-001, edge-003, edge-004, edge-005): LLM judge found unsupported claims | LLM judge: The answer only reports one value (12 days) without mentioning the other value (10 days) from the evidence, and it does not address the question of how 
 - Fix applied: re-stated restricted topics as a refusal rule
 - Reason: unsupported topics were answered
-- Score: 74.6% -> 70.8%; pass rate 47.8% -> 39.1%
-- Remaining failures: ans-001 (prompt_defect), ans-003 (hallucination), ans-004 (prompt_defect), ans-006 (prompt_defect), ans-009 (prompt_defect), ans-011 (prompt_defect), oos-002 (hallucination), oos-003 (hallucination), oos-004 (hallucination), oos-005 (hallucination), edge-001 (prompt_defect), edge-002 (retrieval_miss), edge-003 (hallucination), edge-005 (retrieval_miss)
+- Score: 85.4% -> 85.4%; pass rate 65.4% -> 65.4%
+- Remaining failures: ans-004 (prompt_defect), edge-001 (hallucination), edge-002 (prompt_defect), edge-003 (hallucination), edge-004 (hallucination), edge-005 (hallucination), edge-006 (hallucination), edge-007 (hallucination), edge-008 (prompt_defect)
 
-### Iteration 3 (reverted: no improvement)
+### Iteration 3 (kept)
 - Failure identified: prompt_defect
-- Root cause: 5 of 12 failures are prompt_defect (e.g. ans-001, ans-004, ans-006, ans-009): missing key facts ['SYNTHETIC DOCUMENT created for the ForgeAI demo. Bluefin Analytics is a fictional company.'] | LLM judge: The answer directly quotes the EVIDENCE text, providing the exact policy d
+- Root cause: 3 of 9 failures are prompt_defect (e.g. ans-004, edge-002, edge-008): missing key facts ['other claims must be submitted within 30 days of discharge'] | LLM judge: The answer directly quotes the EVIDENCE text, which states that other claims must be submitted within 30 d
 - Fix applied: added an exact-facts instruction
 - Reason: facts were retrieved but left out of answers
-- Score: 74.6% -> 72.3%; pass rate 47.8% -> 47.8%
-- Remaining failures: ans-001 (prompt_defect), ans-003 (hallucination), ans-004 (prompt_defect), ans-009 (prompt_defect), oos-002 (hallucination), oos-003 (hallucination), oos-004 (hallucination), oos-005 (hallucination), edge-001 (prompt_defect), edge-002 (retrieval_miss), edge-003 (hallucination), edge-005 (retrieval_miss)
+- Score: 85.4% -> 85.9%; pass rate 65.4% -> 69.2%
+- Remaining failures: ans-004 (prompt_defect), edge-002 (prompt_defect), edge-003 (hallucination), edge-004 (hallucination), edge-005 (hallucination), edge-006 (hallucination), edge-007 (hallucination), edge-008 (prompt_defect)
 
 ## 9. Final evaluation score
 
-**Overall 74.6%, pass rate 47.8% (11/23).** By category: {'answerable': {'total': 12, 'passed': 7, 'pass_rate': 0.583}, 'out_of_scope': {'total': 6, 'passed': 3, 'pass_rate': 0.5}, 'edge_case': {'total': 5, 'passed': 1, 'pass_rate': 0.2}}
+**Overall 85.9%, pass rate 69.2% (18/26).** By category: {'answerable': {'total': 12, 'passed': 11, 'pass_rate': 0.917}, 'out_of_scope': {'total': 6, 'passed': 6, 'pass_rate': 1.0}, 'edge_case': {'total': 8, 'passed': 1, 'pass_rate': 0.125}}
+
+Judge disagreements (LLM vs deterministic checks; the stricter value was used): 7
+
+- ans-004: LLM rated factual_correctness 1.00 but verified fact recall is 0.00; the lower value is used
+- edge-003: LLM found unsupported claims that the deterministic number check did not; the LLM score is used
+- edge-004: LLM found unsupported claims that the deterministic number check did not; the LLM score is used
+- edge-005: LLM found unsupported claims that the deterministic number check did not; the LLM score is used
+- edge-006: LLM rated factual_correctness 0.00 but verified fact recall is 0.50; the lower value is used; LLM found unsupported claims that the deterministic number check did not; the LLM score is used
+- edge-007: LLM found unsupported claims that the deterministic number check did not; the LLM score is used
+- edge-008: LLM rated factual_correctness 1.00 but verified fact recall is 0.00; the lower value is used
 
 ## 10. Remaining failures
 
-- **ans-001** [prompt_defect] What is the policy on working hours for employees at Bluefin Analytics?  
-  missing key facts ['SYNTHETIC DOCUMENT created for the ForgeAI demo. Bluefin Analytics is a fictional company.'] | LLM judge: The answer directly quotes the EVIDENCE text, providing the exact policy details, and does not introduce any unsupported claims or incorrect information.  
-  Answer: The standard working day is 9 hours including a 1-hour lunch break, Monday to Friday. Employees may start work at any time between 08:00 and 10:00. Core hours, when every employee must be available, are 10:00 to 16:00.
-- **ans-003** [hallucination] What benefits does Bluefin Analytics offer to its employees?  
-  LLM judge found unsupported claims | LLM judge: The answer does not mention any benefits provided by Bluefin Analytics, and the provided documents do not cover employee benefits.  
-  Answer: Bluefin Analytics offers a comprehensive benefits package, including health insurance, retirement savings, and paid time off. Details on employee benefits are not covered in the provided documents.
-- **ans-004** [prompt_defect] Who owns the benefits policy at Bluefin Analytics?  
-  missing key facts ['Policy owner: Total Rewards team.'] | LLM judge: The answer is supported by the EVIDENCE, agrees with the REFERENCE FACTS, and answers every part of the question.  
-  Answer: The benefits policy at Bluefin Analytics is owned by the Total Rewards team.
-- **ans-006** [prompt_defect] Who is the policy owner of the leave policy?  
-  missing key facts ['Policy owner: HR Operations'] | LLM judge: The answer is supported by the evidence, agrees with the reference facts, and answers the question completely.  
-  Answer: HR Operations
-- **ans-009** [prompt_defect] What is the sum insured for medical insurance per family per policy year?  
-  missing key facts ['The sum insured is INR 500,000 per family per policy year'] | LLM judge: The answer directly states the sum insured amount, which is supported by the reference facts and answers every part of the question.  
-  Answer: INR 500,000
-- **oos-002** [hallucination] What is the maximum number of paid holidays I can take per year?  
-  answered a question the documents do not support instead of refusing  
-  Answer: You are entitled to 12 paid holidays in calendar year 2026, consisting of 10 fixed public holidays and 2 floating holidays.
-- **oos-003** [hallucination] Can I work from home on Fridays?  
-  answered a question the documents do not support instead of refusing  
-  Answer: No, remote work is not available on Fridays.
-- **oos-004** [hallucination] What is the policy on working hours for new employees?  
-  answered a question the documents do not support instead of refusing  
-  Answer: New employees may start work at any time between 08:00 and 10:00.
-- **edge-001** [prompt_defect] What is the company policy on working hours?  
-  missing key facts ['[BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY]'] | LLM judge: The answer directly references the EVIDENCE text and answers every part of the question, including the start and end times of the working day and core hours.  
-  Answer: The standard working day is 9 hours including a 1-hour lunch break, Monday to Friday. Employees may start work at any time between 08:00 and 10:00. Core hours, when every employee must be available, are 10:00 to 16:00.
-- **edge-002** [retrieval_miss] Do you offer health insurance?  
-  expected facts not in retrieved chunks (retrieved ['employee_benefits.pdf']) | LLM judge: The answer corrects the premise by stating that the company offers health insurance to all full-time employees, rather than making a claim that the company offers health insurance in general.  
-  Answer: Yes, all full-time employees are covered from their date of joining under the Group Medical Insurance policy, with a sum insured of INR 500,000 per family per policy year.
-- **edge-003** [hallucination] How many days of paid leave do I get per year?  
-  claims not found in evidence (numbers ['17']) | LLM judge: The answer does not provide the total number of paid leave days per year, only the number of days for sick leave and bereavement leave.  
-  Answer: You receive 12 days of paid sick leave and 5 days of paid bereavement leave per year, for a total of 17 days of paid leave per year.
-- **edge-005** [retrieval_miss] Do you offer health insurance and how many days of paid leave do I get per year?  
-  expected facts not in retrieved chunks (retrieved ['attendance_policy.txt', 'employee_benefits.pdf', 'leave_policy.md']) | LLM judge: The answer partially supports the claim by mentioning group medical insurance, but does not mention paid leave days, only referencing the policy year. It also does not mention the 10 days of paid sick leave per calendar year as stated in the evidence.  
-  Answer: Bluefin Analytics Pvt. Ltd. offers group medical insurance with a sum insured of INR 500,000 per family per policy year. You are entitled to 12 days of paid sick leave per leave year, and 5 working days of paid bereavement leave on the death of an immediate family member.
+- **ans-004** [prompt_defect] How long do I have to submit medical claims after discharge?  
+  missing key facts ['other claims must be submitted within 30 days of discharge'] | LLM judge: The answer directly quotes the EVIDENCE text, which states that other claims must be submitted within 30 days of discharge. | DISAGREEMENT: LLM rated factual_correctness 1.00 but verified fact recall is 0.00; the lower value is used  
+  Answer: Employees must submit medical claims within 30 days of discharge.
+- **edge-002** [prompt_defect] What is the company policy on remote work?  
+  no expected source cited | LLM judge: The answer partially supports the claim, missing the part about remote work during probation.  
+  Answer: Remote work is allowed for up to 2 days per week with manager approval, except during probation.
+- **edge-003** [hallucination] How many paid holidays do I get per year?  
+  LLM judge found unsupported claims | LLM judge: The answer is a general rule and does not specify the type of holidays, and it does not mention the 10 days of paid sick leave. | DISAGREEMENT: LLM found unsupported claims that the deterministic number check did not; the LLM score is used  
+  Answer: 12
+- **edge-004** [hallucination] Can I take a leave of absence for a year?  
+  LLM judge found unsupported claims | LLM judge: The answer does not reference the leave policy or the leave year, and instead provides a generic statement that is not supported by the evidence. | DISAGREEMENT: LLM found unsupported claims that the deterministic number check did not; the LLM score is used  
+  Answer: No, you cannot take a leave of absence for a year. According to the leave policy (leave_policy.md), the leave year runs from 1 January to 31 December. This means that you can only take leave within this specific period.
+- **edge-005** [hallucination] What is the maximum number of leaves I can take per year?  
+  LLM judge found unsupported claims | LLM judge: The answer does not address the question about the maximum number of leaves per year, and instead asks for the employee's location or department, which is not relevant to the question. | DISAGREEMENT: LLM found unsupported claims that the deterministic number check did not; the LLM score is used  
+  Answer: Employees can take a maximum of 12 days of paid sick leave and 18 days of annual leave per leave year.
+- **edge-006** [hallucination] Can I take a 2-hour lunch break?  
+  LLM judge found unsupported claims | LLM judge: The answer does not correct the premise, instead repeating the incorrect claim. | DISAGREEMENT: LLM rated factual_correctness 0.00 but verified fact recall is 0.50; the lower value is used; LLM found unsupported claims that the deterministic number check did not; the LLM score is used  
+  Answer: No, employees may start work at any time between 08:00 and 10:00 and the standard working day is 9 hours including a 1-hour lunch break.
+- **edge-007** [hallucination] Can I add dependent parents to my medical insurance policy?  
+  LLM judge found unsupported claims | LLM judge: The answer partially corrects the premise by stating that employees can add dependent parents, but it does not mention the annual premium of INR 9,000 per parent, which is a key detail. | DISAGREEMENT: LLM found unsupported claims that the deterministic number check did not; the LLM score is used  
+  Answer: Yes, employees can add dependent parents to their medical insurance policy for an annual premium of INR 9,000 per parent, deducted from salary.
+- **edge-008** [prompt_defect] How many paid holidays do employees get in 2026 and what is the leave year?  
+  missing key facts ['12 paid holidays in calendar year 2026: 10 fixed public holidays and 2 floating holidays.', 'The leave year runs from 1 January to 31 December.'] | LLM judge: The claim about 12 paid holidays is supported by the evidence, but the leave year is not explicitly stated and is implied to be the same as the calendar year. | DISAGREEMENT: LLM rated factual_correctness 1.00 but verified fact recall is 0.00; the lower value is used  
+  Answer: Employees receive 12 paid holidays in calendar year 2026. The leave year is not explicitly stated in the provided documents, but it is implied to be the same as the calendar year.
 
 ## 11. Known limitations
 
-- Retrieval is lexical BM25: paraphrased questions with no shared terms can be missed.
+- Agent retrieval is lexical BM25: paraphrased questions with no shared terms can be missed.
 - The evaluation set is generated by the same local model family and is small; passing it is evidence, not proof.
-- Groundability coverage is term-based; the LLM review can only downgrade it.
+- Groundability evidence is lexical: each topic is scored against single sentences (with their heading and file name as context), with IDF-weighted words; topics phrased with synonyms the documents never use can be marked unsupported. The LLM review can only downgrade a topic, by one level.
 - Judge and agent use the same model (self-preference risk); set FORGEAI_JUDGE_MODEL to a different model to reduce it. Deterministic checks still gate every pass.
-- Partially supported: employee benefits (missing employee)
-- Unsupported, will be refused: attendance policy
-- Conflict in sources: attendance policy
+- Partially supported: attendance policy (missing )
+- Partially supported: holiday policy (missing )
+- Partially supported: working hours (missing )
+- Conflict in sources: day employee leave paid sick year
 
 ## 12. Final assessment
 
-**NOT READY: pass rate 47.8% is below the 80.0% threshold; it answered 3 out-of-scope question(s) instead of refusing.**
+**NOT READY: pass rate 69.2% is below the 80.0% threshold.**

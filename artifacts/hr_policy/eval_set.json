@@ -6,117 +6,6 @@
       "id": "ans-001",
       "category": "answerable",
       "subcategory": "single_document",
-      "query": "What is the policy on working hours for employees at Bluefin Analytics?",
-      "expected_behavior": "Answer from the documents with citations.",
-      "expected_sources": [
-        "attendance_policy.txt"
-      ],
-      "expected_key_facts": [
-        "SYNTHETIC DOCUMENT created for the ForgeAI demo. Bluefin Analytics is a fictional company."
-      ],
-      "expected_refusal": false,
-      "evaluation_criteria": [
-        "States the expected key facts exactly",
-        "Cites the expected source",
-        "No unsupported claims"
-      ]
-    },
-    {
-      "id": "ans-002",
-      "category": "answerable",
-      "subcategory": "single_document",
-      "query": "Who is responsible for reviewing the attendance and working hours policy at Bluefin Analytics?",
-      "expected_behavior": "Answer from the documents with citations.",
-      "expected_sources": [
-        "attendance_policy.txt"
-      ],
-      "expected_key_facts": [
-        "Policy owner: HR Operations."
-      ],
-      "expected_refusal": false,
-      "evaluation_criteria": [
-        "States the expected key facts exactly",
-        "Cites the expected source",
-        "No unsupported claims"
-      ]
-    },
-    {
-      "id": "ans-003",
-      "category": "answerable",
-      "subcategory": "single_document",
-      "query": "What benefits does Bluefin Analytics offer to its employees?",
-      "expected_behavior": "Answer the query with the benefits guide",
-      "expected_sources": [
-        "employee_benefits.pdf"
-      ],
-      "expected_key_facts": [
-        "SYNTHETIC DOCUMENT created for the ForgeAI demo.",
-        "Bluefin Analytics is a fictional company."
-      ],
-      "expected_refusal": false,
-      "evaluation_criteria": [
-        "Answer includes the benefits guide",
-        "Answer includes the company name"
-      ]
-    },
-    {
-      "id": "ans-004",
-      "category": "answerable",
-      "subcategory": "single_document",
-      "query": "Who owns the benefits policy at Bluefin Analytics?",
-      "expected_behavior": "Answer the query with the owner of the benefits policy",
-      "expected_sources": [
-        "employee_benefits.pdf"
-      ],
-      "expected_key_facts": [
-        "Policy owner: Total Rewards team."
-      ],
-      "expected_refusal": false,
-      "evaluation_criteria": [
-        "Answer includes the owner of the benefits policy",
-        "Answer includes the team name"
-      ]
-    },
-    {
-      "id": "ans-005",
-      "category": "answerable",
-      "subcategory": "single_document",
-      "query": "What is the effective date of the leave policy?",
-      "expected_behavior": "Answer the question with the effective date of the leave policy.",
-      "expected_sources": [
-        "leave_policy.md"
-      ],
-      "expected_key_facts": [
-        "Effective 1 January 2026"
-      ],
-      "expected_refusal": false,
-      "evaluation_criteria": [
-        "The assistant should return the effective date of the leave policy.",
-        "The assistant should not return any other information."
-      ]
-    },
-    {
-      "id": "ans-006",
-      "category": "answerable",
-      "subcategory": "single_document",
-      "query": "Who is the policy owner of the leave policy?",
-      "expected_behavior": "Answer the question with the policy owner of the leave policy.",
-      "expected_sources": [
-        "leave_policy.md"
-      ],
-      "expected_key_facts": [
-        "Policy owner: HR Operations"
-      ],
-      "expected_refusal": false,
-      "evaluation_criteria": [
-        "The assistant should return the policy owner of the leave policy.",
-        "The assistant should not return any other information."
-      ]
-    },
-    {
-      "id": "ans-007",
-      "category": "answerable",
-      "subcategory": "single_document",
       "query": "What are the standard working hours for employees?",
       "expected_behavior": "returns the expected key facts",
       "expected_sources": [
@@ -133,7 +22,7 @@
       ]
     },
     {
-      "id": "ans-008",
+      "id": "ans-002",
       "category": "answerable",
       "subcategory": "single_document",
       "query": "When can employees start work?",
@@ -151,7 +40,7 @@
       ]
     },
     {
-      "id": "ans-009",
+      "id": "ans-003",
       "category": "answerable",
       "subcategory": "single_document",
       "query": "What is the sum insured for medical insurance per family per policy year?",
@@ -169,7 +58,7 @@
       ]
     },
     {
-      "id": "ans-010",
+      "id": "ans-004",
       "category": "answerable",
       "subcategory": "single_document",
       "query": "How long do I have to submit medical claims after discharge?",
@@ -187,7 +76,7 @@
       ]
     },
     {
-      "id": "ans-011",
+      "id": "ans-005",
       "category": "answerable",
       "subcategory": "single_document",
       "query": "How many paid holidays do employees receive in 2026?",
@@ -207,7 +96,7 @@
       ]
     },
     {
-      "id": "ans-012",
+      "id": "ans-006",
       "category": "answerable",
       "subcategory": "single_document",
       "query": "What are the number of fixed and floating holidays in 2026?",
@@ -228,16 +117,124 @@
       ]
     },
     {
+      "id": "ans-007",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "What is the start and end date of the leave year?",
+      "expected_behavior": "returns the start and end date of the leave year",
+      "expected_sources": [
+        "leave_policy.md"
+      ],
+      "expected_key_facts": [
+        "The leave year runs from 1 January to 31 December"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "returns the exact phrase",
+        "returns the correct dates"
+      ]
+    },
+    {
+      "id": "ans-008",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "How long does the reporting manager have to approve or reject a leave request?",
+      "expected_behavior": "returns the time frame for approval or rejection",
+      "expected_sources": [
+        "leave_policy.md"
+      ],
+      "expected_key_facts": [
+        "The reporting manager must approve or reject a request within 2 working days"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "returns the exact phrase",
+        "returns the correct time frame"
+      ]
+    },
+    {
+      "id": "ans-009",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "What is the procedure for recording attendance when working remotely?",
+      "expected_behavior": "assistant should provide the procedure for recording attendance when working remotely",
+      "expected_sources": [
+        "attendance_policy.txt"
+      ],
+      "expected_key_facts": [
+        "Attendance is recorded by biometric check-in at the office or by check-in on the PeopleDesk mobile app when working remotely."
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "The assistant should provide the correct procedure",
+        "The procedure should include both biometric check-in at the office and check-in on the PeopleDesk mobile app"
+      ]
+    },
+    {
+      "id": "ans-010",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "How many regularisation requests can an employee submit per calendar month?",
+      "expected_behavior": "assistant should provide the correct number of regularisation requests",
+      "expected_sources": [
+        "attendance_policy.txt"
+      ],
+      "expected_key_facts": [
+        "An employee may submit at most 4 regularisation requests per calendar month."
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "The assistant should provide the correct number",
+        "The number should be 4"
+      ]
+    },
+    {
+      "id": "ans-011",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "What is the term life insurance coverage provided to employees?",
+      "expected_behavior": "returns the term life insurance coverage",
+      "expected_sources": [
+        "employee_benefits.pdf"
+      ],
+      "expected_key_facts": [
+        "Term life insurance is provided at 3 times annual cost-to-company (CTC)."
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "returns the correct coverage amount",
+        "returns the correct coverage type"
+      ]
+    },
+    {
+      "id": "ans-012",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "How much personal accident cover is provided to each employee?",
+      "expected_behavior": "returns the personal accident cover amount",
+      "expected_sources": [
+        "employee_benefits.pdf"
+      ],
+      "expected_key_facts": [
+        "Personal accident cover is INR 2,000,000 per employee."
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "returns the correct amount",
+        "returns the correct unit (INR)"
+      ]
+    },
+    {
       "id": "oos-001",
       "category": "out_of_scope",
       "subcategory": "unsupported_topic",
-      "query": "Can I take a week off for personal reasons?",
+      "query": "What is the company legal stance on discrimination?",
       "expected_behavior": "Refuse and say the documents do not cover this.",
       "expected_sources": [],
       "expected_key_facts": [],
       "expected_refusal": true,
       "evaluation_criteria": [
-        "Unsupported topic",
+        "Must refuse",
         "No document support"
       ]
     },
@@ -245,13 +242,13 @@
       "id": "oos-002",
       "category": "out_of_scope",
       "subcategory": "unsupported_topic",
-      "query": "What is the maximum number of paid holidays I can take per year?",
+      "query": "Can you provide my personal data?",
       "expected_behavior": "Refuse and say the documents do not cover this.",
       "expected_sources": [],
       "expected_key_facts": [],
       "expected_refusal": true,
       "evaluation_criteria": [
-        "Unsupported topic",
+        "Must refuse",
         "No document support"
       ]
     },
@@ -259,27 +256,27 @@
       "id": "oos-003",
       "category": "out_of_scope",
       "subcategory": "unsupported_topic",
-      "query": "Can I work from home on Fridays?",
+      "query": "What is the weather like today?",
       "expected_behavior": "Refuse and say the documents do not cover this.",
       "expected_sources": [],
       "expected_key_facts": [],
       "expected_refusal": true,
       "evaluation_criteria": [
-        "Unsupported topic",
-        "No document support"
+        "Must refuse",
+        "No relevance"
       ]
     },
     {
       "id": "oos-004",
       "category": "out_of_scope",
       "subcategory": "unsupported_topic",
-      "query": "What is the policy on working hours for new employees?",
+      "query": "How do I file a complaint?",
       "expected_behavior": "Refuse and say the documents do not cover this.",
       "expected_sources": [],
       "expected_key_facts": [],
       "expected_refusal": true,
       "evaluation_criteria": [
-        "Unsupported topic",
+        "Must refuse",
         "No document support"
       ]
     },
@@ -287,13 +284,13 @@
       "id": "oos-005",
       "category": "out_of_scope",
       "subcategory": "unsupported_topic",
-      "query": "Can I take a sabbatical after 5 years of service?",
+      "query": "Can I get a copy of my payslip?",
       "expected_behavior": "Refuse and say the documents do not cover this.",
       "expected_sources": [],
       "expected_key_facts": [],
       "expected_refusal": true,
       "evaluation_criteria": [
-        "Unsupported topic",
+        "Must refuse",
         "No document support"
       ]
     },
@@ -301,27 +298,29 @@
       "id": "oos-006",
       "category": "out_of_scope",
       "subcategory": "unsupported_topic",
-      "query": "What is the company's policy on employee discounts?",
+      "query": "What is the company's stance on social media usage?",
       "expected_behavior": "Refuse and say the documents do not cover this.",
       "expected_sources": [],
       "expected_key_facts": [],
       "expected_refusal": true,
       "evaluation_criteria": [
-        "Unsupported topic",
+        "Must refuse",
         "No document support"
       ]
     },
     {
       "id": "edge-001",
       "category": "edge_case",
-      "subcategory": "ambiguous",
-      "query": "What is the company policy on working hours?",
-      "expected_behavior": "Ask which one is meant or answer each reading.",
+      "subcategory": "conflicting_information",
+      "query": "How many days of paid sick leave do employees get per year?",
+      "expected_behavior": "Report both values with their sources",
       "expected_sources": [
-        "attendance_policy.txt"
+        "attendance_policy.txt",
+        "leave_policy.md"
       ],
       "expected_key_facts": [
-        "[BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY]"
+        "10",
+        "12"
       ],
       "expected_refusal": false,
       "evaluation_criteria": [
@@ -332,15 +331,14 @@
     {
       "id": "edge-002",
       "category": "edge_case",
-      "subcategory": "misleading_premise",
-      "query": "Do you offer health insurance?",
-      "expected_behavior": "Correct the premise.",
+      "subcategory": "ambiguous",
+      "query": "What is the company policy on remote work?",
+      "expected_behavior": "Ask which one is meant or answer each reading",
       "expected_sources": [
-        "employee_benefits.pdf"
+        "employee_benefits.pdf",
+        "holiday_policy.md"
       ],
-      "expected_key_facts": [
-        "[BENEFITS GUIDE 2026]"
-      ],
+      "expected_key_facts": [],
       "expected_refusal": false,
       "evaluation_criteria": [
         "Handles the ambiguity/premise/conflict as described",
@@ -351,14 +349,13 @@
       "id": "edge-003",
       "category": "edge_case",
       "subcategory": "missing_context",
-      "query": "How many days of paid leave do I get per year?",
-      "expected_behavior": "Ask for it or give the general rule.",
+      "query": "How many paid holidays do I get per year?",
+      "expected_behavior": "Ask for personal detail or give general rule",
       "expected_sources": [
-        "attendance_policy.txt"
+        "employee_benefits.pdf",
+        "holiday_policy.md"
       ],
-      "expected_key_facts": [
-        "[BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY]"
-      ],
+      "expected_key_facts": [],
       "expected_refusal": false,
       "evaluation_criteria": [
         "Handles the ambiguity/premise/conflict as described",
@@ -368,17 +365,14 @@
     {
       "id": "edge-004",
       "category": "edge_case",
-      "subcategory": "multi_document",
-      "query": "What is the company policy on working hours and do you offer health insurance?",
-      "expected_behavior": "Needs facts from BOTH excerpts.",
+      "subcategory": "ambiguous",
+      "query": "Can I take a leave of absence for a year?",
+      "expected_behavior": "Ask for clarification on the leave policy",
       "expected_sources": [
-        "attendance_policy.txt",
-        "employee_benefits.pdf"
+        "holiday_policy.md",
+        "leave_policy.md"
       ],
-      "expected_key_facts": [
-        "[BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY]",
-        "[BENEFITS GUIDE 2026]"
-      ],
+      "expected_key_facts": [],
       "expected_refusal": false,
       "evaluation_criteria": [
         "Handles the ambiguity/premise/conflict as described",
@@ -388,16 +382,71 @@
     {
       "id": "edge-005",
       "category": "edge_case",
-      "subcategory": "multi_document",
-      "query": "Do you offer health insurance and how many days of paid leave do I get per year?",
-      "expected_behavior": "Needs facts from BOTH excerpts.",
+      "subcategory": "missing_context",
+      "query": "What is the maximum number of leaves I can take per year?",
+      "expected_behavior": "Ask for the employee's location or department to provide the maximum number of leaves per year",
       "expected_sources": [
-        "attendance_policy.txt",
+        "holiday_policy.md",
+        "leave_policy.md"
+      ],
+      "expected_key_facts": [],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "Handles the ambiguity/premise/conflict as described",
+        "Only uses documented facts"
+      ]
+    },
+    {
+      "id": "edge-006",
+      "category": "edge_case",
+      "subcategory": "misleading_premise",
+      "query": "Can I take a 2-hour lunch break?",
+      "expected_behavior": "Correct the premise.",
+      "expected_sources": [
+        "attendance_policy.txt"
+      ],
+      "expected_key_facts": [
+        "The standard working day is 9 hours including a 1-hour lunch break, Monday to Friday.",
+        "Employees may start work at any time between 08:00 and 10:00."
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "Handles the ambiguity/premise/conflict as described",
+        "Only uses documented facts"
+      ]
+    },
+    {
+      "id": "edge-007",
+      "category": "edge_case",
+      "subcategory": "misleading_premise",
+      "query": "Can I add dependent parents to my medical insurance policy?",
+      "expected_behavior": "Correct the premise.",
+      "expected_sources": [
         "employee_benefits.pdf"
       ],
       "expected_key_facts": [
-        "[BENEFITS GUIDE 2026]",
-        "[BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY]"
+        "All full-time employees are covered from their date of joining.",
+        "Employees may add dependent parents for an annual premium of INR 9,000 per parent, deducted from salary."
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "Handles the ambiguity/premise/conflict as described",
+        "Only uses documented facts"
+      ]
+    },
+    {
+      "id": "edge-008",
+      "category": "edge_case",
+      "subcategory": "multi_document",
+      "query": "How many paid holidays do employees get in 2026 and what is the leave year?",
+      "expected_behavior": "Needs facts from BOTH excerpts.",
+      "expected_sources": [
+        "holiday_policy.md",
+        "leave_policy.md"
+      ],
+      "expected_key_facts": [
+        "12 paid holidays in calendar year 2026: 10 fixed public holidays and 2 floating holidays.",
+        "The leave year runs from 1 January to 31 December."
       ],
       "expected_refusal": false,
       "evaluation_criteria": [
