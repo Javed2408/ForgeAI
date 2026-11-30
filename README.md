@@ -5,15 +5,39 @@ document-grounded agent, the evaluation suite that tests it, scores from an auto
 up to three targeted improvement iterations, and an honest report. Everything runs locally
 through a Python CLI with Ollama.
 
-> **Verification status (read this first).** The container this was built in could not reach
-> Ollama's download or model registry. Model access was requested and declined. So:
-> - **Verified:** 38 unit and integration tests. They cover document loading, retrieval,
->   groundability, generation, tools, runtime, eval validation, the judge, the optimizer, the
->   full pipeline and the CLI. They use real documents and a scripted stand-in for the LLM only.
-> - **Not verified:** real model inference. `artifacts/hr_policy` and `artifacts/procurement`
->   contain only what ran: the document inventory and a report that stops at `llm_preflight`,
->   says **NOT READY** and gives **no score**. Run the commands below on a machine with Ollama
->   to produce the full artifacts.
+> **Verification status (read this first).**
+> - **Unit/integration tests:** 45 pass. They use real documents and a scripted stand-in for the LLM only.
+> - **Real model run 1** (`llama3.2:3b` on a CPU laptop, commit `b99b05f`): both demos ran end to end
+>   and were reported **NOT READY**. That run exposed factory defects, which are fixed below, so the
+>   committed artifacts are from the pre-fix code until the demos are re-run.
+
+## Run history
+
+### Run 1: llama3.2:3b, pre-fix code (artifacts in commit `b99b05f`)
+
+| Demo | Eval cases | Tools attached | Initial pass rate | After ≤3 iterations | Verdict |
+|---|---|---|---|---|---|
+| hr_policy | 23 (12 answerable, 6 out-of-scope, 5 edge) | none | 47.8% (11/23) | 47.8% (all 3 fixes reverted) | NOT READY |
+| procurement | 20 (**answerable only**) | csv_lookup, calculator, date_time | 45.0% (9/20) | 45.0% (all 3 fixes reverted) | NOT READY |
+
+Every optimizer fix (stricter grounding, restated restrictions, exact-facts and contract
+reminders) **lowered** the pass rate on the 3B model, so the optimizer reverted each one, as
+designed. Reading the per-case evidence showed most failures were factory defects, not agent
+defects:
+
+| Defect seen in run 1 | Root cause | Fix |
+|---|---|---|
+| Correct answers ("HR Operations", "6", "Piraeus, Greece") marked as missing their key fact | fact matching required labels ("Policy owner:") and identifiers already in the question | judge matches only the answering part of a fact: labels dropped, query words ignored, numbers canonical (420.00 = 420) |
+| HR "attendance policy" (100% coverage) became a refusal rule | LLM review downgraded supported → unsupported | LLM may downgrade one level at most |
+| Real conflict (12 vs 10 sick days) missed; a non-conflict reported | conflicts only checked within coarse topics; any two verbatim quotes accepted | deterministic cross-document scan; a conflict must state the same fact (Jaccard ≥ 0.5) with different numbers |
+| Procurement "Inventory information" unsupported | the word only occurs in the file name `inventory_levels.csv` | file names count as evidence; request words ("lookup", "details") ignored |
+| Procurement eval set had no out-of-scope or edge cases | runaway generations hit the 300 s timeout; edge cases came back with an empty `kind` | `num_predict` cap (1024); `kind` required; at least 3 out-of-scope and 3 edge cases, or a hard error |
+| Answerable questions used as out-of-scope ("maximum paid holidays per year") | rejection only when 99% of query terms matched one chunk | reject at 50% |
+| Headings and the synthetic-data disclaimer accepted as key facts | facts validated against chunk text that included the heading | validate against the chunk body; reject bare headings |
+
+Each fix has a regression test in `tests/test_real_run_regressions.py`. Genuine agent errors in
+run 1 are still failed by the fixed judge: an invented "17 days of paid leave" total, a minimum
+stock of "10" where the catalogue says 1, and generic benefits not in the documents.
 
 ## Architecture
 
@@ -32,7 +56,7 @@ report.md ◀─ Critic-optimizer (≤3) ◀─ Automated judge ◀─ Evaluatio
 |---|---|---|
 | `intake/document_loader.py` | PDF/TXT/MD/CSV → text, headings, columns, row and word counts | no |
 | `intake/interviewer.py` | at most 5 clarifying questions (any can be skipped) → `Requirements` | yes |
-| `grounding/guard.py` | BM25 evidence coverage per topic. LLM review may only **downgrade**; conflicts kept only if both quotes are found verbatim | coverage: no; review: yes |
+| `grounding/guard.py` | BM25 evidence coverage per topic and a deterministic cross-document conflict scan. LLM review may only **downgrade**, by one level; a conflict needs verbatim quotes stating the same fact with different numbers | coverage and scan: no; review: yes |
 | `generation/agent_generator.py` | `AgentDefinition` JSON. Unsupported and must-refuse topics become refusal rules, and the prompt is rendered from them | no (by design) |
 | `tools/` | `csv_lookup`, `calculator` (AST-safe), `weather` (Open-Meteo), `date_time` | no |
 | `evaluation/eval_generator.py` | answerable, out-of-scope and edge cases from real excerpts; facts must be verbatim in the source | yes, validated |
@@ -201,8 +225,8 @@ would overfit to the test set. The loop stops early when the threshold (default 
 
 ## Known limitations
 
-- Real model inference was not run in the build environment (see the status box above), so there
-  are no real demo scores yet.
+- Only one real-model run exists (llama3.2:3b, pre-fix). Scores after the fixes are not known until the demos are re-run.
+- On a 3B model, extra prompt instructions made answers worse, so the optimizer's prompt patches may not help small models.
 - Retrieval is lexical (BM25 with plural folding); paraphrases with no shared words can be missed.
 - Groundability coverage is term-based. Generic overlap can mark a topic partial, which is
   conservative, and only the LLM review refines it.

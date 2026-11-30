@@ -80,19 +80,23 @@ def test_scorecard_math():
 
 # ---------------------------------------------------------------- eval generation
 
+def _body(text):
+    return re.sub(r"^\[[^\]]*\] ", "", text.strip())
+
+
 def eval_handler(m):
-    user = m[-1]["content"]
+    user = m[1]["content"]  # the original prompt; m[-1] is error feedback on a retry
     if "must REFUSE" in user:
         return {"cases": [{"query": f"What is the policy on {t}?"} for t in
                           ["stock option vesting", "salary hike percentages", "relocation allowance", "office dress code",
                            "the share price today", "annual leave days", "notice period length", "bonus payout month"]]}
     if "EXCERPT 1" in user:
-        a = re.search(r'EXCERPT 1 from .*?:\n"""(.*?)"""', user, re.S).group(1).split()
-        b = re.search(r'EXCERPT 2 from .*?:\n"""(.*?)"""', user, re.S).group(1).split()
+        a = _body(re.search(r'EXCERPT 1 from .*?:\n"""(.*?)"""', user, re.S).group(1)).split()
+        b = _body(re.search(r'EXCERPT 2 from .*?:\n"""(.*?)"""', user, re.S).group(1)).split()
         fa, fb = " ".join(a[2:6]), " ".join(b[2:6])
         kinds = re.search(r"kinds: (.*)\.", user).group(1).split(", ")
         return {"cases": [{"kind": k, "query": f"Edge {k} question about {fa} and {fb}?", "expected_key_facts": [fa, fb]} for k in kinds]}
-    excerpt = re.search(r'"""(.*?)"""', user, re.S).group(1).split()
+    excerpt = _body(re.search(r'"""(.*?)"""', user, re.S).group(1)).split()
     src = re.search(r"EXCERPT from (\S+):", user).group(1)
     return {"cases": [
         {"query": f"What does {src} say about {' '.join(excerpt[1:4])}?", "expected_key_facts": [" ".join(excerpt[:5])]},

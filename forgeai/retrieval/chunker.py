@@ -5,7 +5,7 @@ from forgeai.core.models import Chunk, ChunkingConfig, Document
 from forgeai.intake.document_loader import is_heading
 
 
-def _sections(doc: Document) -> list[tuple[str, str]]:
+def sections(doc: Document) -> list[tuple[str, str]]:
     """(heading, body) pairs, split on markdown headings or upper-case heading lines."""
     out, heading, body = [], "", []
     for line in doc.text.splitlines():
@@ -30,7 +30,7 @@ def chunk_document(doc: Document, cfg: ChunkingConfig) -> list[Chunk]:
             chunks.append(Chunk(id=f"{doc.name}#r{i + 1}", source=doc.name, section=f"columns: {cols}", text=body))
         return chunks
     step = cfg.chunk_size - cfg.chunk_overlap
-    for s_idx, (heading, body) in enumerate(_sections(doc)):
+    for s_idx, (heading, body) in enumerate(sections(doc)):
         words = body.split()
         for start in range(0, max(len(words) - cfg.chunk_overlap, 1), step):
             text = " ".join(words[start : start + cfg.chunk_size])

@@ -26,6 +26,7 @@ class Settings:
     ollama_url: str
     timeout: float
     num_ctx: int
+    num_predict: int
     threshold: float
     max_iterations: int
     judge_swap: bool
@@ -40,6 +41,7 @@ def get_settings() -> Settings:
         ollama_url=os.getenv("FORGEAI_OLLAMA_URL", "http://localhost:11434").rstrip("/"),
         timeout=float(os.getenv("FORGEAI_TIMEOUT", "300")),
         num_ctx=int(os.getenv("FORGEAI_NUM_CTX", "8192")),
+        num_predict=int(os.getenv("FORGEAI_NUM_PREDICT", "1024")),
         threshold=float(os.getenv("FORGEAI_EVAL_THRESHOLD", "0.8")),
         max_iterations=min(MAX_ITERATIONS, int(os.getenv("FORGEAI_MAX_ITERATIONS", str(MAX_ITERATIONS)))),
         judge_swap=os.getenv("FORGEAI_JUDGE_SWAP", "1") != "0",

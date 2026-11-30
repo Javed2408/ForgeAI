@@ -9,7 +9,7 @@ from forgeai.pipeline import run_factory
 from tests.conftest import HR_DOCS, ScriptedLLM
 from tests.test_eval_judge_optimizer import eval_handler
 
-SETTINGS = Settings(model="scripted", judge_model="scripted", ollama_url="http://x", timeout=1, num_ctx=2048,
+SETTINGS = Settings(model="scripted", judge_model="scripted", ollama_url="http://x", timeout=1, num_ctx=2048, num_predict=256,
                     threshold=0.8, max_iterations=3, judge_swap=True)
 
 

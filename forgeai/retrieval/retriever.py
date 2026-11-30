@@ -13,7 +13,9 @@ STOPWORDS = set(
     "which who why will with you your about any all also get into more much many not no only other out "
     "over same some such tell there's would could may might must"
     # generic words that appear in every policy question and say nothing about its topic
-    " policy policies company document documents rule rules information".split()
+    " policy policies company document documents rule rules information detail details"
+    # request-type words: they describe what the user wants done, not what the documents cover
+    " lookup lookups calculation calculations estimation estimate".split()
 )
 
 
@@ -39,14 +41,18 @@ def tokenize(text: str) -> list[str]:
     return [stem(t) for t in re.findall(r"[a-z0-9]+(?:\.\d+)?", normalize(text)) if t not in STOPWORDS]
 
 
+def _canon(n: str) -> str:
+    return n.rstrip("0").rstrip(".") if "." in n else n  # 420.00 == 420
+
+
 def numbers(text: str) -> set[str]:
-    return {n.rstrip(".") for n in re.findall(r"\d+(?:\.\d+)?", normalize(text))}
+    return {_canon(n) for n in re.findall(r"\d+(?:\.\d+)?", normalize(text))}
 
 
 class BM25Index:
     def __init__(self, chunks: list[Chunk], k1: float = 1.5, b: float = 0.75):
         self.chunks, self.k1, self.b = chunks, k1, b
-        self.docs = [Counter(tokenize(c.section + " " + c.text)) for c in chunks]
+        self.docs = [Counter(tokenize(c.source + " " + c.section + " " + c.text)) for c in chunks]
         self.lens = [sum(d.values()) for d in self.docs]
         self.avg = (sum(self.lens) / len(self.lens)) if self.lens else 1.0
         df = Counter(t for d in self.docs for t in d)
@@ -80,12 +86,16 @@ def term_coverage(phrase: str, text: str) -> tuple[float, list[str]]:
     return 1 - len(missing) / len(terms), missing
 
 
-def fact_in_text(fact: str, text: str) -> bool:
-    """A key fact counts as present if it appears verbatim, or if all its numbers and 80% of its terms appear."""
+def fact_in_text(fact: str, text: str, query: str = "") -> bool:
+    """A key fact is present if it appears verbatim, or if the part of it that answers the query does:
+    field labels ("Location:", "on_hand:") are ignored, and so are numbers and words the query already
+    contains; every remaining number must appear, and 80% of the remaining words."""
     nf, nt = normalize(fact), normalize(text)
     if nf and nf in nt:
         return True
-    if not numbers(fact) <= numbers(text):
+    core = " ".join(re.sub(r"^[A-Za-z_ ]{1,40}:\s*", "", seg.strip()) for seg in fact.split("|"))
+    if not numbers(core) - numbers(query) <= numbers(text):
         return False
-    cov, _ = term_coverage(fact, text)
-    return cov >= 0.8
+    q, have = set(tokenize(query)), set(tokenize(text))
+    terms = [t for t in dict.fromkeys(tokenize(core)) if t not in q and not re.fullmatch(r"[\d.]+", t)]
+    return not terms or sum(t in have for t in terms) / len(terms) >= 0.8

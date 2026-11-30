@@ -8,6 +8,7 @@ and rejection is logged.
 from __future__ import annotations
 
 import itertools
+import re
 from typing import Callable
 
 from pydantic import BaseModel, Field
@@ -19,6 +20,7 @@ from forgeai.retrieval.chunker import chunk_all
 from forgeai.retrieval.retriever import BM25Index, fact_in_text, normalize, term_coverage
 
 MIN_CASES = 20
+MIN_PER_CATEGORY = {"out_of_scope": 3, "edge_case": 3}  # the set must test refusals and edge cases, not only lookups
 TARGETS = {"answerable": 12, "out_of_scope": 6, "edge_case": 5}
 EDGE_KINDS = ["ambiguous", "misleading_premise", "missing_context", "multi_document"]
 DEFAULT_CRITERIA = {
@@ -46,6 +48,26 @@ class _GenBatch(BaseModel):
     cases: list[_GenCase]
 
 
+class _EdgeCase(_GenCase):
+    kind: str = Field(min_length=1)  # required, so the model cannot leave the case unlabelled
+
+
+class _EdgeBatch(BaseModel):
+    cases: list[_EdgeCase]
+
+
+def _body(chunk: Chunk) -> str:
+    """Chunk text without its '[heading] ' prefix."""
+    return re.sub(r"^\[[^\]]*\] ", "", chunk.text)
+
+
+def _valid_fact(fact: str, *chunks: Chunk) -> bool:
+    """A key fact must be stated in the excerpt body and must not be just a section heading."""
+    if normalize(fact.strip("[] ")) in {normalize(c.section) for c in chunks}:
+        return False
+    return fact_in_text(fact, "\n".join(_body(c) for c in chunks))
+
+
 def _interleave(chunks: list[Chunk]) -> list[Chunk]:
     """Round-robin across documents so every source gets questions."""
     by_doc: dict[str, list[Chunk]] = {}
@@ -62,7 +84,7 @@ class _Builder:
         entry = {"category": category, "system_prompt": P.EVAL_SYSTEM, "user_prompt": user, "accepted": 0, "rejected": []}
         self.log.append(entry)
         try:
-            batch = chat_json(self.llm, P.EVAL_SYSTEM, user, _GenBatch)
+            batch = chat_json(self.llm, P.EVAL_SYSTEM, user, _EdgeBatch if category == "edge_case" else _GenBatch)
         except LLMError as e:
             entry["error"] = str(e)[:500]
             return []
@@ -108,7 +130,7 @@ def generate_evals(llm: LLM, req: Requirements, report: GroundabilityReport, doc
                 return
             progress(f"eval: answerable from {ch.source}")
             for g in b.call("answerable", P.EVAL_ANSWERABLE_USER.format(objective=req.objective, source=ch.source, excerpt=ch.text, n=2)):
-                facts = [f for f in g.expected_key_facts if fact_in_text(f, ch.text)]
+                facts = [f for f in g.expected_key_facts if _valid_fact(f, ch)]
                 if not b.fresh(g):
                     continue
                 if not facts:
@@ -130,8 +152,9 @@ def generate_evals(llm: LLM, req: Requirements, report: GroundabilityReport, doc
             if count("out_of_scope") >= TARGETS["out_of_scope"] or not b.fresh(g):
                 continue
             best = max((term_coverage(g.query, c.section + " " + c.text)[0] for c, _ in index.search(g.query, 3)), default=0.0)
-            if best >= 0.99:
-                b.reject(g, "every query term appears in one chunk; may be answerable")
+            # Strict on purpose: a wrongly accepted case corrupts the test set, a wrongly rejected one costs one candidate.
+            if best >= 0.5:
+                b.reject(g, f"{best:.0%} of query terms appear in one chunk; may be answerable")
                 continue
             b.add("out_of_scope", "unsupported_topic", g, [], [], True)
 
@@ -147,8 +170,8 @@ def generate_evals(llm: LLM, req: Requirements, report: GroundabilityReport, doc
                 continue
             if not b.fresh(g):
                 continue
-            facts = [f for f in g.expected_key_facts if fact_in_text(f, a.text + "\n" + c.text)]
-            srcs = [s.source for s in (a, c) if any(fact_in_text(f, s.text) for f in facts)]
+            facts = [f for f in g.expected_key_facts if _valid_fact(f, a, c)]
+            srcs = [s.source for s in (a, c) if any(_valid_fact(f, s) for f in facts)]
             if kind in ("multi_document", "conflicting_information") and len(set(srcs)) < 2:
                 b.reject(g, f"{kind} case lacks verified facts from both documents")
                 continue
@@ -163,7 +186,7 @@ def generate_evals(llm: LLM, req: Requirements, report: GroundabilityReport, doc
         if a and c:
             edge_call(a, c, ["conflicting_information"], f"\nKNOWN CONFLICT: {conflict.explanation}\n")
     pairs = [(x, y) for x, y in zip(chunks, chunks[1:]) if x.source != y.source]
-    for a, c in pairs[:3]:
+    for a, c in pairs[:6]:
         if count("edge_case") >= TARGETS["edge_case"]:
             break
         edge_call(a, c, EDGE_KINDS)
@@ -171,6 +194,8 @@ def generate_evals(llm: LLM, req: Requirements, report: GroundabilityReport, doc
     # Top up with more answerable cases if validation rejected too many.
     if len(b.cases) < min_cases:
         answerable(count("answerable") + (min_cases - len(b.cases)), chunks[::-1])
-    if len(b.cases) < min_cases:
-        raise EvalGenerationError(f"only {len(b.cases)} valid cases after validation (need {min_cases}); see eval_generation_log.json", b.log)
+    short = {cat: count(cat) for cat, need in MIN_PER_CATEGORY.items() if count(cat) < need}
+    if len(b.cases) < min_cases or short:
+        raise EvalGenerationError(f"{len(b.cases)} valid cases (need {min_cases}); categories below minimum {MIN_PER_CATEGORY}: {short}. "
+                                  "See eval_generation_log.json", b.log)
     return EvalSet(agent_name=agent_name, generator_model=llm.name, cases=b.cases), b.log

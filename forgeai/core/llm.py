@@ -38,8 +38,8 @@ class LLM(Protocol):
 
 
 class OllamaLLM:
-    def __init__(self, model: str, base_url: str, timeout: float = 300, num_ctx: int = 8192):
-        self.model, self.base_url, self.timeout, self.num_ctx = model, base_url, timeout, num_ctx
+    def __init__(self, model: str, base_url: str, timeout: float = 300, num_ctx: int = 8192, num_predict: int = 1024):
+        self.model, self.base_url, self.timeout, self.num_ctx, self.num_predict = model, base_url, timeout, num_ctx, num_predict
         self.name = f"ollama:{model}"
 
     def check(self) -> None:
@@ -56,7 +56,8 @@ class OllamaLLM:
             "model": self.model,
             "messages": messages,
             "stream": False,
-            "options": {"temperature": 0, "seed": 7, "num_ctx": self.num_ctx},
+            # num_predict stops small models looping until the read timeout
+            "options": {"temperature": 0, "seed": 7, "num_ctx": self.num_ctx, "num_predict": self.num_predict},
         }
         if schema is not None:
             body["format"] = schema
@@ -72,7 +73,7 @@ def get_llm(settings: Settings, role: str = "agent") -> OllamaLLM:
     model = settings.judge_model if role == "judge" else settings.model
     if not model:
         raise LLMUnavailable(f"FORGEAI_MODEL is not set.\n{SETUP_GUIDE}")
-    llm = OllamaLLM(model, settings.ollama_url, settings.timeout, settings.num_ctx)
+    llm = OllamaLLM(model, settings.ollama_url, settings.timeout, settings.num_ctx, settings.num_predict)
     llm.check()
     return llm
 

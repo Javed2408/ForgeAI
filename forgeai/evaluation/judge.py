@@ -60,10 +60,10 @@ def judge_case(case: EvalCase, resp: AgentResponse, llm: LLM | None = None, swap
     evidence = retrieved_text + "\n" + tool_text
     refusal_ok = resp.refused == case.expected_refusal
     facts = case.expected_key_facts
-    found = [f for f in facts if fact_in_text(f, resp.answer)]
+    found = [f for f in facts if fact_in_text(f, resp.answer, case.query)]
     recall = len(found) / len(facts) if facts else 1.0
     retrieved_sources = {r.source for r in resp.retrieved}
-    facts_retrieved = sum(fact_in_text(f, evidence) for f in facts) / len(facts) if facts else 1.0
+    facts_retrieved = sum(fact_in_text(f, evidence, case.query) for f in facts) / len(facts) if facts else 1.0
     retrieval_ok = (not case.expected_sources or bool(set(case.expected_sources) & retrieved_sources)) and facts_retrieved >= 0.5
     ungrounded = sorted(numbers(resp.answer) - numbers(evidence) - numbers(case.query)) if not resp.refused else []
     det_grounded = 1.0 if not ungrounded else max(0.0, 1 - 0.5 * len(ungrounded))

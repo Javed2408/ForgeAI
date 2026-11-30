@@ -73,7 +73,8 @@ def test_llm_review_can_only_downgrade_and_conflicts_need_verbatim_quotes(hr_doc
 
     req = make_requirements(hr_docs, ["sick leave", "medical insurance", "stock options"])
     g = check(req, hr_docs, ScriptedLLM(handler))
-    assert [c.explanation for c in g.conflicts] == ["12 vs 10"]  # fabricated conflict dropped
+    # the real conflict is found once (deterministic scan; the LLM's copy is a duplicate); the fabricated one is dropped
+    assert len(g.conflicts) == 1 and {g.conflicts[0].source_a, g.conflicts[0].source_b} == {"leave_policy.md", "attendance_policy.txt"}
     assert [t.topic for t in g.partially_supported] == ["medical insurance"]  # downgraded
     assert [t.topic for t in g.unsupported] == ["stock options"]  # LLM never reviews/upgrades these
     assert any("report both values" in r for r in g.recommended_restrictions)
