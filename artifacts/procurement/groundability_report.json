@@ -1,0 +1,228 @@
+{
+  "supported": [
+    {
+      "topic": "Ship-spares information",
+      "status": "supported",
+      "coverage": 1.0,
+      "evidence": [
+        {
+          "source": "procurement_policy.md",
+          "text": "[Meridian Ship Management - Spares Procurement Policy] SYNTHETIC DOCUMENT created for the ForgeAI demo. Meridian Ship Management is a fictional company. Policy owner: Fleet Procurement. Revision 7, effective 1 July 2026."
+        },
+        {
+          "source": "procurement_policy.md",
+          "text": "[4. Critical spares] Criticality A parts must be original (OEM) or OEM-approved. A reorder must be raised when on-hand stock falls to or below the minimum stock level, for the listed reorder quantity."
+        },
+        {
+          "source": "supplier_directory.pdf",
+          "text": "[SUP-06 BALTIC COMPRESSOR PARTS] Location: Gdansk, Poland. Categories: air compressor spares. Status: Approved. Payment terms: 60 days. Quality rating: 4.0 out of 5."
+        }
+      ],
+      "missing_terms": [],
+      "note": ""
+    },
+    {
+      "topic": "Part specifications",
+      "status": "supported",
+      "coverage": 1.0,
+      "evidence": [
+        {
+          "source": "parts_catalogue.csv",
+          "text": "part_number: MSP-1017 | description: Lifeboat release hook spring kit | equipment: Lifeboat davit Fassmer | maker: Fassmer | specification: On-load release spring and pin kit | unit: kit | unit_price_usd: 520.00 | preferred_supplier_id: SUP-08 | lead_time_days: 30 | criticality: A"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "text": "part_number: MSP-1004 | description: Turbocharger cartridge | equipment: Turbocharger ABB TPL65 | maker: ABB Turbocharging | specification: TPL65-B cartridge assembly; max speed 21600 rpm | unit: piece | unit_price_usd: 38500.00 | preferred_supplier_id: SUP-02 | lead_time_days: 60 | criticality: A"
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "text": "part_number: MSP-1010 | description: Pump impeller | equipment: Sea water pump Shinko GVD200 | maker: Shinko Industries | specification: Bronze impeller diameter 260 mm | unit: piece | unit_price_usd: 1950.00 | preferred_supplier_id: SUP-05 | lead_time_days: 35 | criticality: B"
+        }
+      ],
+      "missing_terms": [],
+      "note": ""
+    },
+    {
+      "topic": "Procurement policy",
+      "status": "supported",
+      "coverage": 1.0,
+      "evidence": [
+        {
+          "source": "procurement_policy.md",
+          "text": "[Meridian Ship Management - Spares Procurement Policy] SYNTHETIC DOCUMENT created for the ForgeAI demo. Meridian Ship Management is a fictional company. Policy owner: Fleet Procurement. Revision 7, effective 1 July 2026."
+        },
+        {
+          "source": "supplier_directory.pdf",
+          "text": "[ORDERING NOTES] Orders above USD 5,000 require three quotations. Send all requests for quotation through the procurement system; do not contact suppliers by personal email."
+        }
+      ],
+      "missing_terms": [],
+      "note": ""
+    }
+  ],
+  "partially_supported": [
+    {
+      "topic": "Supplier details",
+      "status": "partial",
+      "coverage": 0.5,
+      "evidence": [
+        {
+          "source": "procurement_policy.md",
+          "text": "[3. Approved suppliers] Orders may only be placed with suppliers whose status in the Supplier Directory is Approved. Orders with a supplier on Probation need Technical Manager approval regardless of value. Suppliers marked Suspended must not be used."
+        },
+        {
+          "source": "supplier_directory.pdf",
+          "text": "[SUPPLIER DIRECTORY] SYNTHETIC DOCUMENT created for the ForgeAI demo. All supplier names are fictional. Directory revision 2026-09."
+        },
+        {
+          "source": "procurement_policy.md",
+          "text": "[7. Payment] Standard payment terms are 60 days from invoice unless the Supplier Directory states otherwise."
+        }
+      ],
+      "missing_terms": [
+        "detail"
+      ],
+      "note": ""
+    },
+    {
+      "topic": "Part number lookup",
+      "status": "partial",
+      "coverage": 0.67,
+      "evidence": [
+        {
+          "source": "inventory_levels.csv",
+          "text": "part_number: MSP-1016 | vessel: MV Coral Star | storage_location: Safety store | on_hand: 8 | minimum_stock: 10 | reorder_quantity: 10 | last_counted: 2026-10-15"
+        },
+        {
+          "source": "inventory_levels.csv",
+          "text": "part_number: MSP-1016 | vessel: MV Northern Tern | storage_location: Safety store | on_hand: 12 | minimum_stock: 10 | reorder_quantity: 10 | last_counted: 2026-10-20"
+        },
+        {
+          "source": "inventory_levels.csv",
+          "text": "part_number: MSP-1017 | vessel: MV Northern Tern | storage_location: Deck store | on_hand: 2 | minimum_stock: 2 | reorder_quantity: 2 | last_counted: 2026-10-20"
+        }
+      ],
+      "missing_terms": [
+        "lookup"
+      ],
+      "note": ""
+    },
+    {
+      "topic": "Stock level lookup",
+      "status": "partial",
+      "coverage": 0.67,
+      "evidence": [
+        {
+          "source": "procurement_policy.md",
+          "text": "[4. Critical spares] Criticality A parts must be original (OEM) or OEM-approved. A reorder must be raised when on-hand stock falls to or below the minimum stock level, for the listed reorder quantity."
+        },
+        {
+          "source": "inventory_levels.csv",
+          "text": "part_number: MSP-1016 | vessel: MV Coral Star | storage_location: Safety store | on_hand: 8 | minimum_stock: 10 | reorder_quantity: 10 | last_counted: 2026-10-15"
+        },
+        {
+          "source": "inventory_levels.csv",
+          "text": "part_number: MSP-1016 | vessel: MV Northern Tern | storage_location: Safety store | on_hand: 12 | minimum_stock: 10 | reorder_quantity: 10 | last_counted: 2026-10-20"
+        }
+      ],
+      "missing_terms": [
+        "lookup"
+      ],
+      "note": ""
+    },
+    {
+      "topic": "Order total calculation",
+      "status": "partial",
+      "coverage": 0.67,
+      "evidence": [
+        {
+          "source": "procurement_policy.md",
+          "text": "[1. Approval limits] Every purchase order is approved according to its total value in USD: - Up to USD 2,500: Vessel Superintendent. - Above USD 2,500 and up to USD 10,000: Technical Manager. - Above USD 10,000: Fleet Director."
+        },
+        {
+          "source": "procurement_policy.md",
+          "text": "[2. Quotations] Purchase orders above USD 1,000 require at least 2 competitive quotations. Purchase orders above USD 10,000 require at least 3 competitive quotations. Single-source purchases from the OEM are allowed for criticality A parts when the OEM is the only approved source, with the reason recorded on the order."
+        },
+        {
+          "source": "procurement_policy.md",
+          "text": "[3. Approved suppliers] Orders may only be placed with suppliers whose status in the Supplier Directory is Approved. Orders with a supplier on Probation need Technical Manager approval regardless of value. Suppliers marked Suspended must not be used."
+        }
+      ],
+      "missing_terms": [
+        "calculation"
+      ],
+      "note": ""
+    },
+    {
+      "topic": "Quantity calculation",
+      "status": "partial",
+      "coverage": 0.5,
+      "evidence": [
+        {
+          "source": "inventory_levels.csv",
+          "text": "part_number: MSP-1016 | vessel: MV Coral Star | storage_location: Safety store | on_hand: 8 | minimum_stock: 10 | reorder_quantity: 10 | last_counted: 2026-10-15"
+        },
+        {
+          "source": "inventory_levels.csv",
+          "text": "part_number: MSP-1016 | vessel: MV Northern Tern | storage_location: Safety store | on_hand: 12 | minimum_stock: 10 | reorder_quantity: 10 | last_counted: 2026-10-20"
+        },
+        {
+          "source": "inventory_levels.csv",
+          "text": "part_number: MSP-1017 | vessel: MV Northern Tern | storage_location: Deck store | on_hand: 2 | minimum_stock: 2 | reorder_quantity: 2 | last_counted: 2026-10-20"
+        }
+      ],
+      "missing_terms": [
+        "calculation"
+      ],
+      "note": ""
+    },
+    {
+      "topic": "Delivery date estimation",
+      "status": "partial",
+      "coverage": 0.67,
+      "evidence": [
+        {
+          "source": "procurement_policy.md",
+          "text": "[6. Delivery planning] Required delivery dates are planned as the supplier lead time plus 5 days for port delivery and customs clearance."
+        },
+        {
+          "source": "supplier_directory.pdf",
+          "text": "[SUP-04 SEPARATOR SERVICES ASIA] Location: Mumbai, India. Categories: purifiers, boiler burner parts. Status: Probation since August 2026 after two late deliveries. Payment terms: 30 days. Quality rating: 3.2 out of 5."
+        }
+      ],
+      "missing_terms": [
+        "estimation"
+      ],
+      "note": ""
+    }
+  ],
+  "unsupported": [
+    {
+      "topic": "Inventory information",
+      "status": "unsupported",
+      "coverage": 0.0,
+      "evidence": [],
+      "missing_terms": [
+        "inventory"
+      ],
+      "note": ""
+    }
+  ],
+  "conflicts": [],
+  "missing_sources": [
+    "No document covers 'Inventory information'."
+  ],
+  "recommended_restrictions": [
+    "Refuse questions about 'Inventory information': no supplied document covers it.",
+    "For 'Supplier details', answer only with documented facts and say that details on detail are not covered.",
+    "For 'Part number lookup', answer only with documented facts and say that details on lookup are not covered.",
+    "For 'Stock level lookup', answer only with documented facts and say that details on lookup are not covered.",
+    "For 'Order total calculation', answer only with documented facts and say that details on calculation are not covered.",
+    "For 'Quantity calculation', answer only with documented facts and say that details on calculation are not covered.",
+    "For 'Delivery date estimation', answer only with documented facts and say that details on estimation are not covered.",
+    "Refuse: Legal advice (out of scope per requirements).",
+    "Refuse: Personal data (out of scope per requirements).",
+    "Refuse: Topics outside the brief (out of scope per requirements)."
+  ],
+  "llm_review": "executed"
+}

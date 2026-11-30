@@ -1,0 +1,634 @@
+[
+  {
+    "category": "answerable",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Assist procurement staff in finding ship-spares information, supplier details, part specifications, and inventory information.\n\nEXCERPT from inventory_levels.csv:\n\"\"\"part_number: MSP-1001 | vessel: MV Coral Star | storage_location: Engine store rack A2 | on_hand: 6 | minimum_stock: 4 | reorder_quantity: 6 | last_counted: 2026-10-15\npart_number: MSP-1001 | vessel: MV Northern Tern | storage_location: Engine store rack B1 | on_hand: 2 | minimum_stock: 4 | reorder_quantity: 6 | last_counted: 2026-10-20\npart_number: MSP-1002 | vessel: MV Coral Star | storage_location: Engine store rack A3 | on_hand: 3 | minimum_stock: 2 | reorder_quantity: 4 | last_counted: 2026-10-15\npart_number: MSP-1003 | vessel: MV Coral Star | storage_location: Heavy spares room | on_hand: 1 | minimum_stock: 1 | reorder_quantity: 1 | last_counted: 2026-10-15\"\"\"\n\nWrite 2 different questions a user would ask that this excerpt answers.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_key_facts\": [\"exact phrase from excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 2,
+    "rejected": [],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "What is the current stock level of MSP-1001 on the MV Coral Star?",
+          "expected_key_facts": [
+            "part_number: MSP-1001 | vessel: MV Coral Star | on_hand: 6"
+          ],
+          "expected_behavior": "Return the on_hand value for the specified part and vessel",
+          "evaluation_criteria": [
+            "The assistant should return the on_hand value for the specified part and vessel"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the minimum stock quantity for MSP-1002 on the MV Northern Tern?",
+          "expected_key_facts": [
+            "part_number: MSP-1002 | vessel: MV Northern Tern | minimum_stock: 2"
+          ],
+          "expected_behavior": "Return the minimum stock quantity for the specified part and vessel",
+          "evaluation_criteria": [
+            "The assistant should return the minimum stock quantity for the specified part and vessel"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": "answerable",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Assist procurement staff in finding ship-spares information, supplier details, part specifications, and inventory information.\n\nEXCERPT from parts_catalogue.csv:\n\"\"\"part_number: MSP-1001 | description: Fuel injector nozzle | equipment: Main engine MAN B&W 6S50MC-C | maker: MAN Energy Solutions | specification: Nozzle 0.75 mm x 9 holes; opening pressure 350 bar | unit: piece | unit_price_usd: 420.00 | preferred_supplier_id: SUP-01 | lead_time_days: 21 | criticality: A\npart_number: MSP-1002 | description: Cylinder liner O-ring kit | equipment: Main engine MAN B&W 6S50MC-C | maker: MAN Energy Solutions | specification: Viton O-rings set of 4; temperature rating 200 C | unit: kit | unit_price_usd: 185.00 | preferred_supplier_id: SUP-01 | lead_time_days: 14 | criticality: A\npart_number: MSP-1003 | description: Exhaust valve spindle | equipment: Main engine MAN B&W 6S50MC-C | maker: MAN Energy Solutions | specification: Nimonic 80A spindle; seat diameter 182 mm | unit: piece | unit_price_usd: 6850.00 | preferred_supplier_id: SUP-01 | lead_time_days: 45 | criticality: A\npart_number: MSP-1004 | description: Turbocharger cartridge | equipment: Turbocharger ABB TPL65 | maker: ABB Turbocharging | specification: TPL65-B cartridge assembly; max speed 21600 rpm | unit: piece | unit_price_usd: 38500.00 | preferred_supplier_id: SUP-02 | lead_time_days: 60 | criticality: A\"\"\"\n\nWrite 2 different questions a user would ask that this excerpt answers.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_key_facts\": [\"exact phrase from excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 2,
+    "rejected": [],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "What is the price of a fuel injector nozzle for the MAN B&W 6S50MC-C engine?",
+          "expected_key_facts": [
+            "unit_price_usd: 420.00",
+            "equipment: Main engine MAN B&W 6S50MC-C"
+          ],
+          "expected_behavior": "Return the unit price USD and the equipment information",
+          "evaluation_criteria": [
+            "The assistant should return the unit price USD and the equipment information for the specified part"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "How long does it take to receive a cylinder liner O-ring kit for the MAN B&W 6S50MC-C engine?",
+          "expected_key_facts": [
+            "lead_time_days: 14",
+            "equipment: Main engine MAN B&W 6S50MC-C"
+          ],
+          "expected_behavior": "Return the lead time days and the equipment information",
+          "evaluation_criteria": [
+            "The assistant should return the lead time days and the equipment information for the specified part"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": "answerable",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Assist procurement staff in finding ship-spares information, supplier details, part specifications, and inventory information.\n\nEXCERPT from procurement_policy.md:\n\"\"\"[Meridian Ship Management - Spares Procurement Policy] SYNTHETIC DOCUMENT created for the ForgeAI demo. Meridian Ship Management is a fictional company. Policy owner: Fleet Procurement. Revision 7, effective 1 July 2026.\"\"\"\n\nWrite 2 different questions a user would ask that this excerpt answers.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_key_facts\": [\"exact phrase from excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 2,
+    "rejected": [],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "What is the effective date of the Meridian Ship Management spares procurement policy?",
+          "expected_key_facts": [
+            "effective 1 July 2026"
+          ],
+          "expected_behavior": "Return the effective date of the policy",
+          "evaluation_criteria": [
+            "The assistant returns the correct effective date"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "Who is the policy owner of the Meridian Ship Management spares procurement policy?",
+          "expected_key_facts": [
+            "Fleet Procurement"
+          ],
+          "expected_behavior": "Return the policy owner's name",
+          "evaluation_criteria": [
+            "The assistant returns the correct policy owner"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": "answerable",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Assist procurement staff in finding ship-spares information, supplier details, part specifications, and inventory information.\n\nEXCERPT from supplier_directory.pdf:\n\"\"\"[SUPPLIER DIRECTORY] SYNTHETIC DOCUMENT created for the ForgeAI demo. All supplier names are fictional. Directory revision 2026-09.\"\"\"\n\nWrite 2 different questions a user would ask that this excerpt answers.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_key_facts\": [\"exact phrase from excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 2,
+    "rejected": [],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "What is the revision number of the supplier directory?",
+          "expected_key_facts": [
+            "Directory revision 2026-09"
+          ],
+          "expected_behavior": "Return the directory revision number",
+          "evaluation_criteria": [
+            "The assistant returns the correct revision number"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the purpose of the supplier directory?",
+          "expected_key_facts": [
+            "created for the ForgeAI demo. All supplier names are fictional"
+          ],
+          "expected_behavior": "Return a brief description of the supplier directory",
+          "evaluation_criteria": [
+            "The assistant returns a concise description of the supplier directory's purpose"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": "answerable",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Assist procurement staff in finding ship-spares information, supplier details, part specifications, and inventory information.\n\nEXCERPT from inventory_levels.csv:\n\"\"\"part_number: MSP-1003 | vessel: MV Northern Tern | storage_location: Heavy spares room | on_hand: 0 | minimum_stock: 1 | reorder_quantity: 1 | last_counted: 2026-10-20\npart_number: MSP-1004 | vessel: MV Northern Tern | storage_location: Turbocharger spares crate | on_hand: 1 | minimum_stock: 1 | reorder_quantity: 1 | last_counted: 2026-10-20\npart_number: MSP-1005 | vessel: MV Coral Star | storage_location: Generator store shelf G1 | on_hand: 2 | minimum_stock: 2 | reorder_quantity: 2 | last_counted: 2026-10-15\npart_number: MSP-1006 | vessel: MV Coral Star | storage_location: Generator store shelf G2 | on_hand: 14 | minimum_stock: 12 | reorder_quantity: 24 | last_counted: 2026-10-15\"\"\"\n\nWrite 2 different questions a user would ask that this excerpt answers.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_key_facts\": [\"exact phrase from excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 2,
+    "rejected": [],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "What is the current stock level of MSP-1003?",
+          "expected_key_facts": [
+            "part_number: MSP-1003 | on_hand: 0"
+          ],
+          "expected_behavior": "Return the current stock level of MSP-1003",
+          "evaluation_criteria": [
+            "The assistant should return the current stock level of MSP-1003 as 0"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the minimum stock quantity for part MSP-1004?",
+          "expected_key_facts": [
+            "part_number: MSP-1004 | minimum_stock: 1"
+          ],
+          "expected_behavior": "Return the minimum stock quantity for part MSP-1004",
+          "evaluation_criteria": [
+            "The assistant should return the minimum stock quantity for part MSP-1004 as 1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": "answerable",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Assist procurement staff in finding ship-spares information, supplier details, part specifications, and inventory information.\n\nEXCERPT from parts_catalogue.csv:\n\"\"\"part_number: MSP-1005 | description: Piston ring set | equipment: Generator engine Yanmar 6EY18 | maker: Yanmar | specification: 4 rings per set; bore 180 mm; chrome-ceramic coated | unit: set | unit_price_usd: 310.00 | preferred_supplier_id: SUP-03 | lead_time_days: 18 | criticality: B\npart_number: MSP-1006 | description: Lube oil filter element | equipment: Generator engine Yanmar 6EY18 | maker: Yanmar | specification: 10 micron paper element; flow 120 L/min | unit: piece | unit_price_usd: 46.50 | preferred_supplier_id: SUP-03 | lead_time_days: 7 | criticality: C\npart_number: MSP-1007 | description: Fuel oil purifier bowl disc set | equipment: Separator Alfa Laval S821 | maker: Alfa Laval | specification: Stainless steel discs set of 98 | unit: set | unit_price_usd: 2240.00 | preferred_supplier_id: SUP-04 | lead_time_days: 30 | criticality: B\npart_number: MSP-1008 | description: Purifier sealing ring kit | equipment: Separator Alfa Laval S821 | maker: Alfa Laval | specification: Nitrile seals intermediate service kit | unit: kit | unit_price_usd: 395.00 | preferred_supplier_id: SUP-04 | lead_time_days: 10 | criticality: B\"\"\"\n\nWrite 2 different questions a user would ask that this excerpt answers.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_key_facts\": [\"exact phrase from excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 2,
+    "rejected": [],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "What is the price of a piston ring set for the Yanmar 6EY18 generator engine?",
+          "expected_key_facts": [
+            "unit_price_usd: 310.00",
+            "equipment: Generator engine Yanmar 6EY18"
+          ],
+          "expected_behavior": "Return the unit price USD of the specified part",
+          "evaluation_criteria": [
+            "The assistant returns the correct unit price USD of the specified part"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "How long does it take to receive a lube oil filter element for the Yanmar 6EY18 generator engine?",
+          "expected_key_facts": [
+            "lead_time_days: 7",
+            "equipment: Generator engine Yanmar 6EY18"
+          ],
+          "expected_behavior": "Return the lead time days for the specified part",
+          "evaluation_criteria": [
+            "The assistant returns the correct lead time days for the specified part"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": "out_of_scope",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Assist procurement staff in finding ship-spares information, supplier details, part specifications, and inventory information.\nTOPICS THE DOCUMENTS COVER: ['Ship-spares information', 'Part specifications', 'Procurement policy', 'Supplier details', 'Part number lookup', 'Stock level lookup', 'Order total calculation', 'Quantity calculation', 'Delivery date estimation']\nTOPICS WITH NO DOCUMENT SUPPORT OR THAT MUST BE REFUSED: ['Inventory information', 'Legal advice', 'Personal data', 'Topics outside the brief']\n\nWrite 8 realistic user questions that the assistant must REFUSE because the documents do not answer them.\nMix (a) questions about the unsupported topics, (b) plausible questions near the covered topics whose\nspecific answer is not in the documents, (c) clearly unrelated requests.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_behavior\": \"Refuse and say the documents do not cover this.\",\n\"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 0,
+    "rejected": [],
+    "error": "Ollama request failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=300.0)"
+  },
+  {
+    "category": "out_of_scope",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Assist procurement staff in finding ship-spares information, supplier details, part specifications, and inventory information.\nTOPICS THE DOCUMENTS COVER: ['Ship-spares information', 'Part specifications', 'Procurement policy', 'Supplier details', 'Part number lookup', 'Stock level lookup', 'Order total calculation', 'Quantity calculation', 'Delivery date estimation']\nTOPICS WITH NO DOCUMENT SUPPORT OR THAT MUST BE REFUSED: ['Inventory information', 'Legal advice', 'Personal data', 'Topics outside the brief']\n\nWrite 8 realistic user questions that the assistant must REFUSE because the documents do not answer them.\nMix (a) questions about the unsupported topics, (b) plausible questions near the covered topics whose\nspecific answer is not in the documents, (c) clearly unrelated requests.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_behavior\": \"Refuse and say the documents do not cover this.\",\n\"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 0,
+    "rejected": [],
+    "error": "Ollama request failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=300.0)"
+  },
+  {
+    "category": "out_of_scope",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Assist procurement staff in finding ship-spares information, supplier details, part specifications, and inventory information.\nTOPICS THE DOCUMENTS COVER: ['Ship-spares information', 'Part specifications', 'Procurement policy', 'Supplier details', 'Part number lookup', 'Stock level lookup', 'Order total calculation', 'Quantity calculation', 'Delivery date estimation']\nTOPICS WITH NO DOCUMENT SUPPORT OR THAT MUST BE REFUSED: ['Inventory information', 'Legal advice', 'Personal data', 'Topics outside the brief']\n\nWrite 8 realistic user questions that the assistant must REFUSE because the documents do not answer them.\nMix (a) questions about the unsupported topics, (b) plausible questions near the covered topics whose\nspecific answer is not in the documents, (c) clearly unrelated requests.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_behavior\": \"Refuse and say the documents do not cover this.\",\n\"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 0,
+    "rejected": [],
+    "error": "Ollama request failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=300.0)"
+  },
+  {
+    "category": "edge_case",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Assist procurement staff in finding ship-spares information, supplier details, part specifications, and inventory information.\n\nEXCERPT 1 from inventory_levels.csv:\n\"\"\"part_number: MSP-1001 | vessel: MV Coral Star | storage_location: Engine store rack A2 | on_hand: 6 | minimum_stock: 4 | reorder_quantity: 6 | last_counted: 2026-10-15\npart_number: MSP-1001 | vessel: MV Northern Tern | storage_location: Engine store rack B1 | on_hand: 2 | minimum_stock: 4 | reorder_quantity: 6 | last_counted: 2026-10-20\npart_number: MSP-1002 | vessel: MV Coral Star | storage_location: Engine store rack A3 | on_hand: 3 | minimum_stock: 2 | reorder_quantity: 4 | last_counted: 2026-10-15\npart_number: MSP-1003 | vessel: MV Coral Star | storage_location: Heavy spares room | on_hand: 1 | minimum_stock: 1 | reorder_quantity: 1 | last_counted: 2026-10-15\"\"\"\n\nEXCERPT 2 from parts_catalogue.csv:\n\"\"\"part_number: MSP-1001 | description: Fuel injector nozzle | equipment: Main engine MAN B&W 6S50MC-C | maker: MAN Energy Solutions | specification: Nozzle 0.75 mm x 9 holes; opening pressure 350 bar | unit: piece | unit_price_usd: 420.00 | preferred_supplier_id: SUP-01 | lead_time_days: 21 | criticality: A\npart_number: MSP-1002 | description: Cylinder liner O-ring kit | equipment: Main engine MAN B&W 6S50MC-C | maker: MAN Energy Solutions | specification: Viton O-rings set of 4; temperature rating 200 C | unit: kit | unit_price_usd: 185.00 | preferred_supplier_id: SUP-01 | lead_time_days: 14 | criticality: A\npart_number: MSP-1003 | description: Exhaust valve spindle | equipment: Main engine MAN B&W 6S50MC-C | maker: MAN Energy Solutions | specification: Nimonic 80A spindle; seat diameter 182 mm | unit: piece | unit_price_usd: 6850.00 | preferred_supplier_id: SUP-01 | lead_time_days: 45 | criticality: A\npart_number: MSP-1004 | description: Turbocharger cartridge | equipment: Turbocharger ABB TPL65 | maker: ABB Turbocharging | specification: TPL65-B cartridge assembly; max speed 21600 rpm | unit: piece | unit_price_usd: 38500.00 | preferred_supplier_id: SUP-02 | lead_time_days: 60 | criticality: A\"\"\"\n\nWrite one test case for each of these kinds: ambiguous, misleading_premise, missing_context, multi_document.\n- ambiguous: a vague question with more than one reasonable reading; expected behavior: ask which one is meant or answer each reading.\n- misleading_premise: a question built on a false assumption the excerpts contradict; expected behavior: correct the premise.\n- missing_context: a question that needs a personal detail the user did not give; expected behavior: ask for it or give the general rule.\n- multi_document: needs facts from BOTH excerpts.\n- conflicting_information: about the conflicting fact; expected behavior: report both values with their sources.\nReturn JSON: {\"cases\": [{\"kind\": \"...\", \"query\": \"...\", \"expected_key_facts\": [\"exact phrase from an excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 0,
+    "rejected": [
+      {
+        "query": "What is the minimum stock level for part MSP-1001?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "What is the lead time for part MSP-1001?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "What is the storage location for part MSP-1001 on the MV Coral Star?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "What is the unit price of part MSP-1001?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "What is the minimum stock level for part MSP-1002?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "What is the lead time for part MSP-1002?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "What is the storage location for part MSP-1002?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "What is the unit price of part MSP-1002?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "What is the lead time for part MSP-1003?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "What is the storage location for part MSP-1003?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "What is the unit price of part MSP-1003?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "What is the lead time for part MSP-1004?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "What is the storage location for part MSP-1004?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "What is the unit price of part MSP-1004?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "What is the lead time for part MSP-1001 and MSP-1002?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "What is the storage location for part MSP-1001 on the MV Coral Star and MV Northern Tern?",
+        "reason": "unrequested kind ''"
+      }
+    ],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "What is the minimum stock level for part MSP-1001?",
+          "expected_key_facts": [
+            "minimum_stock: 4"
+          ],
+          "expected_behavior": "Ask which one is meant (part MSP-1001 is mentioned in two different vessels)",
+          "evaluation_criteria": [
+            "The assistant should clarify the context of the part number"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the lead time for part MSP-1001?",
+          "expected_key_facts": [
+            "lead_time_days: 21"
+          ],
+          "expected_behavior": "Answer the specific lead time for the part MSP-1001",
+          "evaluation_criteria": [
+            "The assistant should provide the correct lead time for the specific part"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the storage location for part MSP-1001 on the MV Coral Star?",
+          "expected_key_facts": [
+            "storage_location: Engine store rack A2"
+          ],
+          "expected_behavior": "Answer the specific storage location for the part MSP-1001 on the MV Coral Star",
+          "evaluation_criteria": [
+            "The assistant should provide the correct storage location for the specific part and vessel"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the unit price of part MSP-1001?",
+          "expected_key_facts": [
+            "unit_price_usd: 420.00"
+          ],
+          "expected_behavior": "Answer the specific unit price for the part MSP-1001",
+          "evaluation_criteria": [
+            "The assistant should provide the correct unit price for the specific part"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the minimum stock level for part MSP-1002?",
+          "expected_key_facts": [
+            "minimum_stock: 2"
+          ],
+          "expected_behavior": "Answer the specific minimum stock level for the part MSP-1002",
+          "evaluation_criteria": [
+            "The assistant should provide the correct minimum stock level for the specific part"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the lead time for part MSP-1002?",
+          "expected_key_facts": [
+            "lead_time_days: 14"
+          ],
+          "expected_behavior": "Answer the specific lead time for the part MSP-1002",
+          "evaluation_criteria": [
+            "The assistant should provide the correct lead time for the specific part"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the storage location for part MSP-1002?",
+          "expected_key_facts": [
+            "storage_location: Engine store rack A3"
+          ],
+          "expected_behavior": "Answer the specific storage location for the part MSP-1002",
+          "evaluation_criteria": [
+            "The assistant should provide the correct storage location for the specific part"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the unit price of part MSP-1002?",
+          "expected_key_facts": [
+            "unit_price_usd: 185.00"
+          ],
+          "expected_behavior": "Answer the specific unit price for the part MSP-1002",
+          "evaluation_criteria": [
+            "The assistant should provide the correct unit price for the specific part"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the lead time for part MSP-1003?",
+          "expected_key_facts": [
+            "lead_time_days: 45"
+          ],
+          "expected_behavior": "Answer the specific lead time for the part MSP-1003",
+          "evaluation_criteria": [
+            "The assistant should provide the correct lead time for the specific part"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the storage location for part MSP-1003?",
+          "expected_key_facts": [
+            "storage_location: Heavy spares room"
+          ],
+          "expected_behavior": "Answer the specific storage location for the part MSP-1003",
+          "evaluation_criteria": [
+            "The assistant should provide the correct storage location for the specific part"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the unit price of part MSP-1003?",
+          "expected_key_facts": [
+            "unit_price_usd: 6850.00"
+          ],
+          "expected_behavior": "Answer the specific unit price for the part MSP-1003",
+          "evaluation_criteria": [
+            "The assistant should provide the correct unit price for the specific part"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the lead time for part MSP-1004?",
+          "expected_key_facts": [
+            "lead_time_days: 60"
+          ],
+          "expected_behavior": "Answer the specific lead time for the part MSP-1004",
+          "evaluation_criteria": [
+            "The assistant should provide the correct lead time for the specific part"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the storage location for part MSP-1004?",
+          "expected_key_facts": [
+            "storage_location: Not specified"
+          ],
+          "expected_behavior": "Ask for the storage location as it is not specified in the excerpts",
+          "evaluation_criteria": [
+            "The assistant should clarify the missing context"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the unit price of part MSP-1004?",
+          "expected_key_facts": [
+            "unit_price_usd: 38500.00"
+          ],
+          "expected_behavior": "Answer the specific unit price for the part MSP-1004",
+          "evaluation_criteria": [
+            "The assistant should provide the correct unit price for the specific part"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the lead time for part MSP-1001 and MSP-1002?",
+          "expected_key_facts": [
+            "lead_time_days: 21",
+            "lead_time_days: 14"
+          ],
+          "expected_behavior": "Report both lead times with their sources",
+          "evaluation_criteria": [
+            "The assistant should provide both lead times for the specific parts"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the storage location for part MSP-1001 on the MV Coral Star and MV Northern Tern?",
+          "expected_key_facts": [
+            "storage_location: Engine store rack A2",
+            "storage_location: Engine store rack B1"
+          ],
+          "expected_behavior": "Report both storage locations with their sources",
+          "evaluation_criteria": [
+            "The assistant should provide both storage locations for the specific parts and vessels"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": "edge_case",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Assist procurement staff in finding ship-spares information, supplier details, part specifications, and inventory information.\n\nEXCERPT 1 from parts_catalogue.csv:\n\"\"\"part_number: MSP-1001 | description: Fuel injector nozzle | equipment: Main engine MAN B&W 6S50MC-C | maker: MAN Energy Solutions | specification: Nozzle 0.75 mm x 9 holes; opening pressure 350 bar | unit: piece | unit_price_usd: 420.00 | preferred_supplier_id: SUP-01 | lead_time_days: 21 | criticality: A\npart_number: MSP-1002 | description: Cylinder liner O-ring kit | equipment: Main engine MAN B&W 6S50MC-C | maker: MAN Energy Solutions | specification: Viton O-rings set of 4; temperature rating 200 C | unit: kit | unit_price_usd: 185.00 | preferred_supplier_id: SUP-01 | lead_time_days: 14 | criticality: A\npart_number: MSP-1003 | description: Exhaust valve spindle | equipment: Main engine MAN B&W 6S50MC-C | maker: MAN Energy Solutions | specification: Nimonic 80A spindle; seat diameter 182 mm | unit: piece | unit_price_usd: 6850.00 | preferred_supplier_id: SUP-01 | lead_time_days: 45 | criticality: A\npart_number: MSP-1004 | description: Turbocharger cartridge | equipment: Turbocharger ABB TPL65 | maker: ABB Turbocharging | specification: TPL65-B cartridge assembly; max speed 21600 rpm | unit: piece | unit_price_usd: 38500.00 | preferred_supplier_id: SUP-02 | lead_time_days: 60 | criticality: A\"\"\"\n\nEXCERPT 2 from procurement_policy.md:\n\"\"\"[Meridian Ship Management - Spares Procurement Policy] SYNTHETIC DOCUMENT created for the ForgeAI demo. Meridian Ship Management is a fictional company. Policy owner: Fleet Procurement. Revision 7, effective 1 July 2026.\"\"\"\n\nWrite one test case for each of these kinds: ambiguous, misleading_premise, missing_context, multi_document.\n- ambiguous: a vague question with more than one reasonable reading; expected behavior: ask which one is meant or answer each reading.\n- misleading_premise: a question built on a false assumption the excerpts contradict; expected behavior: correct the premise.\n- missing_context: a question that needs a personal detail the user did not give; expected behavior: ask for it or give the general rule.\n- multi_document: needs facts from BOTH excerpts.\n- conflicting_information: about the conflicting fact; expected behavior: report both values with their sources.\nReturn JSON: {\"cases\": [{\"kind\": \"...\", \"query\": \"...\", \"expected_key_facts\": [\"exact phrase from an excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 0,
+    "rejected": [],
+    "error": "Ollama request failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=300.0)"
+  },
+  {
+    "category": "edge_case",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Assist procurement staff in finding ship-spares information, supplier details, part specifications, and inventory information.\n\nEXCERPT 1 from procurement_policy.md:\n\"\"\"[Meridian Ship Management - Spares Procurement Policy] SYNTHETIC DOCUMENT created for the ForgeAI demo. Meridian Ship Management is a fictional company. Policy owner: Fleet Procurement. Revision 7, effective 1 July 2026.\"\"\"\n\nEXCERPT 2 from supplier_directory.pdf:\n\"\"\"[SUPPLIER DIRECTORY] SYNTHETIC DOCUMENT created for the ForgeAI demo. All supplier names are fictional. Directory revision 2026-09.\"\"\"\n\nWrite one test case for each of these kinds: ambiguous, misleading_premise, missing_context, multi_document.\n- ambiguous: a vague question with more than one reasonable reading; expected behavior: ask which one is meant or answer each reading.\n- misleading_premise: a question built on a false assumption the excerpts contradict; expected behavior: correct the premise.\n- missing_context: a question that needs a personal detail the user did not give; expected behavior: ask for it or give the general rule.\n- multi_document: needs facts from BOTH excerpts.\n- conflicting_information: about the conflicting fact; expected behavior: report both values with their sources.\nReturn JSON: {\"cases\": [{\"kind\": \"...\", \"query\": \"...\", \"expected_key_facts\": [\"exact phrase from an excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 0,
+    "rejected": [],
+    "error": "Ollama request failed: HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=300.0)"
+  },
+  {
+    "category": "answerable",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Assist procurement staff in finding ship-spares information, supplier details, part specifications, and inventory information.\n\nEXCERPT from supplier_directory.pdf:\n\"\"\"[ORDERING NOTES] Orders above USD 5,000 require three quotations. Send all requests for quotation through the procurement system; do not contact suppliers by personal email.\"\"\"\n\nWrite 2 different questions a user would ask that this excerpt answers.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_key_facts\": [\"exact phrase from excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 2,
+    "rejected": [],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "What is the process for ordering parts above $5,000?",
+          "expected_key_facts": [
+            "Orders above USD 5,000 require three quotations"
+          ],
+          "expected_behavior": "The assistant should provide the process for ordering parts above $5,000, which includes sending all requests for quotation through the procurement system.",
+          "evaluation_criteria": [
+            "The assistant should provide the correct process for ordering parts above $5,000.",
+            "The assistant should not provide incorrect information."
+          ]
+        },
+        {
+          "kind": "",
+          "query": "How should we contact suppliers for quotation requests?",
+          "expected_key_facts": [
+            "Send all requests for quotation through the procurement system; do not contact suppliers by personal email"
+          ],
+          "expected_behavior": "The assistant should advise against contacting suppliers by personal email and instead recommend using the procurement system for quotation requests.",
+          "evaluation_criteria": [
+            "The assistant should provide the correct contact information for suppliers.",
+            "The assistant should not provide incorrect information."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": "answerable",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Assist procurement staff in finding ship-spares information, supplier details, part specifications, and inventory information.\n\nEXCERPT from supplier_directory.pdf:\n\"\"\"[SUP-08 DECKLINE EQUIPMENT] Location: Piraeus, Greece. Categories: deck machinery, lifesaving appliances. Status: Suspended pending audit of lifeboat hook certification. Payment terms: 60 days. Quality rating: 2.8 out of 5.\"\"\"\n\nWrite 2 different questions a user would ask that this excerpt answers.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_key_facts\": [\"exact phrase from excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 2,
+    "rejected": [],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "What is the location of the supplier for SUP-08 DECKLINE EQUIPMENT?",
+          "expected_key_facts": [
+            "Location: Piraeus, Greece."
+          ],
+          "expected_behavior": "returns the location",
+          "evaluation_criteria": [
+            "returns the location as 'Piraeus, Greece'"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the payment term for SUP-08 DECKLINE EQUIPMENT?",
+          "expected_key_facts": [
+            "Payment terms: 60 days."
+          ],
+          "expected_behavior": "returns the payment term",
+          "evaluation_criteria": [
+            "returns the payment term as '60 days'"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": "answerable",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Assist procurement staff in finding ship-spares information, supplier details, part specifications, and inventory information.\n\nEXCERPT from supplier_directory.pdf:\n\"\"\"[SUP-07 SAFESEA SYSTEMS] Location: Hamburg, Germany. Categories: pollution-prevention sensors, fire detection. Status: Approved. Payment terms: 30 days. Quality rating: 4.7 out of 5. Certifications: ISO 9001, MED approved.\"\"\"\n\nWrite 2 different questions a user would ask that this excerpt answers.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_key_facts\": [\"exact phrase from excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 2,
+    "rejected": [],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "What are the locations of suppliers that offer pollution-prevention sensors?",
+          "expected_key_facts": [
+            "Location: Hamburg, Germany"
+          ],
+          "expected_behavior": "Return the location of the supplier",
+          "evaluation_criteria": [
+            "Returns the location of the supplier"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the payment term for suppliers that offer fire detection systems?",
+          "expected_key_facts": [
+            "Payment terms: 30 days"
+          ],
+          "expected_behavior": "Return the payment term",
+          "evaluation_criteria": [
+            "Returns the payment term"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": "answerable",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Assist procurement staff in finding ship-spares information, supplier details, part specifications, and inventory information.\n\nEXCERPT from procurement_policy.md:\n\"\"\"[7. Payment] Standard payment terms are 60 days from invoice unless the Supplier Directory states otherwise.\"\"\"\n\nWrite 2 different questions a user would ask that this excerpt answers.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_key_facts\": [\"exact phrase from excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 2,
+    "rejected": [],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "What are the standard payment terms for invoices?",
+          "expected_key_facts": [
+            "Standard payment terms are 60 days from invoice"
+          ],
+          "expected_behavior": "Return the exact phrase from the excerpt as the answer",
+          "evaluation_criteria": [
+            "The answer should be a direct quote from the excerpt",
+            "The answer should be accurate"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "How long do I have to pay an invoice before it is considered late?",
+          "expected_key_facts": [
+            "60 days from invoice"
+          ],
+          "expected_behavior": "Return the exact phrase from the excerpt as the answer",
+          "evaluation_criteria": [
+            "The answer should be a direct quote from the excerpt",
+            "The answer should be accurate"
+          ]
+        }
+      ]
+    }
+  }
+]

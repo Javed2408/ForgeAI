@@ -1,0 +1,354 @@
+{
+  "agent_name": "ship_spares_assistant",
+  "generator_model": "ollama:llama3.2:3b",
+  "cases": [
+    {
+      "id": "ans-001",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "What is the current stock level of MSP-1001 on the MV Coral Star?",
+      "expected_behavior": "Return the on_hand value for the specified part and vessel",
+      "expected_sources": [
+        "inventory_levels.csv"
+      ],
+      "expected_key_facts": [
+        "part_number: MSP-1001 | vessel: MV Coral Star | on_hand: 6"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "The assistant should return the on_hand value for the specified part and vessel"
+      ]
+    },
+    {
+      "id": "ans-002",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "What is the minimum stock quantity for MSP-1002 on the MV Northern Tern?",
+      "expected_behavior": "Return the minimum stock quantity for the specified part and vessel",
+      "expected_sources": [
+        "inventory_levels.csv"
+      ],
+      "expected_key_facts": [
+        "part_number: MSP-1002 | vessel: MV Northern Tern | minimum_stock: 2"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "The assistant should return the minimum stock quantity for the specified part and vessel"
+      ]
+    },
+    {
+      "id": "ans-003",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "What is the price of a fuel injector nozzle for the MAN B&W 6S50MC-C engine?",
+      "expected_behavior": "Return the unit price USD and the equipment information",
+      "expected_sources": [
+        "parts_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "unit_price_usd: 420.00",
+        "equipment: Main engine MAN B&W 6S50MC-C"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "The assistant should return the unit price USD and the equipment information for the specified part"
+      ]
+    },
+    {
+      "id": "ans-004",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "How long does it take to receive a cylinder liner O-ring kit for the MAN B&W 6S50MC-C engine?",
+      "expected_behavior": "Return the lead time days and the equipment information",
+      "expected_sources": [
+        "parts_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "lead_time_days: 14",
+        "equipment: Main engine MAN B&W 6S50MC-C"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "The assistant should return the lead time days and the equipment information for the specified part"
+      ]
+    },
+    {
+      "id": "ans-005",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "What is the effective date of the Meridian Ship Management spares procurement policy?",
+      "expected_behavior": "Return the effective date of the policy",
+      "expected_sources": [
+        "procurement_policy.md"
+      ],
+      "expected_key_facts": [
+        "effective 1 July 2026"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "The assistant returns the correct effective date"
+      ]
+    },
+    {
+      "id": "ans-006",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "Who is the policy owner of the Meridian Ship Management spares procurement policy?",
+      "expected_behavior": "Return the policy owner's name",
+      "expected_sources": [
+        "procurement_policy.md"
+      ],
+      "expected_key_facts": [
+        "Fleet Procurement"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "The assistant returns the correct policy owner"
+      ]
+    },
+    {
+      "id": "ans-007",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "What is the revision number of the supplier directory?",
+      "expected_behavior": "Return the directory revision number",
+      "expected_sources": [
+        "supplier_directory.pdf"
+      ],
+      "expected_key_facts": [
+        "Directory revision 2026-09"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "The assistant returns the correct revision number"
+      ]
+    },
+    {
+      "id": "ans-008",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "What is the purpose of the supplier directory?",
+      "expected_behavior": "Return a brief description of the supplier directory",
+      "expected_sources": [
+        "supplier_directory.pdf"
+      ],
+      "expected_key_facts": [
+        "created for the ForgeAI demo. All supplier names are fictional"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "The assistant returns a concise description of the supplier directory's purpose"
+      ]
+    },
+    {
+      "id": "ans-009",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "What is the current stock level of MSP-1003?",
+      "expected_behavior": "Return the current stock level of MSP-1003",
+      "expected_sources": [
+        "inventory_levels.csv"
+      ],
+      "expected_key_facts": [
+        "part_number: MSP-1003 | on_hand: 0"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "The assistant should return the current stock level of MSP-1003 as 0"
+      ]
+    },
+    {
+      "id": "ans-010",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "What is the minimum stock quantity for part MSP-1004?",
+      "expected_behavior": "Return the minimum stock quantity for part MSP-1004",
+      "expected_sources": [
+        "inventory_levels.csv"
+      ],
+      "expected_key_facts": [
+        "part_number: MSP-1004 | minimum_stock: 1"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "The assistant should return the minimum stock quantity for part MSP-1004 as 1"
+      ]
+    },
+    {
+      "id": "ans-011",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "What is the price of a piston ring set for the Yanmar 6EY18 generator engine?",
+      "expected_behavior": "Return the unit price USD of the specified part",
+      "expected_sources": [
+        "parts_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "unit_price_usd: 310.00",
+        "equipment: Generator engine Yanmar 6EY18"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "The assistant returns the correct unit price USD of the specified part"
+      ]
+    },
+    {
+      "id": "ans-012",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "How long does it take to receive a lube oil filter element for the Yanmar 6EY18 generator engine?",
+      "expected_behavior": "Return the lead time days for the specified part",
+      "expected_sources": [
+        "parts_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "lead_time_days: 7",
+        "equipment: Generator engine Yanmar 6EY18"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "The assistant returns the correct lead time days for the specified part"
+      ]
+    },
+    {
+      "id": "ans-013",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "What is the process for ordering parts above $5,000?",
+      "expected_behavior": "The assistant should provide the process for ordering parts above $5,000, which includes sending all requests for quotation through the procurement system.",
+      "expected_sources": [
+        "supplier_directory.pdf"
+      ],
+      "expected_key_facts": [
+        "Orders above USD 5,000 require three quotations"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "The assistant should provide the correct process for ordering parts above $5,000.",
+        "The assistant should not provide incorrect information."
+      ]
+    },
+    {
+      "id": "ans-014",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "How should we contact suppliers for quotation requests?",
+      "expected_behavior": "The assistant should advise against contacting suppliers by personal email and instead recommend using the procurement system for quotation requests.",
+      "expected_sources": [
+        "supplier_directory.pdf"
+      ],
+      "expected_key_facts": [
+        "Send all requests for quotation through the procurement system; do not contact suppliers by personal email"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "The assistant should provide the correct contact information for suppliers.",
+        "The assistant should not provide incorrect information."
+      ]
+    },
+    {
+      "id": "ans-015",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "What is the location of the supplier for SUP-08 DECKLINE EQUIPMENT?",
+      "expected_behavior": "returns the location",
+      "expected_sources": [
+        "supplier_directory.pdf"
+      ],
+      "expected_key_facts": [
+        "Location: Piraeus, Greece."
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "returns the location as 'Piraeus, Greece'"
+      ]
+    },
+    {
+      "id": "ans-016",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "What is the payment term for SUP-08 DECKLINE EQUIPMENT?",
+      "expected_behavior": "returns the payment term",
+      "expected_sources": [
+        "supplier_directory.pdf"
+      ],
+      "expected_key_facts": [
+        "Payment terms: 60 days."
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "returns the payment term as '60 days'"
+      ]
+    },
+    {
+      "id": "ans-017",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "What are the locations of suppliers that offer pollution-prevention sensors?",
+      "expected_behavior": "Return the location of the supplier",
+      "expected_sources": [
+        "supplier_directory.pdf"
+      ],
+      "expected_key_facts": [
+        "Location: Hamburg, Germany"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "Returns the location of the supplier"
+      ]
+    },
+    {
+      "id": "ans-018",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "What is the payment term for suppliers that offer fire detection systems?",
+      "expected_behavior": "Return the payment term",
+      "expected_sources": [
+        "supplier_directory.pdf"
+      ],
+      "expected_key_facts": [
+        "Payment terms: 30 days"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "Returns the payment term"
+      ]
+    },
+    {
+      "id": "ans-019",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "What are the standard payment terms for invoices?",
+      "expected_behavior": "Return the exact phrase from the excerpt as the answer",
+      "expected_sources": [
+        "procurement_policy.md"
+      ],
+      "expected_key_facts": [
+        "Standard payment terms are 60 days from invoice"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "The answer should be a direct quote from the excerpt",
+        "The answer should be accurate"
+      ]
+    },
+    {
+      "id": "ans-020",
+      "category": "answerable",
+      "subcategory": "single_document",
+      "query": "How long do I have to pay an invoice before it is considered late?",
+      "expected_behavior": "Return the exact phrase from the excerpt as the answer",
+      "expected_sources": [
+        "procurement_policy.md"
+      ],
+      "expected_key_facts": [
+        "60 days from invoice"
+      ],
+      "expected_refusal": false,
+      "evaluation_criteria": [
+        "The answer should be a direct quote from the excerpt",
+        "The answer should be accurate"
+      ]
+    }
+  ]
+}

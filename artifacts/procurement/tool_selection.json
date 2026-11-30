@@ -1,0 +1,6 @@
+[
+  "csv_lookup: selected, brief mentions ['part number', 'look up', 'catalogue', 'catalog', 'inventory', 'stock', 'supplier', 'spreadsheet']",
+  "calculator: selected, brief mentions ['calculate', 'total']",
+  "weather: rejected, nothing in the brief needs it (LLM suggested it; overruled)",
+  "date_time: selected, brief mentions ['delivery date', 'lead time']"
+]

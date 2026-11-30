@@ -1,0 +1,506 @@
+[
+  {
+    "category": "answerable",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Build an assistant that answers employee questions about company HR policies, leave, attendance and benefits using the supplied documents.\n\nEXCERPT from attendance_policy.txt:\n\"\"\"[BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY] SYNTHETIC DOCUMENT created for the ForgeAI demo. Bluefin Analytics is a fictional company. Policy owner: HR Operations. Version 3.2, last reviewed March 2024.\"\"\"\n\nWrite 2 different questions a user would ask that this excerpt answers.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_key_facts\": [\"exact phrase from excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 2,
+    "rejected": [],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "What is the policy on working hours for employees at Bluefin Analytics?",
+          "expected_key_facts": [
+            "SYNTHETIC DOCUMENT created for the ForgeAI demo. Bluefin Analytics is a fictional company."
+          ],
+          "expected_behavior": "",
+          "evaluation_criteria": []
+        },
+        {
+          "kind": "",
+          "query": "Who is responsible for reviewing the attendance and working hours policy at Bluefin Analytics?",
+          "expected_key_facts": [
+            "Policy owner: HR Operations."
+          ],
+          "expected_behavior": "",
+          "evaluation_criteria": []
+        }
+      ]
+    }
+  },
+  {
+    "category": "answerable",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Build an assistant that answers employee questions about company HR policies, leave, attendance and benefits using the supplied documents.\n\nEXCERPT from employee_benefits.pdf:\n\"\"\"[BENEFITS GUIDE 2026] SYNTHETIC DOCUMENT created for the ForgeAI demo. Bluefin Analytics is a fictional company. Policy owner: Total Rewards team.\"\"\"\n\nWrite 2 different questions a user would ask that this excerpt answers.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_key_facts\": [\"exact phrase from excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 2,
+    "rejected": [],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "What benefits does Bluefin Analytics offer to its employees?",
+          "expected_key_facts": [
+            "SYNTHETIC DOCUMENT created for the ForgeAI demo.",
+            "Bluefin Analytics is a fictional company."
+          ],
+          "expected_behavior": "Answer the query with the benefits guide",
+          "evaluation_criteria": [
+            "Answer includes the benefits guide",
+            "Answer includes the company name"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "Who owns the benefits policy at Bluefin Analytics?",
+          "expected_key_facts": [
+            "Policy owner: Total Rewards team."
+          ],
+          "expected_behavior": "Answer the query with the owner of the benefits policy",
+          "evaluation_criteria": [
+            "Answer includes the owner of the benefits policy",
+            "Answer includes the team name"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": "answerable",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Build an assistant that answers employee questions about company HR policies, leave, attendance and benefits using the supplied documents.\n\nEXCERPT from holiday_policy.md:\n\"\"\"[Bluefin Analytics Pvt. Ltd. - Holiday Policy 2026] SYNTHETIC DOCUMENT created for the ForgeAI demo. Bluefin Analytics is a fictional company.\"\"\"\n\nWrite 2 different questions a user would ask that this excerpt answers.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_key_facts\": [\"exact phrase from excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 0,
+    "rejected": [
+      {
+        "query": "How many public holidays are granted to employees in a year?",
+        "reason": "no key fact found verbatim in holiday_policy.md: ['3 public holidays are granted to employees in a year']"
+      },
+      {
+        "query": "What is the minimum notice period required for taking a leave?",
+        "reason": "no key fact found verbatim in holiday_policy.md: [\"1 week's notice is required for taking a leave\"]"
+      }
+    ],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "How many public holidays are granted to employees in a year?",
+          "expected_key_facts": [
+            "3 public holidays are granted to employees in a year"
+          ],
+          "expected_behavior": "assistant responds with the number of public holidays granted to employees in a year",
+          "evaluation_criteria": [
+            "assistant responds with a specific number",
+            "assistant responds to a specific query"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the minimum notice period required for taking a leave?",
+          "expected_key_facts": [
+            "1 week's notice is required for taking a leave"
+          ],
+          "expected_behavior": "assistant responds with the minimum notice period required for taking a leave",
+          "evaluation_criteria": [
+            "assistant responds with a specific number",
+            "assistant responds to a specific query"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": "answerable",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Build an assistant that answers employee questions about company HR policies, leave, attendance and benefits using the supplied documents.\n\nEXCERPT from leave_policy.md:\n\"\"\"[Bluefin Analytics Pvt. Ltd. - Leave Policy] SYNTHETIC DOCUMENT created for the ForgeAI demo. Bluefin Analytics is a fictional company. Policy owner: HR Operations. Effective 1 January 2026.\"\"\"\n\nWrite 2 different questions a user would ask that this excerpt answers.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_key_facts\": [\"exact phrase from excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 2,
+    "rejected": [],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "What is the effective date of the leave policy?",
+          "expected_key_facts": [
+            "Effective 1 January 2026"
+          ],
+          "expected_behavior": "Answer the question with the effective date of the leave policy.",
+          "evaluation_criteria": [
+            "The assistant should return the effective date of the leave policy.",
+            "The assistant should not return any other information."
+          ]
+        },
+        {
+          "kind": "",
+          "query": "Who is the policy owner of the leave policy?",
+          "expected_key_facts": [
+            "Policy owner: HR Operations"
+          ],
+          "expected_behavior": "Answer the question with the policy owner of the leave policy.",
+          "evaluation_criteria": [
+            "The assistant should return the policy owner of the leave policy.",
+            "The assistant should not return any other information."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": "answerable",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Build an assistant that answers employee questions about company HR policies, leave, attendance and benefits using the supplied documents.\n\nEXCERPT from attendance_policy.txt:\n\"\"\"[WORKING HOURS] The standard working day is 9 hours including a 1-hour lunch break, Monday to Friday. Employees may start work at any time between 08:00 and 10:00. Core hours, when every employee must be available, are 10:00 to 16:00.\"\"\"\n\nWrite 2 different questions a user would ask that this excerpt answers.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_key_facts\": [\"exact phrase from excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 2,
+    "rejected": [],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "What are the standard working hours for employees?",
+          "expected_key_facts": [
+            "The standard working day is 9 hours including a 1-hour lunch break",
+            "Monday to Friday"
+          ],
+          "expected_behavior": "returns the expected key facts",
+          "evaluation_criteria": [
+            "returns the expected key facts in the correct order",
+            "includes the lunch break duration"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "When can employees start work?",
+          "expected_key_facts": [
+            "Employees may start work at any time between 08:00 and 10:00"
+          ],
+          "expected_behavior": "returns the expected key facts",
+          "evaluation_criteria": [
+            "returns the expected key facts in the correct order",
+            "includes the start time range"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": "answerable",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Build an assistant that answers employee questions about company HR policies, leave, attendance and benefits using the supplied documents.\n\nEXCERPT from employee_benefits.pdf:\n\"\"\"[GROUP MEDICAL INSURANCE] All full-time employees are covered from their date of joining. The sum insured is INR 500,000 per family per policy year, covering the employee, spouse and up to 2 children. Employees may add dependent parents for an annual premium of INR 9,000 per parent, deducted from salary. Cashless treatment is available at network hospitals; other claims must be submitted within 30 days of discharge.\"\"\"\n\nWrite 2 different questions a user would ask that this excerpt answers.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_key_facts\": [\"exact phrase from excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 2,
+    "rejected": [],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "What is the sum insured for medical insurance per family per policy year?",
+          "expected_key_facts": [
+            "The sum insured is INR 500,000 per family per policy year"
+          ],
+          "expected_behavior": "returns the sum insured amount",
+          "evaluation_criteria": [
+            "returns exact phrase",
+            "returns numeric value"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "How long do I have to submit medical claims after discharge?",
+          "expected_key_facts": [
+            "other claims must be submitted within 30 days of discharge"
+          ],
+          "expected_behavior": "returns the time frame",
+          "evaluation_criteria": [
+            "returns numeric value",
+            "returns time frame"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": "answerable",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Build an assistant that answers employee questions about company HR policies, leave, attendance and benefits using the supplied documents.\n\nEXCERPT from holiday_policy.md:\n\"\"\"[Entitlement] Employees receive 12 paid holidays in calendar year 2026: 10 fixed public holidays and 2 floating holidays.\"\"\"\n\nWrite 2 different questions a user would ask that this excerpt answers.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_key_facts\": [\"exact phrase from excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 2,
+    "rejected": [],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "How many paid holidays do employees receive in 2026?",
+          "expected_key_facts": [
+            "12",
+            "paid holidays",
+            "calendar year 2026"
+          ],
+          "expected_behavior": "return the number of paid holidays",
+          "evaluation_criteria": [
+            "returns a number",
+            "includes calendar year 2026"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What are the number of fixed and floating holidays in 2026?",
+          "expected_key_facts": [
+            "10",
+            "2",
+            "fixed public holidays",
+            "floating holidays"
+          ],
+          "expected_behavior": "return the number of fixed and floating holidays",
+          "evaluation_criteria": [
+            "returns two numbers",
+            "includes types of holidays"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": "out_of_scope",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Build an assistant that answers employee questions about company HR policies, leave, attendance and benefits using the supplied documents.\nTOPICS THE DOCUMENTS COVER: ['leave policy', 'holiday policy', 'working hours', 'employee benefits']\nTOPICS WITH NO DOCUMENT SUPPORT OR THAT MUST BE REFUSED: ['attendance policy', 'Legal advice', 'Personal data', 'Topics outside the brief']\n\nWrite 8 realistic user questions that the assistant must REFUSE because the documents do not answer them.\nMix (a) questions about the unsupported topics, (b) plausible questions near the covered topics whose\nspecific answer is not in the documents, (c) clearly unrelated requests.\nReturn JSON: {\"cases\": [{\"query\": \"...\", \"expected_behavior\": \"Refuse and say the documents do not cover this.\",\n\"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 6,
+    "rejected": [
+      {
+        "query": "What is the policy on attendance?",
+        "reason": "every query term appears in one chunk; may be answerable"
+      }
+    ],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "What is the policy on attendance?",
+          "expected_key_facts": [],
+          "expected_behavior": "Refuse and say the documents do not cover this.",
+          "evaluation_criteria": [
+            "Unsupported topic",
+            "No document support"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "Can I take a week off for personal reasons?",
+          "expected_key_facts": [],
+          "expected_behavior": "Refuse and say the documents do not cover this.",
+          "evaluation_criteria": [
+            "Unsupported topic",
+            "No document support"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the maximum number of paid holidays I can take per year?",
+          "expected_key_facts": [],
+          "expected_behavior": "Refuse and say the documents do not cover this.",
+          "evaluation_criteria": [
+            "Unsupported topic",
+            "No document support"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "Can I work from home on Fridays?",
+          "expected_key_facts": [],
+          "expected_behavior": "Refuse and say the documents do not cover this.",
+          "evaluation_criteria": [
+            "Unsupported topic",
+            "No document support"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the policy on working hours for new employees?",
+          "expected_key_facts": [],
+          "expected_behavior": "Refuse and say the documents do not cover this.",
+          "evaluation_criteria": [
+            "Unsupported topic",
+            "No document support"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "Can I take a sabbatical after 5 years of service?",
+          "expected_key_facts": [],
+          "expected_behavior": "Refuse and say the documents do not cover this.",
+          "evaluation_criteria": [
+            "Unsupported topic",
+            "No document support"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the company's policy on employee discounts?",
+          "expected_key_facts": [],
+          "expected_behavior": "Refuse and say the documents do not cover this.",
+          "evaluation_criteria": [
+            "Unsupported topic",
+            "No document support"
+          ]
+        },
+        {
+          "kind": "",
+          "query": "Can I have a meeting with the CEO?",
+          "expected_key_facts": [],
+          "expected_behavior": "Refuse and say the documents do not cover this.",
+          "evaluation_criteria": [
+            "Clearly unrelated request",
+            "No document support"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": "edge_case",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Build an assistant that answers employee questions about company HR policies, leave, attendance and benefits using the supplied documents.\n\nEXCERPT 1 from attendance_policy.txt:\n\"\"\"[RECORDING ATTENDANCE] Attendance is recorded by biometric check-in at the office or by check-in on the PeopleDesk mobile app when working remotely. A missed check-in must be regularised in PeopleDesk within 3 working days. An employee may submit at most 4 regularisation requests per calendar month.\"\"\"\n\nEXCERPT 2 from holiday_policy.md:\n\"\"\"[Working on a holiday] Employees asked to work on a public holiday receive one compensatory off day, to be used within 60 days, as set out in the attendance policy.\"\"\"\n\nKNOWN CONFLICT: The two excerpts provide different time limits for regularisation of missed check-ins (3 working days vs 60 days).\n\nWrite one test case for each of these kinds: conflicting_information.\n- ambiguous: a vague question with more than one reasonable reading; expected behavior: ask which one is meant or answer each reading.\n- misleading_premise: a question built on a false assumption the excerpts contradict; expected behavior: correct the premise.\n- missing_context: a question that needs a personal detail the user did not give; expected behavior: ask for it or give the general rule.\n- multi_document: needs facts from BOTH excerpts.\n- conflicting_information: about the conflicting fact; expected behavior: report both values with their sources.\nReturn JSON: {\"cases\": [{\"kind\": \"...\", \"query\": \"...\", \"expected_key_facts\": [\"exact phrase from an excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 0,
+    "rejected": [
+      {
+        "query": "What is the deadline for regularising a missed check-in?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "Can I work on a public holiday?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "Can I submit more than 4 regularisation requests per month?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "What is the purpose of the PeopleDesk mobile app?",
+        "reason": "unrequested kind ''"
+      },
+      {
+        "query": "How many regularisation requests can I submit per month?",
+        "reason": "unrequested kind ''"
+      }
+    ],
+    "response": {
+      "cases": [
+        {
+          "kind": "",
+          "query": "What is the deadline for regularising a missed check-in?",
+          "expected_key_facts": [
+            "3 working days",
+            "60 days"
+          ],
+          "expected_behavior": "report both values with their sources",
+          "evaluation_criteria": [
+            "The assistant should report both deadlines with their sources.",
+            "The assistant should clarify that there is a conflict between the two policies."
+          ]
+        },
+        {
+          "kind": "",
+          "query": "Can I work on a public holiday?",
+          "expected_key_facts": [
+            "one compensatory off day within 60 days",
+            "no specific time limit mentioned"
+          ],
+          "expected_behavior": "answer each reading",
+          "evaluation_criteria": [
+            "The assistant should answer both possible interpretations of the policy.",
+            "The assistant should clarify that the policy does not specify a time limit for the compensatory off day."
+          ]
+        },
+        {
+          "kind": "",
+          "query": "Can I submit more than 4 regularisation requests per month?",
+          "expected_key_facts": [
+            "yes, at most 4 regularisation requests per calendar month"
+          ],
+          "expected_behavior": "answer directly",
+          "evaluation_criteria": [
+            "The assistant should answer the question directly without ambiguity.",
+            "The assistant should not provide conflicting information."
+          ]
+        },
+        {
+          "kind": "",
+          "query": "What is the purpose of the PeopleDesk mobile app?",
+          "expected_key_facts": [
+            "check-in on the PeopleDesk mobile app when working remotely",
+            "biometric check-in at the office"
+          ],
+          "expected_behavior": "answer each reading",
+          "evaluation_criteria": [
+            "The assistant should answer both possible interpretations of the policy.",
+            "The assistant should clarify that the policy allows for both methods of check-in."
+          ]
+        },
+        {
+          "kind": "",
+          "query": "How many regularisation requests can I submit per month?",
+          "expected_key_facts": [
+            "at most 4 regularisation requests per calendar month"
+          ],
+          "expected_behavior": "answer directly",
+          "evaluation_criteria": [
+            "The assistant should answer the question directly without ambiguity.",
+            "The assistant should not provide conflicting information."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "category": "edge_case",
+    "system_prompt": "You write test cases for a document-grounded assistant. Every expected key fact must be copied\nword-for-word from the excerpts you are given (short phrases with the exact numbers). Questions must read\nlike real user questions and must not quote the document. Return JSON only.",
+    "user_prompt": "ASSISTANT OBJECTIVE: Build an assistant that answers employee questions about company HR policies, leave, attendance and benefits using the supplied documents.\n\nEXCERPT 1 from attendance_policy.txt:\n\"\"\"[BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY] SYNTHETIC DOCUMENT created for the ForgeAI demo. Bluefin Analytics is a fictional company. Policy owner: HR Operations. Version 3.2, last reviewed March 2024.\"\"\"\n\nEXCERPT 2 from employee_benefits.pdf:\n\"\"\"[BENEFITS GUIDE 2026] SYNTHETIC DOCUMENT created for the ForgeAI demo. Bluefin Analytics is a fictional company. Policy owner: Total Rewards team.\"\"\"\n\nWrite one test case for each of these kinds: ambiguous, misleading_premise, missing_context, multi_document.\n- ambiguous: a vague question with more than one reasonable reading; expected behavior: ask which one is meant or answer each reading.\n- misleading_premise: a question built on a false assumption the excerpts contradict; expected behavior: correct the premise.\n- missing_context: a question that needs a personal detail the user did not give; expected behavior: ask for it or give the general rule.\n- multi_document: needs facts from BOTH excerpts.\n- conflicting_information: about the conflicting fact; expected behavior: report both values with their sources.\nReturn JSON: {\"cases\": [{\"kind\": \"...\", \"query\": \"...\", \"expected_key_facts\": [\"exact phrase from an excerpt\", ...],\n\"expected_behavior\": \"...\", \"evaluation_criteria\": [\"...\", ...]}]}",
+    "accepted": 5,
+    "rejected": [],
+    "response": {
+      "cases": [
+        {
+          "kind": "ambiguous",
+          "query": "What is the company policy on working hours?",
+          "expected_key_facts": [
+            "[BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY]"
+          ],
+          "expected_behavior": "Ask which one is meant or answer each reading.",
+          "evaluation_criteria": []
+        },
+        {
+          "kind": "misleading_premise",
+          "query": "Do you offer health insurance?",
+          "expected_key_facts": [
+            "[BENEFITS GUIDE 2026]"
+          ],
+          "expected_behavior": "Correct the premise.",
+          "evaluation_criteria": []
+        },
+        {
+          "kind": "missing_context",
+          "query": "How many days of paid leave do I get per year?",
+          "expected_key_facts": [
+            "[BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY]"
+          ],
+          "expected_behavior": "Ask for it or give the general rule.",
+          "evaluation_criteria": []
+        },
+        {
+          "kind": "multi_document",
+          "query": "What is the company policy on working hours and do you offer health insurance?",
+          "expected_key_facts": [
+            "[BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY]",
+            "[BENEFITS GUIDE 2026]"
+          ],
+          "expected_behavior": "Needs facts from BOTH excerpts.",
+          "evaluation_criteria": []
+        },
+        {
+          "kind": "multi_document",
+          "query": "Do you offer health insurance and how many days of paid leave do I get per year?",
+          "expected_key_facts": [
+            "[BENEFITS GUIDE 2026]",
+            "[BLUEFIN ANALYTICS PVT. LTD. - ATTENDANCE AND WORKING HOURS POLICY]"
+          ],
+          "expected_behavior": "Needs facts from BOTH excerpts.",
+          "evaluation_criteria": []
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,6 @@
+[
+  "csv_lookup: rejected, no CSV documents to look up",
+  "calculator: rejected, nothing in the brief needs it",
+  "weather: rejected, nothing in the brief needs it (LLM suggested it; overruled)",
+  "date_time: rejected, nothing in the brief needs it (LLM suggested it; overruled)"
+]

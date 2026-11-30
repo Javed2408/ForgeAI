@@ -1,0 +1,79 @@
+{
+  "agent_name": "ship_spares_assistant",
+  "objective": "Assist procurement staff in finding ship-spares information, supplier details, part specifications, and inventory information.",
+  "scope": "The assistant will provide information on part numbers, stock levels, supplier lead times, and order totals and quantities, while following the procurement policy.",
+  "target_audience": "Procurement staff",
+  "supported_topics": [
+    "Ship-spares information",
+    "Supplier details",
+    "Part specifications",
+    "Inventory information",
+    "Part number lookup",
+    "Stock level lookup",
+    "Order total calculation",
+    "Quantity calculation",
+    "Delivery date estimation",
+    "Procurement policy"
+  ],
+  "must_answer_topics": [],
+  "must_refuse_topics": [
+    "Legal advice",
+    "Personal data",
+    "Topics outside the brief"
+  ],
+  "required_tools": [
+    "calculator",
+    "csv_lookup",
+    "date_time",
+    "weather"
+  ],
+  "tool_usage_constraints": [],
+  "expected_answer_format": "JSON",
+  "grounding_requirements": [],
+  "known_limitations": [],
+  "acceptance_criteria": [],
+  "knowledge_sources": [
+    {
+      "name": "inventory_levels.csv",
+      "doc_type": "csv",
+      "summary": "CSV, 18 rows, columns: part_number, vessel, storage_location, on_hand, minimum_stock, reorder_quantity, last_counted"
+    },
+    {
+      "name": "parts_catalogue.csv",
+      "doc_type": "csv",
+      "summary": "CSV, 18 rows, columns: part_number, description, equipment, maker, specification, unit, unit_price_usd, preferred_supplier_id, lead_time_days, criticality"
+    },
+    {
+      "name": "procurement_policy.md",
+      "doc_type": "md",
+      "summary": "MD, 272 words. Sections: Meridian Ship Management - Spares Procurement Policy; 1. Approval limits; 2. Quotations; 3. Approved suppliers; 4. Critical spares; 5. Emergency purchases; 6. Delivery planning; 7. Payment"
+    },
+    {
+      "name": "supplier_directory.pdf",
+      "doc_type": "pdf",
+      "summary": "PDF, 269 words, 2 pages. Sections: MERIDIAN SHIP MANAGEMENT - APPROVED; SUPPLIER DIRECTORY; SUP-01 ORION MARINE ENGINE PARTS; SUP-02 NORDKAPP TURBO AND HYDRAULICS; SUP-03 PACIFIC GENSET SUPPLY; SUP-04 SEPARATOR SERVICES ASIA; SUP-05 HARBOUR PUMP AND SEAL CO.; SUP-06 BALTIC COMPRESSOR PARTS; SUP-07 SAFESEA SYSTEMS; SUP-08 DECKLINE EQUIPMENT; ORDERING NOTES"
+    }
+  ],
+  "clarifications": [
+    {
+      "question": "What is the maximum value for a procurement order that requires vessel superintendent approval?",
+      "answer": null
+    },
+    {
+      "question": "How should the assistant handle situations where the supplier lead time is not available?",
+      "answer": null
+    },
+    {
+      "question": "How should the assistant calculate order totals and quantities?",
+      "answer": null
+    },
+    {
+      "question": "What is the preferred method for determining delivery dates from supplier lead times?",
+      "answer": null
+    },
+    {
+      "question": "How should the assistant handle conflicts between procurement policy and supplier information?",
+      "answer": null
+    }
+  ]
+}

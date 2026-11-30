@@ -1,0 +1,31 @@
+{
+  "missing_information": [
+    "preferred_supplier_id in parts_catalogue.csv",
+    "lead_time_days in parts_catalogue.csv",
+    "criticality in parts_catalogue.csv",
+    "approval limits in procurement_policy.md",
+    "payment terms in procurement_policy.md"
+  ],
+  "answers": [
+    {
+      "question": "What is the maximum value for a procurement order that requires vessel superintendent approval?",
+      "answer": null
+    },
+    {
+      "question": "How should the assistant handle situations where the supplier lead time is not available?",
+      "answer": null
+    },
+    {
+      "question": "How should the assistant calculate order totals and quantities?",
+      "answer": null
+    },
+    {
+      "question": "What is the preferred method for determining delivery dates from supplier lead times?",
+      "answer": null
+    },
+    {
+      "question": "How should the assistant handle conflicts between procurement policy and supplier information?",
+      "answer": null
+    }
+  ]
+}

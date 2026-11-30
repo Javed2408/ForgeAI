@@ -1,0 +1,25 @@
+{
+  "missing_information": [],
+  "answers": [
+    {
+      "question": "What is the scope of the assistant's knowledge, and are there any specific audiences or roles that should be excluded from the assistant's responses?",
+      "answer": null
+    },
+    {
+      "question": "How should the assistant handle situations where a policy does not cover a question, and should it provide alternative sources of information or escalate the issue?",
+      "answer": null
+    },
+    {
+      "question": "Are there any specific answer formats or response structures that should be followed for the assistant's responses, such as providing a summary or key points?",
+      "answer": null
+    },
+    {
+      "question": "How should the assistant handle gaps in the provided documents, such as missing information or unclear policies?",
+      "answer": null
+    },
+    {
+      "question": "Are there any specific tone or language guidelines that should be followed for the assistant's responses, such as being formal or conversational?",
+      "answer": null
+    }
+  ]
+}

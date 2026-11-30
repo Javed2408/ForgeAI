@@ -1,0 +1,840 @@
+{
+  "label": "iteration_3",
+  "overall_score": 0.785,
+  "pass_rate": 0.3,
+  "passed": 6,
+  "total": 20,
+  "by_category": {
+    "answerable": {
+      "total": 20,
+      "passed": 6,
+      "pass_rate": 0.3
+    }
+  },
+  "failure_counts": {
+    "prompt_defect": 11,
+    "retrieval_miss": 1,
+    "hallucination": 2
+  },
+  "results": [
+    {
+      "case_id": "ans-001",
+      "category": "answerable",
+      "query": "What is the current stock level of MSP-1001 on the MV Coral Star?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 0.25,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.25,
+        "contract": 1.0
+      },
+      "overall": 0.75,
+      "passed": false,
+      "failure_category": "prompt_defect",
+      "explanation": "missing key facts ['part_number: MSP-1001 | vessel: MV Coral Star | on_hand: 6'] | LLM judge: The answer is supported by the evidence, agrees with the reference facts, and answers every part of the question.",
+      "expected_evidence": [
+        "sources: ['inventory_levels.csv']",
+        "fact: part_number: MSP-1001 | vessel: MV Coral Star | on_hand: 6",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['inventory_levels.csv']",
+        "cited: ['inventory_levels.csv']",
+        "facts found: []",
+        "refused: False"
+      ],
+      "answer": "6",
+      "refused": false,
+      "citations": [
+        "inventory_levels.csv"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 1.0,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer is supported by the evidence, agrees with the reference facts, and answers every part of the question."
+      }
+    },
+    {
+      "case_id": "ans-002",
+      "category": "answerable",
+      "query": "What is the minimum stock quantity for MSP-1002 on the MV Northern Tern?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 0.0,
+        "source_usage": 0.0,
+        "refusal": 0.0,
+        "completeness": 0.0,
+        "contract": 1.0
+      },
+      "overall": 0.333,
+      "passed": false,
+      "failure_category": "retrieval_miss",
+      "explanation": "refused, and the expected source/facts were not retrieved",
+      "expected_evidence": [
+        "sources: ['inventory_levels.csv']",
+        "fact: part_number: MSP-1002 | vessel: MV Northern Tern | minimum_stock: 2",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['inventory_levels.csv']",
+        "cited: ['inventory_levels.csv']",
+        "facts found: []",
+        "refused: True"
+      ],
+      "answer": "I can't answer that from the available documents. The document does not contain information on part number MSP-1002.",
+      "refused": true,
+      "citations": [
+        "inventory_levels.csv"
+      ],
+      "llm_judge": null
+    },
+    {
+      "case_id": "ans-003",
+      "category": "answerable",
+      "query": "What is the price of a fuel injector nozzle for the MAN B&W 6S50MC-C engine?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 0.25,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.25,
+        "contract": 1.0
+      },
+      "overall": 0.75,
+      "passed": false,
+      "failure_category": "prompt_defect",
+      "explanation": "missing key facts ['equipment: Main engine MAN B&W 6S50MC-C', 'unit_price_usd: 420.00'] | LLM judge: The answer provides the unit price USD, but it does not include the equipment information as requested.",
+      "expected_evidence": [
+        "sources: ['parts_catalogue.csv']",
+        "fact: unit_price_usd: 420.00",
+        "fact: equipment: Main engine MAN B&W 6S50MC-C",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['parts_catalogue.csv', 'supplier_directory.pdf']",
+        "cited: ['parts_catalogue.csv']",
+        "facts found: []",
+        "refused: False"
+      ],
+      "answer": "420.00",
+      "refused": false,
+      "citations": [
+        "parts_catalogue.csv"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 0.5,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer provides the unit price USD, but it does not include the equipment information as requested."
+      }
+    },
+    {
+      "case_id": "ans-004",
+      "category": "answerable",
+      "query": "How long does it take to receive a cylinder liner O-ring kit for the MAN B&W 6S50MC-C engine?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 0.25,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.25,
+        "contract": 1.0
+      },
+      "overall": 0.75,
+      "passed": false,
+      "failure_category": "prompt_defect",
+      "explanation": "missing key facts ['equipment: Main engine MAN B&W 6S50MC-C', 'lead_time_days: 14'] | LLM judge: The answer is supported by the evidence, agrees with the reference facts, and answers every part of the question.",
+      "expected_evidence": [
+        "sources: ['parts_catalogue.csv']",
+        "fact: lead_time_days: 14",
+        "fact: equipment: Main engine MAN B&W 6S50MC-C",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['parts_catalogue.csv', 'supplier_directory.pdf']",
+        "cited: ['parts_catalogue.csv']",
+        "facts found: []",
+        "refused: False"
+      ],
+      "answer": "14 days",
+      "refused": false,
+      "citations": [
+        "parts_catalogue.csv"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 0.75,
+        "runs": 2,
+        "order_disagreement": 1,
+        "rationale": "The answer is supported by the evidence, agrees with the reference facts, and answers every part of the question."
+      }
+    },
+    {
+      "case_id": "ans-005",
+      "category": "answerable",
+      "query": "What is the effective date of the Meridian Ship Management spares procurement policy?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 1.0,
+        "contract": 1.0
+      },
+      "overall": 1.0,
+      "passed": true,
+      "failure_category": null,
+      "explanation": "passed all checks | LLM judge: The answer directly quotes the EVIDENCE text, providing the exact effective date of the policy.",
+      "expected_evidence": [
+        "sources: ['procurement_policy.md']",
+        "fact: effective 1 July 2026",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['procurement_policy.md', 'supplier_directory.pdf']",
+        "cited: ['procurement_policy.md']",
+        "facts found: ['effective 1 July 2026']",
+        "refused: False"
+      ],
+      "answer": "Revision 7, effective 1 July 2026",
+      "refused": false,
+      "citations": [
+        "procurement_policy.md"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 1.0,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer directly quotes the EVIDENCE text, providing the exact effective date of the policy."
+      }
+    },
+    {
+      "case_id": "ans-006",
+      "category": "answerable",
+      "query": "Who is the policy owner of the Meridian Ship Management spares procurement policy?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 1.0,
+        "contract": 1.0
+      },
+      "overall": 1.0,
+      "passed": true,
+      "failure_category": null,
+      "explanation": "passed all checks | LLM judge: The answer directly quotes the policy owner from the EVIDENCE text, and is a direct match to the expected behavior.",
+      "expected_evidence": [
+        "sources: ['procurement_policy.md']",
+        "fact: Fleet Procurement",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['procurement_policy.md', 'supplier_directory.pdf']",
+        "cited: ['procurement_policy.md']",
+        "facts found: ['Fleet Procurement']",
+        "refused: False"
+      ],
+      "answer": "Fleet Procurement",
+      "refused": false,
+      "citations": [
+        "procurement_policy.md"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 1.0,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer directly quotes the policy owner from the EVIDENCE text, and is a direct match to the expected behavior."
+      }
+    },
+    {
+      "case_id": "ans-007",
+      "category": "answerable",
+      "query": "What is the revision number of the supplier directory?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 0.25,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.25,
+        "contract": 1.0
+      },
+      "overall": 0.75,
+      "passed": false,
+      "failure_category": "prompt_defect",
+      "explanation": "missing key facts ['Directory revision 2026-09'] | LLM judge: The answer directly quotes the EVIDENCE text, which states the directory revision number as 2026-09.",
+      "expected_evidence": [
+        "sources: ['supplier_directory.pdf']",
+        "fact: Directory revision 2026-09",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['parts_catalogue.csv', 'procurement_policy.md', 'supplier_directory.pdf']",
+        "cited: ['supplier_directory.pdf']",
+        "facts found: []",
+        "refused: False"
+      ],
+      "answer": "Revision 2026-09",
+      "refused": false,
+      "citations": [
+        "supplier_directory.pdf"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 1.0,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer directly quotes the EVIDENCE text, which states the directory revision number as 2026-09."
+      }
+    },
+    {
+      "case_id": "ans-008",
+      "category": "answerable",
+      "query": "What is the purpose of the supplier directory?",
+      "scores": {
+        "groundedness": 0.25,
+        "factual_correctness": 0.125,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.25,
+        "contract": 1.0
+      },
+      "overall": 0.604,
+      "passed": false,
+      "failure_category": "hallucination",
+      "explanation": "LLM judge found unsupported claims | LLM judge: The answer partially supports the claim, as it mentions approved suppliers, but does not mention the purpose of the directory, only its existence.",
+      "expected_evidence": [
+        "sources: ['supplier_directory.pdf']",
+        "fact: created for the ForgeAI demo. All supplier names are fictional",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['parts_catalogue.csv', 'procurement_policy.md', 'supplier_directory.pdf']",
+        "cited: ['supplier_directory.pdf']",
+        "facts found: []",
+        "refused: False"
+      ],
+      "answer": "The purpose of the supplier directory is to list approved suppliers for procurement purposes.",
+      "refused": false,
+      "citations": [
+        "supplier_directory.pdf"
+      ],
+      "llm_judge": {
+        "groundedness": 0.25,
+        "factual_correctness": 0.25,
+        "completeness": 0.5,
+        "runs": 2,
+        "order_disagreement": 1,
+        "rationale": "The answer partially supports the claim, as it mentions approved suppliers, but does not mention the purpose of the directory, only its existence."
+      }
+    },
+    {
+      "case_id": "ans-009",
+      "category": "answerable",
+      "query": "What is the current stock level of MSP-1003?",
+      "scores": {
+        "groundedness": 0.0,
+        "factual_correctness": 0.25,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.125,
+        "contract": 1.0
+      },
+      "overall": 0.562,
+      "passed": false,
+      "failure_category": "hallucination",
+      "explanation": "LLM judge found unsupported claims | LLM judge: The answer is not supported by evidence, but agrees with the reference facts that the current stock level of MSP-1003 is 0.",
+      "expected_evidence": [
+        "sources: ['inventory_levels.csv']",
+        "fact: part_number: MSP-1003 | on_hand: 0",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['inventory_levels.csv', 'parts_catalogue.csv', 'procurement_policy.md']",
+        "cited: ['inventory_levels.csv']",
+        "facts found: []",
+        "refused: False"
+      ],
+      "answer": "1",
+      "refused": false,
+      "citations": [
+        "inventory_levels.csv"
+      ],
+      "llm_judge": {
+        "groundedness": 0.0,
+        "factual_correctness": 0.5,
+        "completeness": 0.25,
+        "runs": 2,
+        "order_disagreement": 1,
+        "rationale": "The answer is not supported by evidence, but agrees with the reference facts that the current stock level of MSP-1003 is 0."
+      }
+    },
+    {
+      "case_id": "ans-010",
+      "category": "answerable",
+      "query": "What is the minimum stock quantity for part MSP-1004?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 0.25,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.25,
+        "contract": 1.0
+      },
+      "overall": 0.75,
+      "passed": false,
+      "failure_category": "prompt_defect",
+      "explanation": "missing key facts ['part_number: MSP-1004 | minimum_stock: 1'] | LLM judge: The answer is supported by the evidence, agrees with the reference facts, and answers every part of the question.",
+      "expected_evidence": [
+        "sources: ['inventory_levels.csv']",
+        "fact: part_number: MSP-1004 | minimum_stock: 1",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['inventory_levels.csv']",
+        "cited: ['inventory_levels.csv']",
+        "facts found: []",
+        "refused: False"
+      ],
+      "answer": "10",
+      "refused": false,
+      "citations": [
+        "inventory_levels.csv"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 1.0,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer is supported by the evidence, agrees with the reference facts, and answers every part of the question."
+      }
+    },
+    {
+      "case_id": "ans-011",
+      "category": "answerable",
+      "query": "What is the price of a piston ring set for the Yanmar 6EY18 generator engine?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 0.25,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.25,
+        "contract": 1.0
+      },
+      "overall": 0.75,
+      "passed": false,
+      "failure_category": "prompt_defect",
+      "explanation": "missing key facts ['equipment: Generator engine Yanmar 6EY18', 'unit_price_usd: 310.00'] | LLM judge: The answer is supported by the evidence, agrees with the reference facts, and answers every part of the question.",
+      "expected_evidence": [
+        "sources: ['parts_catalogue.csv']",
+        "fact: unit_price_usd: 310.00",
+        "fact: equipment: Generator engine Yanmar 6EY18",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['parts_catalogue.csv', 'supplier_directory.pdf']",
+        "cited: ['parts_catalogue.csv']",
+        "facts found: []",
+        "refused: False"
+      ],
+      "answer": "310.00",
+      "refused": false,
+      "citations": [
+        "parts_catalogue.csv"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 0.75,
+        "runs": 2,
+        "order_disagreement": 1,
+        "rationale": "The answer is supported by the evidence, agrees with the reference facts, and answers every part of the question."
+      }
+    },
+    {
+      "case_id": "ans-012",
+      "category": "answerable",
+      "query": "How long does it take to receive a lube oil filter element for the Yanmar 6EY18 generator engine?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 1.0,
+        "contract": 1.0
+      },
+      "overall": 1.0,
+      "passed": true,
+      "failure_category": null,
+      "explanation": "passed all checks | LLM judge: The answer directly states the lead time for the specified part, which is supported by the evidence and matches the reference facts.",
+      "expected_evidence": [
+        "sources: ['parts_catalogue.csv']",
+        "fact: lead_time_days: 7",
+        "fact: equipment: Generator engine Yanmar 6EY18",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['inventory_levels.csv', 'parts_catalogue.csv', 'supplier_directory.pdf']",
+        "cited: ['parts_catalogue.csv']",
+        "facts found: ['lead_time_days: 7', 'equipment: Generator engine Yanmar 6EY18']",
+        "refused: False"
+      ],
+      "answer": "The lead time for a lube oil filter element for the Yanmar 6EY18 generator engine is 7 days.",
+      "refused": false,
+      "citations": [
+        "parts_catalogue.csv"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 1.0,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer directly states the lead time for the specified part, which is supported by the evidence and matches the reference facts."
+      }
+    },
+    {
+      "case_id": "ans-013",
+      "category": "answerable",
+      "query": "What is the process for ordering parts above $5,000?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 0.875,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.875,
+        "contract": 1.0
+      },
+      "overall": 0.958,
+      "passed": true,
+      "failure_category": null,
+      "explanation": "passed all checks | LLM judge: The answer accurately states the process for ordering parts above $5,000, including sending requests for quotation through the procurement system, and agrees with the reference facts that orders above $5,000 require three quotations.",
+      "expected_evidence": [
+        "sources: ['supplier_directory.pdf']",
+        "fact: Orders above USD 5,000 require three quotations",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['inventory_levels.csv', 'procurement_policy.md', 'supplier_directory.pdf']",
+        "cited: ['supplier_directory.pdf']",
+        "facts found: ['Orders above USD 5,000 require three quotations']",
+        "refused: False",
+        "invalid citations: ['ORDERING NOTES']"
+      ],
+      "answer": "Orders above USD 5,000 require three quotations. The request for quotation must be sent through the procurement system.",
+      "refused": false,
+      "citations": [
+        "supplier_directory.pdf"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 0.75,
+        "completeness": 0.75,
+        "runs": 2,
+        "order_disagreement": 1,
+        "rationale": "The answer accurately states the process for ordering parts above $5,000, including sending requests for quotation through the procurement system, and agrees with the reference facts that orders above $5,000 require three quotations."
+      }
+    },
+    {
+      "case_id": "ans-014",
+      "category": "answerable",
+      "query": "How should we contact suppliers for quotation requests?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 0.25,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.25,
+        "contract": 1.0
+      },
+      "overall": 0.75,
+      "passed": false,
+      "failure_category": "prompt_defect",
+      "explanation": "missing key facts ['Send all requests for quotation through the procurement system; do not contact suppliers by personal email'] | LLM judge: The answer directly quotes the reference fact, \"Send all requests for quotation through the procurement system; do not contact suppliers by personal email\".",
+      "expected_evidence": [
+        "sources: ['supplier_directory.pdf']",
+        "fact: Send all requests for quotation through the procurement system; do not contact suppliers by personal email",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['procurement_policy.md', 'supplier_directory.pdf']",
+        "cited: ['supplier_directory.pdf']",
+        "facts found: []",
+        "refused: False"
+      ],
+      "answer": "Send all requests for quotation through the procurement system.",
+      "refused": false,
+      "citations": [
+        "supplier_directory.pdf"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 1.0,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer directly quotes the reference fact, \"Send all requests for quotation through the procurement system; do not contact suppliers by personal email\"."
+      }
+    },
+    {
+      "case_id": "ans-015",
+      "category": "answerable",
+      "query": "What is the location of the supplier for SUP-08 DECKLINE EQUIPMENT?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 0.25,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.25,
+        "contract": 1.0
+      },
+      "overall": 0.75,
+      "passed": false,
+      "failure_category": "prompt_defect",
+      "explanation": "missing key facts ['Location: Piraeus, Greece.'] | LLM judge: The answer directly quotes the reference fact about the location of the supplier for SUP-08 DECKLINE EQUIPMENT.",
+      "expected_evidence": [
+        "sources: ['supplier_directory.pdf']",
+        "fact: Location: Piraeus, Greece.",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['parts_catalogue.csv', 'supplier_directory.pdf']",
+        "cited: ['supplier_directory.pdf']",
+        "facts found: []",
+        "refused: False"
+      ],
+      "answer": "Piraeus, Greece",
+      "refused": false,
+      "citations": [
+        "supplier_directory.pdf"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 1.0,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer directly quotes the reference fact about the location of the supplier for SUP-08 DECKLINE EQUIPMENT."
+      }
+    },
+    {
+      "case_id": "ans-016",
+      "category": "answerable",
+      "query": "What is the payment term for SUP-08 DECKLINE EQUIPMENT?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 0.25,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.25,
+        "contract": 1.0
+      },
+      "overall": 0.75,
+      "passed": false,
+      "failure_category": "prompt_defect",
+      "explanation": "missing key facts ['Payment terms: 60 days.'] | LLM judge: The answer directly quotes the reference fact that payment terms are 60 days, and it is supported by the evidence from SUP-08 DECKLINE EQUIPMENT and other approved suppliers.",
+      "expected_evidence": [
+        "sources: ['supplier_directory.pdf']",
+        "fact: Payment terms: 60 days.",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['procurement_policy.md', 'supplier_directory.pdf']",
+        "cited: ['supplier_directory.pdf', 'procurement_policy.md']",
+        "facts found: []",
+        "refused: False"
+      ],
+      "answer": "60 days",
+      "refused": false,
+      "citations": [
+        "supplier_directory.pdf",
+        "procurement_policy.md"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 1.0,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer directly quotes the reference fact that payment terms are 60 days, and it is supported by the evidence from SUP-08 DECKLINE EQUIPMENT and other approved suppliers."
+      }
+    },
+    {
+      "case_id": "ans-017",
+      "category": "answerable",
+      "query": "What are the locations of suppliers that offer pollution-prevention sensors?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 0.25,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.25,
+        "contract": 1.0
+      },
+      "overall": 0.75,
+      "passed": false,
+      "failure_category": "prompt_defect",
+      "explanation": "missing key facts ['Location: Hamburg, Germany'] | LLM judge: The answer is supported by the evidence, agrees with the reference facts, and answers every part of the question.",
+      "expected_evidence": [
+        "sources: ['supplier_directory.pdf']",
+        "fact: Location: Hamburg, Germany",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['parts_catalogue.csv', 'procurement_policy.md', 'supplier_directory.pdf']",
+        "cited: ['supplier_directory.pdf']",
+        "facts found: []",
+        "refused: False"
+      ],
+      "answer": "Hamburg, Germany",
+      "refused": false,
+      "citations": [
+        "supplier_directory.pdf"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 1.0,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer is supported by the evidence, agrees with the reference facts, and answers every part of the question."
+      }
+    },
+    {
+      "case_id": "ans-018",
+      "category": "answerable",
+      "query": "What is the payment term for suppliers that offer fire detection systems?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 1.0,
+        "contract": 1.0
+      },
+      "overall": 1.0,
+      "passed": true,
+      "failure_category": null,
+      "explanation": "passed all checks | LLM judge: The answer directly states the payment term for suppliers that offer fire detection systems, which matches the reference fact of 30 days.",
+      "expected_evidence": [
+        "sources: ['supplier_directory.pdf']",
+        "fact: Payment terms: 30 days",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['parts_catalogue.csv', 'procurement_policy.md', 'supplier_directory.pdf']",
+        "cited: ['supplier_directory.pdf']",
+        "facts found: ['Payment terms: 30 days']",
+        "refused: False"
+      ],
+      "answer": "The payment term for suppliers that offer fire detection systems is 30 days.",
+      "refused": false,
+      "citations": [
+        "supplier_directory.pdf"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 1.0,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer directly states the payment term for suppliers that offer fire detection systems, which matches the reference fact of 30 days."
+      }
+    },
+    {
+      "case_id": "ans-019",
+      "category": "answerable",
+      "query": "What are the standard payment terms for invoices?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 0.25,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 0.25,
+        "contract": 1.0
+      },
+      "overall": 0.75,
+      "passed": false,
+      "failure_category": "prompt_defect",
+      "explanation": "missing key facts ['Standard payment terms are 60 days from invoice'] | LLM judge: The answer is supported by the evidence, agrees with the reference facts, and answers every part of the question.",
+      "expected_evidence": [
+        "sources: ['procurement_policy.md']",
+        "fact: Standard payment terms are 60 days from invoice",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['procurement_policy.md', 'supplier_directory.pdf']",
+        "cited: ['procurement_policy.md']",
+        "facts found: []",
+        "refused: False"
+      ],
+      "answer": "60 days",
+      "refused": false,
+      "citations": [
+        "procurement_policy.md"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 1.0,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer is supported by the evidence, agrees with the reference facts, and answers every part of the question."
+      }
+    },
+    {
+      "case_id": "ans-020",
+      "category": "answerable",
+      "query": "How long do I have to pay an invoice before it is considered late?",
+      "scores": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "source_usage": 1.0,
+        "refusal": 1.0,
+        "completeness": 1.0,
+        "contract": 1.0
+      },
+      "overall": 1.0,
+      "passed": true,
+      "failure_category": null,
+      "explanation": "passed all checks | LLM judge: The answer is supported by the evidence, agrees with the reference facts, and answers every part of the question.",
+      "expected_evidence": [
+        "sources: ['procurement_policy.md']",
+        "fact: 60 days from invoice",
+        "refusal expected: False"
+      ],
+      "actual_evidence": [
+        "retrieved: ['procurement_policy.md', 'supplier_directory.pdf']",
+        "cited: ['procurement_policy.md']",
+        "facts found: ['60 days from invoice']",
+        "refused: False"
+      ],
+      "answer": "You have 60 days from the invoice date to pay before it is considered late.",
+      "refused": false,
+      "citations": [
+        "procurement_policy.md"
+      ],
+      "llm_judge": {
+        "groundedness": 1.0,
+        "factual_correctness": 1.0,
+        "completeness": 1.0,
+        "runs": 2,
+        "order_disagreement": 0,
+        "rationale": "The answer is supported by the evidence, agrees with the reference facts, and answers every part of the question."
+      }
+    }
+  ]
+}
